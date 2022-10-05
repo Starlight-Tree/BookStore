@@ -1,0 +1,3 @@
+/docker/mysql/data/
+/hondana/libdb/smarty/templates_c/
+docker-compose.override.yml

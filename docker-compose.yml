@@ -1,0 +1,49 @@
+version: "3"
+
+services:
+  laravel:
+    build:
+      context: .
+      dockerfile: ./docker/laravel/Dockerfile
+    ports:
+      - 80:80
+    env_file: .env.docker
+    volumes:
+      - ./laravel:/var/www/html
+      - /var/www/html/vendor
+    depends_on:
+      - mysql
+
+  hondana:
+    build:
+      context: .
+      dockerfile: ./docker/hondana/Dockerfile
+    ports:
+      - 81:80
+    env_file: .env.docker
+    volumes:
+      - ./hondana:/var/www/sample
+    depends_on:
+      - mysql
+
+  mysql:
+    build:
+      context: .
+      dockerfile: ./docker/mysql/Dockerfile
+    ports:
+      - 3306:3306
+    env_file: .env.docker
+    volumes:
+      - ./docker/mysql/data:/var/lib/mysql
+
+  node:
+    image: "node:16.15"
+    working_dir: /app
+    environment:
+      BUILD_PATH: "/build"
+    volumes:
+      - ./react:/app
+      - ./laravel/public/store:/build
+    ports:
+      - 3000:3000
+    command: "npm start"
