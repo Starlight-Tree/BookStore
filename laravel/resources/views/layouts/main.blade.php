@@ -12,6 +12,7 @@
 <link rel="stylesheet" type="text/css" media="screen and (max-width:960px)" href="{{ asset('css/style_sp.css') }}">
 <link rel="stylesheet" type="text/css" media="screen,print" href="{{ asset('css/style.css') }}">
 <script type="text/javascript" src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+<script src="//unpkg.com/alpinejs" defer></script>
 <script type="text/javascript" src="{{ asset('js/common.js') }}"></script>
 @hasSection ('title')
 <title>@yield('title') | BOOK STORE</title>

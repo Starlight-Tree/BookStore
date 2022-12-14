@@ -1,46 +1,59 @@
-# bookstore-e2e
+# study-codeceptjs-froidale
 
 ## セットアップ
 
-### codecept.conf.js
-
-`codecept.conf.example.js` をコピーして `codecept.conf.js` を作成する。
-
 ### パッケージのインストール
 
-#### Node.js をインストール済の場合
+1. 下記コマンドを実行
 
-```bash
-npm install
-```
+   ```bash
+   npm install
+   ```
 
-#### Node.js がインストール出来ない場合、 Docker を使う
+### `.env` ファイルを作成
 
-```bash
-docker run -it --rm -v $PWD:/tests/ codeceptjs/codeceptjs npm install
-```
+1. `.env.example` をコピーして `.env` ファイルを作成する。
+
+1. `.env` の中身を書き換える
+
+   ```
+   PUPPETEER_BASE_URL="ここにテストするサイトの URL を入力"
+   PUPPETEER_BASIC_AUTH_USERNAME="ここに BASIC 認証のユーザ名を入力"
+   PUPPETEER_BASIC_AUTH_PASSWORD="ここに BASIC 認証のパスワードを入力"
+   PUPPETEER_SHOW_BROWSER=true
+
+   # Mac の場合は不要なのでコメントアウト
+   #PUPPETEER_EXECUTABLE_PATH="C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"
+   ```
 
 ## テスト実行
 
-### Node.js をインストール済の場合
+### 全てのテストを実行
 
 ```bash
-npx codeceptjs run src/kensaku/toppage_test.js
+npx codeceptjs run --steps
 ```
 
-### Node.js がインストール出来ない場合、 Docker を使う
+### 特定のテストのみ実行
+
+ファイル名
 
 ```bash
-docker run -d -P --name selenium-chrome selenium/standalone-chrome
-docker run -it --rm -v $PWD:/tests/ --link selenium-chrome:selenium codeceptjs/codeceptjs
+npx codeceptjs run --steps tests/pages/top_test.js
+```
+
+Scenario 名
+
+```bash
+npx codeceptjs run --steps ---grep '「x月の新刊情報」セクションが正しく表示されること'
 ```
 
 ## その他(興味があれば使ってみて下さい。)
 
-### フォーマッター
+### フォーマッター (Prettier)
 
 https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode
 
-### リンター
+### リンター (ESLint)
 
 https://marketplace.visualstudio.com/items?itemName=dbaeumer.vscode-eslint

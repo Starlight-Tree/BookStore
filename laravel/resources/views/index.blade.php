@@ -9,6 +9,11 @@
     </ul>
 </div>
 <article>
+    <x-headline title="おすすめ" />
+    <div class="books-single">
+        @each('components.book.sales-info-card', $recommend_book_sales_info_list, 'book')
+    </div>
+
     <x-headline title="新刊情報" link="{{ route('book.new-release') }}" />
     <div class="books-single">
         @each('components.book.sales-info-card', $new_book_sales_info_list, 'book')

@@ -18,13 +18,16 @@ class BookRepository
             'book.name',
             DB::raw('CONCAT(\'' . $image_host . '\',book.image) as image'),
             'release_date',
+            'page',
             'book.price',
             'book.content',
             'book.isbn',
             'book_size.name as size',
+            'stock_status.name as stock_status',
         )
             ->where('book_no', $book_no)
             ->leftJoin('book_size', 'book.book_size_no', '=', 'book_size.book_size_no')
+            ->leftJoin('stock_status', 'book.stock_status_no', '=', 'stock_status.stock_status_no')
             ->first();
         if (is_null($book)) {
             return null;
@@ -72,12 +75,15 @@ class BookRepository
         $image_host = config('app.hondana_url') ?? url('') . ':81';
         return Book::select(
             'book_no',
-            'name',
+            'book.name',
             DB::raw('CONCAT(\'' . $image_host . '\',image) as image'),
             'release_date',
             'price',
-            'content'
+            'content',
+            'page',
+            'stock_status.name as stock_status'
         )
+            ->leftJoin('stock_status', 'book.stock_status_no', '=', 'stock_status.stock_status_no')
             ->whereRaw('DATE_FORMAT(release_date, \'%Y%m\') = DATE_FORMAT(NOW(), \'%Y%m\')')
             ->orderBy('release_date', 'asc')
             ->paginate($limit);
@@ -95,6 +101,7 @@ class BookRepository
         $isbn = null,
         $min_release_date = null,
         $max_release_date = null,
+        $recommend_status = null,
     ) {
         $query = $this->selectBookSalesInfo();
 
@@ -144,6 +151,9 @@ class BookRepository
         }
         if ($author_name != null) {
             $query->where('author.name', 'LIKE', "%$author_name%");
+        }
+        if ($recommend_status != null) {
+            $query->where('book.recommend_status', '=', $recommend_status);
         }
         if ($keywords != null) {
             foreach ($keywords as $keyword) {
@@ -208,7 +218,8 @@ class BookRepository
             'book.name',
             DB::raw('CONCAT(\'' . $image_host . '\',book.image) as image'),
             'book.release_date',
-            'book.price'
+            'book.price',
+            'book.recommend_status'
         );
     }
 }

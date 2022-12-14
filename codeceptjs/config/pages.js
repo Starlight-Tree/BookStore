@@ -1,0 +1,18 @@
+module.exports = {
+  topPage: './pages/topPage.js',
+  blogPage: './pages/blog/blogPage.js',
+  bookNewReleasePage: './pages/book/bookNewReleasePage.js',
+  bookPage: './pages/book/bookPage.js',
+  calendarPage: './pages/calendar/calendarPage.js',
+  labelPage: './pages/label/labelPage.js',
+  newsDetailPage: './pages/news/newsDetailPage.js',
+  newsPage: './pages/news/newsPage.js',
+  storeGuidePage: './pages/store/storeGuidePage.js',
+  storeProductPage: './pages/store/storeProductPage.js',
+  storeTopPage: './pages/store/storeTopPage.js',
+  infoAboutPage: './pages/info/infoAboutPage.js',
+  infoPrivacyPage: './pages/info/infoPrivacyPage.js',
+  infoRecruitPage: './pages/info/infoRecruitPage.js',
+  infoContactPage: './pages/info/infoContactPage.js',
+  infoQandaPage: './pages/info/infoQandaPage.js',
+};

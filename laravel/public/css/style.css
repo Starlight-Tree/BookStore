@@ -46,9 +46,13 @@ img {
   width: 13.5%;
   padding-bottom: 20px;
   margin-bottom: 20px;
+  margin-right: 4%;
   text-align: left; }
 
-.books__bibl--image {
+.books__bibl:nth-child(6n) {
+  margin-right: 0;
+}
+  .books__bibl--image {
   border: 1px solid #eee; }
   .books__bibl--image p {
     margin: 0px;
@@ -88,7 +92,7 @@ img {
 /********************書誌ボックス********************/
 .books-single {
   display: flex;
-  justify-content: space-between; }
+  justify-content: flex-start; }
 
 @media screen and (max-width: 960px) {
   .books-single {
@@ -511,6 +515,9 @@ img {
 
 .information__title--category2 span {
   background: #392F5A; }
+
+.information__title--category3 span {
+  background: #5f3cd3; }
 
 .information-detail__header {
   display: flex;

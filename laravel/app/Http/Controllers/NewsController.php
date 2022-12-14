@@ -28,4 +28,19 @@ class NewsController extends Controller
         }
         return view('news.detail', ['news' => $news]);
     }
+
+    public function blogIndex()
+    {
+        $blog_list = $this->news_repository->getBlogList(limit: 15, use_paginate: true);
+        return view('blog.index', ['blog_list' => $blog_list]);
+    }
+
+    public function blogDetail($news_no)
+    {
+        $news = $this->news_repository->getNewsDetail($news_no);
+        if (is_null($news)) {
+            abort(404);
+        }
+        return view('blog.detail', ['news' => $news]);
+    }
 }

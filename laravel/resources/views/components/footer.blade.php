@@ -5,10 +5,10 @@
             <address>〒100-0014 東京都千代田区永田町1丁目7-1</address>
             <nav>
                 <ul>
-                    <li><a href="#">採用情報</a></li>
-                    <li><a href="#">プライバシーポリシー</a></li>
-                    <li><a href="#">会社概要</a></li>
-                    <li><a href="{{ route('contact.contact') }}">お問い合わせ</a></li>
+                    <li><a href="{{ route('company.recruit') }}">採用情報</a></li>
+                    <li><a href="{{ route('company.privacy') }}">プライバシーポリシー</a></li>
+                    <li><a href="{{ route('company') }}">会社概要</a></li>
+                    <li><a href="{{ route('company.contact') }}">お問い合わせ</a></li>
                 </ul>
             </nav>
         </div>

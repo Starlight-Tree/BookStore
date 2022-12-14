@@ -15,8 +15,10 @@
         </div>
         <div class="newbook-box__document--attribute">
             <ul>
-                <li><span>発売日</span><span>{{ date('Y.m.d', strtotime($book->release_date)) }}</span></li>
-                <li><span>価格</span><span>{{ number_format( $book->price * ( 1 + $sales_tax_late )) }}円</span></li>
+                <li><span>発売日</span><span>{{ date('y年n月j日', strtotime($book->release_date)) }}</span></li>
+                <li><span>価格</span><span>&yen;{{ number_format( $book->price * ( 1 + $sales_tax_late )) }}</span></li>
+                <li><span>ページ数</span><span>{{ $book->page }}</span></li>
+                <li><span>在庫状況</span><span>{{ $book->stock_status }}</span></li>
             </ul>
         </div>
         <div class="newbook-box__document--text">

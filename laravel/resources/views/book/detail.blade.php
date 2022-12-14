@@ -26,10 +26,12 @@
                     <table>
                         <tbody>
                             @foreach ($book->authors as $author)
+                            @if ($author->type === '著')
                             <tr>
                                 <th scope="row">{{ $author->type }}</th>
                                 <td>{{ $author->name }}</td>
                             </tr>
+                            @endif
                             @endforeach
                             <tr>
                                 <th scope="row">発売日</th>
@@ -42,6 +44,14 @@
                             <tr>
                                 <th scope="row">サイズ</th>
                                 <td>{{ $book->size }}</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">ページ数</th>
+                                <td>{{ $book->page }}</td>
+                            </tr>
+                            <tr>
+                                <th scope="row">在庫状況</th>
+                                <td>{{ $book->stock_status }}</td>
                             </tr>
                             <tr>
                                 <th scope="row">ISBN</th>

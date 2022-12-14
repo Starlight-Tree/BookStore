@@ -1,21 +1,39 @@
 <?php
 
 namespace App\Http\Controllers;
+use Illuminate\Http\Request;
+use App\Models\Contact;
 
 class ContactController extends Controller
 {
     public function contact()
     {
-        return view('contact.contact');
+        return view('company.contact');
     }
 
-    public function check()
+    public function check(Request $request)
     {
-        return view('contact.check');
+        $request->validate([
+            'name' => 'required',
+            'phone' => 'nullable',
+            'email' => 'required',
+            'title' => 'required',
+            'text' => 'required',
+        ]);
+        $inputs = $request->all();
+        return view('company.check', [ 'inputs' => $inputs]);
     }
 
-    public function send()
+    public function send(Request $request)
     {
-        return view('contact.send');
+        $inputs = $request->all();
+        $contact = Contact::create([
+            'name' => $inputs['name'],
+            'phone' => $inputs['phone'],
+            'email' => $inputs['email'],
+            'title' => $inputs['title'],
+            'text' => $inputs['text']
+        ]);
+        return view('company.send');
     }
 }
