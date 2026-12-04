@@ -2,7 +2,7 @@
 
 English | [日本語](README.ja.md)
 
-A fictional online bookstore ("BOOK STORE"), built as an assignment for everiGo, an IT training program run in Kitakyushu, Japan (PHP 8.1, Laravel 9, MySQL 5.7, Docker Compose, React). Visitors browse books and news, read company pages and send an inquiry; they can register and sign in. The book titles, news and company data are all generated dummy data.
+A fictional online bookstore, "Starlight Books", built as an assignment for everiGo, an IT training program run in Kitakyushu, Japan (PHP 8.1, Laravel 9, MySQL 5.7, Docker Compose, React). Visitors browse books and news, read company pages and send an inquiry; they can register and sign in. The book titles, news and company data are all generated dummy data.
 
 ## Features
 

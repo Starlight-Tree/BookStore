@@ -1,8 +1,8 @@
 # CLAUDE.md
 
-BookStore。架空のオンライン書店「BOOK STORE」。北九州市の IT 人材育成プログラム「everiGo」の課題を、ポートフォリオとして仕上げたもの。本・お知らせ・会社情報はすべてダミー。
+BookStore。架空のオンライン書店「Starlight Books（星明かり書店）」。北九州市の IT 人材育成プログラム「everiGo」の課題を、ポートフォリオとして仕上げたもの。本・お知らせ・会社情報はすべてダミー。
 PHP 8.1・Laravel 9（`laravel/`）、MySQL 5.7、Docker Compose、React 18 + TypeScript（`react/`。`/store/` に配る。Shopify Storefront API を使うが、ドメインとトークンは repo に無い）、HONDANA（`hondana/`。PHP 7.3 の配布サンプル）、CodeceptJS（`codeceptjs/`。ブラウザーのテスト）。
-入口は [README.md](README.md)。画面の表示名は `BOOK STORE`。
+入口は [README.md](README.md)。画面の表示名は `Starlight Books`（ロゴ画像は大文字の `STARLIGHT BOOKS`）。
 
 ## よく使うコマンド
 
