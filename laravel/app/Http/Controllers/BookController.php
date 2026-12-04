@@ -3,27 +3,22 @@
 namespace App\Http\Controllers;
 
 use Carbon\Carbon;
-use Illuminate\Http\Request;
 use App\Library\KeywordsParser;
 use App\Repositories\BookRepository;
+use Illuminate\Http\Request;
 
 class BookController extends Controller
 {
-    protected $book_repository;
-
-    public function __construct(BookRepository $book_repository)
+    public function __construct(private BookRepository $book_repository)
     {
-        $this->book_repository = $book_repository;
     }
 
     public function index(Request $request)
     {
         $keywords = KeywordsParser::parseFromString($request->keyword);
 
-        $limit = $request->limit ?? 30;
-        if ($limit > 120) {
-            $limit = 120;
-        }
+        // 1 ページの件数（既定 30、最大 120）
+        $limit = max(1, min((int) ($request->limit ?? 30), 120));
 
         $books = $this->book_repository->getBookSalesInfoList(
             limit: $limit,
@@ -38,14 +33,11 @@ class BookController extends Controller
             author_name: $request->author,
         );
 
-        $series_list = $this->book_repository->getSeriesList();
-        $genres = $this->book_repository->getGenres();
-        $params = [
+        return view('book.index', [
             'books' => $books,
-            'series_list' => $series_list,
-            'genres' => $genres,
-        ];
-        return view('book.index', $params);
+            'series_list' => $this->book_repository->getSeriesList(),
+            'genres' => $this->book_repository->getGenres(),
+        ]);
     }
 
     public function newRelease()

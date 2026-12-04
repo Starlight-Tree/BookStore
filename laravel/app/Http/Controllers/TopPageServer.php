@@ -11,19 +11,12 @@ class TopPageServer extends Controller
 {
     public function __invoke(NewsRepository $news_repository, BookRepository $book_repository, BannerRepository $banner_repository)
     {
-        $news_list = $news_repository->getNewsList(limit: 5);
-        $new_book_sales_info_list = $book_repository->getBookSalesInfoList(limit: 6, max_release_date: Carbon::now(), order_rule: 'release_date_desc');
-        $upcoming_book_sales_info_list = $book_repository->getBookSalesInfoList(limit: 6, min_release_date: Carbon::now(), order_rule: 'release_date_asc');
-        $recommend_book_sales_info_list = $book_repository->getBookSalesInfoList(limit: 6, recommend_status:1, order_rule: 'release_date_desc');
-        $banners = $banner_repository->getBanners(limit: 3);
-
-        $params = [
-            'news_list' => $news_list,
-            'new_book_sales_info_list' => $new_book_sales_info_list,
-            'upcoming_book_sales_info_list' => $upcoming_book_sales_info_list,
-            'recommend_book_sales_info_list' => $recommend_book_sales_info_list,
-            'banners' => $banners,
-        ];
-        return view('index', $params);
+        return view('index', [
+            'news_list' => $news_repository->getNewsList(limit: 5),
+            'new_book_sales_info_list' => $book_repository->getBookSalesInfoList(limit: 6, max_release_date: Carbon::now(), order_rule: 'release_date_desc'),
+            'upcoming_book_sales_info_list' => $book_repository->getBookSalesInfoList(limit: 6, min_release_date: Carbon::now(), order_rule: 'release_date_asc'),
+            'recommend_book_sales_info_list' => $book_repository->getBookSalesInfoList(limit: 6, recommend_status: 1, order_rule: 'release_date_desc'),
+            'banners' => $banner_repository->getBanners(limit: 3),
+        ]);
     }
 }

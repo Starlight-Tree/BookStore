@@ -7,16 +7,8 @@ use App\Repositories\CompanyRepository;
 
 class InfoController extends Controller
 {
-    protected $company_repository;
-
-    public function __construct(CompanyRepository $company_repository)
+    public function __construct(private CompanyRepository $company_repository)
     {
-        $this->company_repository = $company_repository;
-    }
-
-    public function contact()
-    {
-        return view('company.contact');
     }
 
     public function about()
@@ -42,6 +34,6 @@ class InfoController extends Controller
             abort(404);
         }
 
-        return view('company.company',['info' => $info]);
+        return view('company.company', ['info' => $info]);
     }
 }

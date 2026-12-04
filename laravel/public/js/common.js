@@ -53,17 +53,13 @@
     });
 })();
 
+// 書籍一覧の「表示順」「表示件数」: 選んだ値をクエリに入れて開き直す
 $(function () {
-    $('#order_rule').on("change", function () {
-        const val = $(this).val();
+    function reloadWith(name, value) {
         const url = new URL(location);
-        url.searchParams.set("order_rule",val);
+        url.searchParams.set(name, value);
         window.location.href = url.toString();
-    });
-    $('[id^=limit]').on("change", function () {
-        const val = $(this).val();
-        const url = new URL(location);
-        url.searchParams.set("limit",val);
-        window.location.href = url.toString();
-    });
+    }
+    $('#order_rule').on('change', function () { reloadWith('order_rule', $(this).val()); });
+    $('[id^=limit]').on('change', function () { reloadWith('limit', $(this).val()); });
 });

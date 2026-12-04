@@ -2,16 +2,12 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
 use App\Repositories\NewsRepository;
 
 class NewsController extends Controller
 {
-    protected $news_repository;
-
-    public function __construct(NewsRepository $news_repository)
+    public function __construct(private NewsRepository $news_repository)
     {
-        $this->news_repository = $news_repository;
     }
 
     public function index()
