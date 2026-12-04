@@ -1,0 +1,39 @@
+# CLAUDE.md
+
+BookStore。架空のオンライン書店「BOOK STORE」。北九州市の IT 人材育成プログラム「everiGo」の課題を、ポートフォリオとして仕上げたもの。本・お知らせ・会社情報はすべてダミー。
+PHP 8.1・Laravel 9（`laravel/`）、MySQL 5.7、Docker Compose、React 18 + TypeScript（`react/`。`/store/` に配る。Shopify Storefront API を使うが、ドメインとトークンは repo に無い）、HONDANA（`hondana/`。PHP 7.3 の配布サンプル）、CodeceptJS（`codeceptjs/`。ブラウザーのテスト）。
+入口は [README.md](README.md)。画面の表示名は `BOOK STORE`。
+
+## よく使うコマンド
+
+| 目的 | コマンド | 場所 |
+|---|---|---|
+| 起動 | `docker compose up -d --build laravel hondana mysql`。画面 <http://localhost>、HONDANA <http://localhost:81/admin/login> | ホスト |
+| ダミーデータ | `docker compose exec laravel php artisan db:seed` | ホスト |
+| React のビルド | `docker compose run --rm node sh -c 'npm ci && npm run build'`（`laravel/public/store` に出る。Git の管理外） | ホスト |
+| テスト | 初回だけ `cd laravel && composer install`、そのあと `php artisan test`（85 件） | 開発コンテナ |
+
+**ホストで `docker compose exec laravel php artisan test` を流さない。** テストはデータベースを初期化するので、開発用の `mysql`（ダミーデータ入り）が消える。開発コンテナの `DB_HOST` は使い捨ての `test-db` を指す。
+
+## 守ること
+
+- データはすべて架空。元の教材のブランド名は使わない。実在の会社・人の名前を足さない。
+- `.htpasswd`（配布サンプルの Basic 認証の資格情報）はコミットしない（`.gitignore` 済み。履歴からも外してある）。
+- `.env`・`.env.docker` の値を表示・ログ・コミットしない。
+- `hondana/` は配布のサンプル。動かすための最小の変更だけにする。
+- 既存ファイルの改行コード（CRLF のものが多い）を変えない。変えると差分が全行になる。
+- ポートは 80（画面）・81（HONDANA）・3306（MySQL）。変えない。
+- 変更したら、触れた範囲のテストを実行してから報告する。確認できていないことは、確認済みと書かない。
+
+## 開発コンテナ
+
+コードの変更・テスト・コミットは、開発コンテナ（`.devcontainer/`）で行う。ホストでやるのは、コンテナの作成・再ビルド・起動、`docker compose up` と `exec`、`.devcontainer/` の編集。
+- Compose プロジェクトは `bookstore`（ルートの `docker-compose.yml` の `name:`）。ホストと開発コンテナで同じ名前にしてあるので、ポートが衝突しない。
+- Docker は専用のプロキシ（`bookstore-docker-proxy`）経由。許可は、アプリの 3 コンテナの start / stop / restart と、一覧・ログの読み取りだけ。`exec`・`build`・コンテナの作成は、ホストで行う。
+- 開発コンテナは、開発用の `mysql` に届かない。テストの DB は `test-db`（MySQL 5.7。tmpfs。外へ出られないネットワーク）。
+
+## Git
+
+- コミットメッセージは Conventional Commits（`type(scope): 英語の命令形の要約`、件名 72 文字以内）。1 コミット 1 論理変更。`Co-Authored-By` は付けない。
+- ステージはパスを指定する（`git add -A` と `git add .` は使わない）。
+- リモートの作成・プッシュ・`git reset`・`git restore`・履歴の書き換えは、操作ごとに承認を得てから行う。
