@@ -4,6 +4,12 @@
 
 架空のオンライン書店「Starlight Books（星明かり書店）」です。北九州市の IT 人材育成プログラム「everiGo」の課題として作りました（PHP 8.1・Laravel 9・MySQL 5.7・Docker Compose・React）。本とお知らせの閲覧、会社情報の確認、お問い合わせの送信、会員登録とログインができます。本・お知らせ・会社情報は、すべて生成したダミーデータです。
 
+| 画面 | |
+|---|---|
+| **トップ**<br><a href="docs/screenshots/01-top.jpg"><img alt="トップ: ロゴ・ナビゲーション・バナーのカルーセル" src="docs/screenshots/01-top.jpg"></a> | **書籍一覧**<br><a href="docs/screenshots/02-books.jpg"><img alt="書籍一覧: 検索フォーム・並び順と件数のボタン・表紙の一覧" src="docs/screenshots/02-books.jpg"></a> |
+| **書籍詳細**<br><a href="docs/screenshots/03-book-detail.jpg"><img alt="書籍詳細: 表紙・発売日・価格・サイズ・ISBN・あらすじ" src="docs/screenshots/03-book-detail.jpg"></a> | **お知らせ**<br><a href="docs/screenshots/04-news.jpg"><img alt="お知らせの一覧（種別のラベルと日付）" src="docs/screenshots/04-news.jpg"></a> |
+| **会社概要**<br><a href="docs/screenshots/05-company.jpg"><img alt="会社概要とフッター" src="docs/screenshots/05-company.jpg"></a> |  |
+
 ## 機能
 
 - **本:** 一覧・詳細・新刊の画面。著者・シリーズ・消費税を扱います。

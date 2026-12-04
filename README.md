@@ -4,6 +4,12 @@ English | [日本語](README.ja.md)
 
 A fictional online bookstore, "Starlight Books", built as an assignment for everiGo, an IT training program run in Kitakyushu, Japan (PHP 8.1, Laravel 9, MySQL 5.7, Docker Compose, React). Visitors browse books and news, read company pages and send an inquiry; they can register and sign in. The book titles, news and company data are all generated dummy data.
 
+| Pages | |
+|---|---|
+| **Top**<br><a href="docs/screenshots/01-top.jpg"><img alt="Top page: logo, navigation and a banner carousel" src="docs/screenshots/01-top.jpg"></a> | **Books**<br><a href="docs/screenshots/02-books.jpg"><img alt="Book list: search form, sort and page-size buttons, and a cover grid" src="docs/screenshots/02-books.jpg"></a> |
+| **Book detail**<br><a href="docs/screenshots/03-book-detail.jpg"><img alt="Book detail: cover, release date, price, size, ISBN and description" src="docs/screenshots/03-book-detail.jpg"></a> | **News**<br><a href="docs/screenshots/04-news.jpg"><img alt="News list with category labels and dates" src="docs/screenshots/04-news.jpg"></a> |
+| **Company**<br><a href="docs/screenshots/05-company.jpg"><img alt="Company page with the footer" src="docs/screenshots/05-company.jpg"></a> |  |
+
 ## Features
 
 - **Books:** list, detail pages and a new-releases page, with authors, series and sales tax.
