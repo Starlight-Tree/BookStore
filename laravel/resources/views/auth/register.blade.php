@@ -1,6 +1,7 @@
 @extends('layouts.main')
 
 @section('title', __('Register'))
+@section('header_simple', true)
 
 @section('content')
 <article class="auth-page">

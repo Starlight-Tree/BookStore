@@ -1,9 +1,18 @@
+@props(['simple' => false])
+@if ($simple)
+<header class="hd-simple">
+    <h1><a href="{{ route('index') }}"><img src="{{ asset('image/common/logo.png') }}" alt="Starlight Books" /></a></h1>
+    <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">ダークモード</button>
+</header>
+@else
 <header>
-    <div id="Hd">
+    <div id="Hd"@unless (request()->routeIs('index')) class="hd--compact"@endunless>
         <div class="hd-logo">
             <h1><a href="{{ route('index') }}"><img src="{{ asset('image/common/logo.png') }}" alt="" /></a></h1>
+            @if (request()->routeIs('index'))
             <p>星明かり書店は、架空のオンライン書店です</p>
             <p>本との出会いを、夜空の星のように</p>
+            @endif
             <p>掲載している本やお知らせは、すべてダミーデータです</p>
         </div>
         <div class="hd-global">
@@ -26,20 +35,21 @@
                     <input class="hd-search__box--button" type="submit" id="" value="　">
                 </div>
             </form>
-            <div style="display:flex;justify-content:space-evenly">
+            <div class="hd-user">
                 @guest
-                <div><a href="{{ route('login') }}">ログイン</a></div>
-                <div><a href="{{ route('register') }}">会員登録</a></div>
+                <a href="{{ route('login') }}">ログイン</a>
+                <a href="{{ route('register') }}">会員登録</a>
                 @endguest
                 @auth
-                <div>
-                    <form method="POST" action="{{ route('logout') }}">
-                        @csrf
-                        <div><button type="submit">ログアウト</button></div>
-                    </form>
-                </div>
+                <a href="{{ route('profile.edit') }}">{{ Auth::user()->name }} さん</a>
+                <form method="POST" action="{{ route('logout') }}">
+                    @csrf
+                    <button type="submit">ログアウト</button>
+                </form>
                 @endauth
-                <div><button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">ダークモード</button></div>
+                <button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">ダークモード</button>
             </div>
         </div>
+    </div>
 </header>
+@endif

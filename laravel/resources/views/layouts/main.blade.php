@@ -39,7 +39,11 @@ $(function(){
 </head>
 
 <body>
+    @hasSection ('header_simple')
+    <x-header :simple="true" />
+    @else
     <x-header />
+    @endif
     @yield('content')
     <x-footer />
 </body>

@@ -636,6 +636,53 @@ img {
 
   .information-detail {
     margin-top: -30px; } }
+/********************ヘッダー（簡素版・会員の表示・TOP 以外の縮小）********************/
+/* ログイン・登録の画面は、ロゴとダークモードだけにする */
+.hd-simple {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 3%;
+  border-bottom: 1px solid var(--c-line-strong); }
+  .hd-simple h1 {
+    margin: 0;
+    line-height: 0; }
+  .hd-simple img {
+    height: 40px;
+    vertical-align: bottom; }
+
+/* 検索欄の下の「ログイン・会員登録（または会員名・ログアウト）・ダークモード」を 1 列に揃える */
+.hd-user {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  margin-top: 8px;
+  font-size: 14px; }
+  .hd-user a, .hd-user form button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--c-text);
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer; }
+
+@media screen and (min-width: 961px) {
+  /* TOP 以外は説明文が 1 行なので、ヘッダーを低くする */
+  #Hd.hd--compact {
+    height: 205px; }
+  .hd--compact .hd-global {
+    top: 125px; } }
+@media screen and (max-width: 960px) {
+  .hd-simple {
+    padding: 12px 4%; }
+    .hd-simple img {
+      height: 30px; }
+  .hd-user {
+    justify-content: center;
+    margin: 0 0 12px; } }
+
 /********************会員（ログイン・登録・会員情報）********************/
 .auth-page {
   max-width: 480px;
