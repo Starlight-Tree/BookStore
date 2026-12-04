@@ -101,4 +101,23 @@ class NewsRepositoryTest extends TestCase
         $this->assertEquals($news->value, $this->created_news->value);
         $this->assertEquals($news->update_date, $this->created_news->u_stamp);
     }
+
+    public function test_getNewsList_excludes_blog()
+    {
+        News::factory()->blog()->create(['name' => 'blog-post']);
+
+        $names = $this->news_repository->getNewsList(limit: 100)->pluck('name')->all();
+
+        $this->assertNotContains('blog-post', $names);
+        $this->assertCount(10, $names);
+    }
+
+    public function test_getBlogList_only_blog()
+    {
+        News::factory()->blog()->create(['name' => 'blog-post']);
+
+        $names = $this->news_repository->getBlogList(limit: 100)->pluck('name')->all();
+
+        $this->assertSame(['blog-post'], $names);
+    }
 }

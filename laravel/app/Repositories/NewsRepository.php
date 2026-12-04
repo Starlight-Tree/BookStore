@@ -2,22 +2,20 @@
 
 namespace App\Repositories;
 
+use App\Consts\NewsConsts;
 use App\Models\News;
-use Illuminate\Support\Facades\DB;
 
 class NewsRepository
 {
     public function getNewsList($limit, $use_paginate = false)
     {
-        $news_list_query = News::select('news.news_no', 'news.name', 'news.public_date', 'news_category.name as category')
-            ->leftJoin('news_category', 'news.news_category_no', '=', 'news_category.news_category_no')
-            ->orderBy('public_date', 'desc');
+        // ブログ記事は /blog に出すので、お知らせの一覧には入れない
+        $query = $this->selectNewsList()->where(function ($query) {
+            $query->whereNull('news.news_category_no')
+                ->orWhere('news.news_category_no', '<>', NewsConsts::BLOG_CATEGORY_NO);
+        });
 
-        if ($use_paginate) {
-            return $news_list_query->paginate($limit);
-        } else {
-            return $news_list_query->limit($limit)->get();
-        }
+        return $this->getResult($query, $limit, $use_paginate);
     }
 
     public function getNewsDetail($news_no)
@@ -29,22 +27,20 @@ class NewsRepository
 
     public function getBlogList($limit, $use_paginate = false)
     {
-        $blog_list_query = News::select('news.news_no', 'news.name', 'news.public_date', 'news_category.name as category')
-            ->leftJoin('news_category', 'news.news_category_no', '=', 'news_category.news_category_no')
-            ->where('news.news_category_no', '=', '4')
-            ->orderBy('public_date', 'desc');
+        $query = $this->selectNewsList()->where('news.news_category_no', NewsConsts::BLOG_CATEGORY_NO);
 
-        if ($use_paginate) {
-            return $blog_list_query->paginate($limit);
-        } else {
-            return $blog_list_query->limit($limit)->get();
-        }
+        return $this->getResult($query, $limit, $use_paginate);
     }
 
-    public function getBlogDetail($news_no)
+    private function selectNewsList()
     {
-        return News::select('news.name', 'news.value', 'news.u_stamp as update_date')
-            ->where('news.news_no', $news_no)
-            ->first();
+        return News::select('news.news_no', 'news.name', 'news.public_date', 'news_category.name as category')
+            ->leftJoin('news_category', 'news.news_category_no', '=', 'news_category.news_category_no')
+            ->orderBy('public_date', 'desc');
+    }
+
+    private function getResult($query, $limit, $use_paginate)
+    {
+        return $use_paginate ? $query->paginate($limit) : $query->limit($limit)->get();
     }
 }
