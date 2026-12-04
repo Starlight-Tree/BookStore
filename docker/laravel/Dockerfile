@@ -4,7 +4,7 @@ COPY ./react /app
 WORKDIR /app
 RUN npm ci && npm run build
 
-FROM --platform=linux/amd64 php:8.1-apache
+FROM --platform=linux/amd64 php:8.1.34-apache
 
 COPY ./docker/laravel/php.ini /usr/local/etc/php/
 COPY ./docker/laravel/000-default.conf /etc/apache2/sites-available/000-default.conf 

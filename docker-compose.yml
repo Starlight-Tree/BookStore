@@ -1,4 +1,5 @@
-version: "3"
+# ホストの docker compose と開発コンテナ（.devcontainer/）が、同じプロジェクトとして動くように名前を固定する。
+name: bookstore
 
 services:
   laravel:

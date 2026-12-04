@@ -1,4 +1,4 @@
-FROM --platform=linux/amd64 php:7.3-apache
+FROM --platform=linux/amd64 php:7.3.33-apache
 
 COPY ./docker/hondana/000-default.conf /etc/apache2/sites-available/000-default.conf 
 COPY ./hondana /var/www/sample
