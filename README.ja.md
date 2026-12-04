@@ -8,6 +8,8 @@
 
 **[Live demo](https://bookstore.starlight-tree.workers.dev)**（Google Cloud Run で公開しています。しばらくアクセスが無いあとの最初の 1 回は、表示が遅いことがあります）
 
+**デモ用アカウント**: `demo@example.com` / `StarlightDemo2026`（名前・メールアドレス・パスワードの変更と退会はできません）
+
 | トップ（バナーのカルーセル） | 書籍一覧（検索・並び順・件数） |
 |---|---|
 | <a href="docs/screenshots/01-top.jpg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/01-top-dark.jpg"><img alt="トップ: ロゴ・ナビゲーション・バナーのカルーセル" src="docs/screenshots/01-top.jpg"></picture></a> | <a href="docs/screenshots/02-books.jpg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/02-books-dark.jpg"><img alt="書籍一覧: 検索フォーム・並び順と件数のボタン・表紙の一覧" src="docs/screenshots/02-books.jpg"></picture></a> |
