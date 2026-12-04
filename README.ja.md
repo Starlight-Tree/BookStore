@@ -6,7 +6,7 @@
 
 架空のオンライン書店「Starlight Books（星明かり書店）」です。北九州市の IT 人材育成プログラム「everiGo」の課題として作りました（PHP 8.1・Laravel 9・PostgreSQL 18・Docker Compose・React）。本・お知らせ・ブログの閲覧、会社情報の確認、お問い合わせの送信、会員登録とログインができます。本・お知らせ・会社情報は、すべて生成したダミーデータです。
 
-**[Live demo](https://bookstore-mdvhutkdtq-an.a.run.app)**（Google Cloud Run で公開しています。しばらくアクセスが無いあとの最初の 1 回は、表示が遅いことがあります）
+**[Live demo](https://bookstore.starlight-tree.workers.dev)**（Google Cloud Run で公開しています。しばらくアクセスが無いあとの最初の 1 回は、表示が遅いことがあります）
 
 | トップ（バナーのカルーセル） | 書籍一覧（検索・並び順・件数） |
 |---|---|
@@ -54,7 +54,7 @@ docker compose run --rm node sh -c 'npm ci && npm run build'   # React アプリ
 
 ## デプロイ
 
-[公開サイト](https://bookstore-mdvhutkdtq-an.a.run.app)は、Google Cloud Run（東京）で動き、データベースは Prisma Postgres です。[cloudbuild.yaml](cloudbuild.yaml) が Cloud Build でイメージを作り、Artifact Registry に push します。Cloud Run Job が `php artisan migrate --force && php artisan db:seed --force` を実行します。アプリのキーとデータベースの URL は Secret Manager に置いています。アクセスが無いときは 0 台まで縮むので、しばらくあとの最初の 1 回は遅いことがあります。
+[公開サイト](https://bookstore.starlight-tree.workers.dev)は、Google Cloud Run（東京）で動き（前に小さな Cloudflare Worker〔[worker/](worker/)〕を置いています）、データベースは Prisma Postgres です。[cloudbuild.yaml](cloudbuild.yaml) が Cloud Build でイメージを作り、Artifact Registry に push します。Cloud Run Job が `php artisan migrate --force && php artisan db:seed --force` を実行します。アプリのキーとデータベースの URL は Secret Manager に置いています。アクセスが無いときは 0 台まで縮むので、しばらくあとの最初の 1 回は遅いことがあります。
 
 ## ドキュメント
 

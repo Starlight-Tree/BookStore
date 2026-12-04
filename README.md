@@ -6,7 +6,7 @@ English | [日本語](README.ja.md)
 
 A fictional online bookstore, "Starlight Books", built as an assignment for everiGo, an IT training program run in Kitakyushu, Japan (PHP 8.1, Laravel 9, PostgreSQL 18, Docker Compose, React). Visitors browse books, news and a blog, read company pages and send an inquiry; they can register and sign in. The book titles, news and company data are all generated dummy data.
 
-**[Live demo](https://bookstore-mdvhutkdtq-an.a.run.app)** (hosted on Google Cloud Run; the first request after a quiet period can be slow)
+**[Live demo](https://bookstore.starlight-tree.workers.dev)** (hosted on Google Cloud Run; the first request after a quiet period can be slow)
 
 | Top (banner carousel) | Books (search, sort and page size) |
 |---|---|
@@ -54,7 +54,7 @@ Tests: in the dev container (`.devcontainer/`), `cd laravel && composer install 
 
 ## Deployment
 
-The [live demo](https://bookstore-mdvhutkdtq-an.a.run.app) runs on Google Cloud Run (Tokyo) with Prisma Postgres as the database. [cloudbuild.yaml](cloudbuild.yaml) builds the image with Cloud Build and pushes it to Artifact Registry. A Cloud Run Job runs `php artisan migrate --force && php artisan db:seed --force`. The app key and the database URL are kept in Secret Manager. The service scales to zero when idle, so the first request after a pause can be slow.
+The [live demo](https://bookstore.starlight-tree.workers.dev) runs on Google Cloud Run (Tokyo) behind a small Cloudflare Worker ([worker/](worker/)), with Prisma Postgres as the database. [cloudbuild.yaml](cloudbuild.yaml) builds the image with Cloud Build and pushes it to Artifact Registry. A Cloud Run Job runs `php artisan migrate --force && php artisan db:seed --force`. The app key and the database URL are kept in Secret Manager. The service scales to zero when idle, so the first request after a pause can be slow.
 
 ## Documentation
 
