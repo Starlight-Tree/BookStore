@@ -20,7 +20,7 @@ html, body {
       vertical-align: bottom; }
 
   .hd-global {
-    background: #0F8299;
+    background: var(--c-brand);
     width: 100%; }
     .hd-global nav ul {
       display: flex;
@@ -30,11 +30,11 @@ html, body {
       .hd-global nav ul li {
         list-style: none;
         width: 25%;
-        border-right: 1px solid #ccc;
+        border-right: 1px solid var(--c-line-strong);
         font-size: 14px; }
         .hd-global nav ul li a {
           text-decoration: none;
-          color: #888;
+          color: var(--c-text-sub);
           line-height: 20px;
           display: block;
           padding: 15px 0; }
@@ -46,7 +46,7 @@ html, body {
     margin: 0 auto; }
 
   .hd-search__box--keyword {
-    border: 1px solid #ddd;
+    border: 1px solid var(--c-line-mid);
     width: 100%;
     line-height: 35px;
     height: 35px;
@@ -56,9 +56,9 @@ html, body {
     text-indent: 10px;
     border-radius: 5px; }
     .hd-search__box--keyword::placeholder {
-      color: #ccc; }
+      color: var(--c-placeholder); }
     .hd-search__box--keyword:-ms-input-placeholder {
-      color: #ccc; }
+      color: var(--c-placeholder); }
 
   .hd-search__box--button {
     position: absolute;
@@ -68,7 +68,7 @@ html, body {
     width: 35px; }
 
   #Ft {
-    background: #0F8299;
+    background: var(--c-brand);
     color: #fff;
     padding: 30px 5% 15px;
     margin-top: 60px; }

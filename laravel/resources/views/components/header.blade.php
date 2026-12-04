@@ -39,6 +39,7 @@
                     </form>
                 </div>
                 @endauth
+                <div><button type="button" id="theme-toggle" class="theme-toggle" aria-pressed="false">ダークモード</button></div>
             </div>
         </div>
 </header>
