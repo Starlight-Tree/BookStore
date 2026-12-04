@@ -23,8 +23,8 @@ A fictional online bookstore, "Starlight Books", built as an assignment for ever
 - **Company pages:** about, privacy, recruit and a contact form (confirm, then send; the input is validated and saved).
 - **Accounts:** register, sign in and edit the profile (Laravel Breeze), with Japanese screens and messages.
 - **Dark mode:** follows the OS setting, with a button in the header. The Laravel pages and `/store/` share the choice.
-- **Cover images:** served by Laravel's Apache from the images in [hondana/](hondana/) (HONDANA is the PHP 7.3 admin sample provided by the program; it works with MySQL only, so it is no longer started). The MySQL version, with HONDANA, is tagged `mysql-version`.
-- **React app at `/store/`:** a storefront built with React 18, TypeScript and Chakra UI on the Shopify Storefront API. It needs a Shopify domain and token (`REACT_APP_SHOPIFY_DOMAIN`, `REACT_APP_SHOPIFY_STOREFRONT_API_TOKEN`) that are not in this repository, so it loads but shows no products.
+- **Cover images:** served from [hondana/](hondana/), the PHP 7.3 admin sample provided by the program (MySQL only, so it is no longer started). The MySQL version is tagged `mysql-version`.
+- **React app at `/store/`:** a storefront (React 18, TypeScript, Chakra UI) on the Shopify Storefront API. The Shopify settings are not in this repository, so it loads but shows no products.
 - **Dummy data:** a seeder (Faker) creates 300 books, 250 news entries, 12 blog posts and 3 company records.
 
 ## Quick start
@@ -39,7 +39,7 @@ docker compose run --rm node sh -c 'npm ci && npm run build'   # React app into 
 - The database lives in `docker/postgres/data/` (not in Git). To start from an empty database, stop the containers and delete that folder.
 - The React build is optional: the Laravel pages work without it, and `/store/` shows products only with the Shopify settings above.
 
-Tests: in the dev container (`.devcontainer/`), `cd laravel && composer install && php artisan test` runs PHPUnit (feature and unit tests) against a throwaway PostgreSQL (`test-db`) that cannot reach the development database. **Do not run `php artisan test` against the development database** (for example `docker compose exec laravel php artisan test` on the host): the tests reset it, and you would have to run `db:seed` again. [codeceptjs/](codeceptjs/) holds browser tests (CodeceptJS with Puppeteer) that run against a base URL you set in its own `.env`.
+Tests: in the dev container (`.devcontainer/`), run `cd laravel && composer install && php artisan test` (PHPUnit, against a throwaway PostgreSQL). **Do not run it against the development database** (for example `docker compose exec laravel php artisan test` on the host): the tests reset it. Browser tests are in [codeceptjs/](codeceptjs/).
 
 ## Architecture
 
@@ -82,7 +82,7 @@ The documents are written in Japanese.
 
 ## About this repository
 
-A personal project published as a portfolio. It started in 2022 from a template distributed by the program, which ran on MySQL 5.7 (managed with phpMyAdmin) in Docker Compose. In December 2026 it was extended: the database moved to PostgreSQL (the MySQL version is kept as the tag `mysql-version`), and it gained the deployment on Cloud Run, dark mode, a dev container, Japanese sign-in screens and tests. It is not a real shop, and the books, news and company data are made up. It contains no secrets: `.env.docker` holds local development values only. Pattern-based secret checks are not a complete guarantee.
+A personal project published as a portfolio. It started in 2022 from the program's template (MySQL 5.7 with phpMyAdmin, in Docker Compose). In December 2026 it was extended: PostgreSQL instead of MySQL (the old version is the tag `mysql-version`), Cloud Run, dark mode, a dev container, Japanese sign-in screens and tests. It is not a real shop; the data is made up. It contains no secrets (`.env.docker` holds local development values only). Pattern-based secret checks are not a complete guarantee.
 
 ## License
 

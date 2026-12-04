@@ -23,8 +23,8 @@
 - **会社情報:** 会社概要・プライバシーポリシー・採用情報・お問い合わせフォーム（確認 → 送信。入力を検証して保存します）。
 - **会員:** 登録・ログイン・プロフィールの編集（Laravel Breeze）。画面とメッセージは日本語です。
 - **ダークモード:** OS の設定に従い、ヘッダーのボタンで切り替えられます。Laravel の画面と `/store/` で、選んだ色を共有します。
-- **表紙の画像:** Laravel の Apache が、[hondana/](hondana/) にある画像を配ります（HONDANA はプログラムが配布した PHP 7.3 の管理画面のサンプルです。MySQL 専用なので、今は起動しません）。MySQL 版（HONDANA つき）は、タグ `mysql-version` です。
-- **`/store/` の React アプリ:** React 18・TypeScript・Chakra UI で、Shopify の Storefront API を使うストア画面です。Shopify のドメインとトークン（`REACT_APP_SHOPIFY_DOMAIN`・`REACT_APP_SHOPIFY_STOREFRONT_API_TOKEN`）が要りますが、この repo には含めていません。画面は開きますが、商品は出ません。
+- **表紙の画像:** [hondana/](hondana/)（プログラムが配布した PHP 7.3 の管理画面のサンプル。MySQL 専用なので、今は起動しません）の画像を配ります。MySQL 版は、タグ `mysql-version` です。
+- **`/store/` の React アプリ:** React 18・TypeScript・Chakra UI で、Shopify の Storefront API を使うストア画面です。Shopify の設定はこの repo に含めていないので、画面は開きますが、商品は出ません。
 - **ダミーデータ:** シーダー（Faker）が、本 300 冊・お知らせ 250 件・ブログ 12 件・会社情報 3 件を作ります。
 
 ## クイックスタート
@@ -39,7 +39,7 @@ docker compose run --rm node sh -c 'npm ci && npm run build'   # React アプリ
 - データベースは `docker/postgres/data/` にあります（Git の管理外）。空の状態からやり直すときは、コンテナを止めてこのフォルダーを削除します。
 - React のビルドは任意です。Laravel の画面はビルドなしで動きます。`/store/` で商品を出すには、上の Shopify の設定が要ります。
 
-テスト: 開発コンテナ（`.devcontainer/`）で `cd laravel && composer install && php artisan test` を実行します。PHPUnit の機能テストと単体テストを、使い捨ての PostgreSQL（`test-db`）に対して流すので、開発用のデータベースには届きません。**開発用のデータベースに対して `php artisan test` を流さないでください**（たとえばホストでの `docker compose exec laravel php artisan test`）。テストがデータベースを初期化するので、`db:seed` をやり直すことになります。[codeceptjs/](codeceptjs/) は、ブラウザーのテスト（CodeceptJS と Puppeteer）です。対象の URL は、その中の `.env` に書きます。
+テスト: 開発コンテナ（`.devcontainer/`）で `cd laravel && composer install && php artisan test` を実行します（PHPUnit。使い捨ての PostgreSQL に対して流します）。**開発用のデータベースに対しては流さないでください**（たとえばホストでの `docker compose exec laravel php artisan test`）。テストがデータベースを初期化します。ブラウザーのテストは [codeceptjs/](codeceptjs/) です。
 
 ## アーキテクチャ
 
@@ -82,7 +82,7 @@ flowchart LR
 
 ## このリポジトリについて
 
-ポートフォリオとして公開している個人開発です。2022 年に、プログラムが配布した雛形（Docker Compose の MySQL 5.7。phpMyAdmin で操作）から作りました。2026 年 12 月に、データベースを PostgreSQL に移し（移行前の MySQL 版はタグ `mysql-version`）、Cloud Run での公開・ダークモード・開発コンテナ・日本語のログイン画面・テストを足しました。実在の店ではなく、本・お知らせ・会社情報は架空のデータです。秘密情報は含みません（`.env.docker` はローカル開発用の値だけです）。パターンによる秘密の検査は、完全な保証ではありません。
+ポートフォリオとして公開している個人開発です。2022 年に、プログラムの雛形（Docker Compose の MySQL 5.7。phpMyAdmin で操作）から作り、2026 年 12 月に、PostgreSQL への移行（移行前はタグ `mysql-version`）・Cloud Run での公開・ダークモード・開発コンテナ・日本語のログイン画面・テストを足しました。実在の店ではなく、データは架空です。秘密情報は含みません（`.env.docker` はローカル開発用の値だけです）。パターンによる秘密の検査は、完全な保証ではありません。
 
 ## ライセンス
 
