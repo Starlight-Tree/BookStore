@@ -33,6 +33,7 @@ const ProductCard = (props: Props) => {
         <Card
           h="100%"
           bg="gray.50"
+          _dark={{ bg: "gray.700" }}
           imgSrc={images[0]?.src}
           {...(soldOut && soldOutCardProps)}
         >

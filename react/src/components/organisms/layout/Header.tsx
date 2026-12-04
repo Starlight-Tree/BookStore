@@ -1,6 +1,7 @@
 import { Box, Flex, Spacer } from "@chakra-ui/react";
 import React from "react";
 import BrandLogo from "../../atoms/BrandLogo";
+import ColorModeIconButton from "../../atoms/iconButton/ColorModeIconButton";
 import GuideLinkIconButton from "../../atoms/iconButton/GuideLinkIconButton";
 import Container from "../../atoms/layout/Container";
 import CartIconButton from "../cart/icon/CartIconButton";
@@ -15,6 +16,7 @@ const Header = () => {
           <Spacer />
 
           <GuideLinkIconButton />
+          <ColorModeIconButton />
           <CartIconButton />
         </Flex>
       </Container>

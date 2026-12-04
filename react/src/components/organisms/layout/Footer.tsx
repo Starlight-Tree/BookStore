@@ -5,7 +5,7 @@ import Container from "../../atoms/layout/Container";
 
 const Footer = () => {
   return (
-    <Box as="footer" bg="gray.500">
+    <Box as="footer" bg="gray.500" _dark={{ bg: "gray.700" }}>
       <Container>
         <VStack py={8}>
           <BrandLogo w={{ base: "60%", lg: "30%" }} m="auto" />

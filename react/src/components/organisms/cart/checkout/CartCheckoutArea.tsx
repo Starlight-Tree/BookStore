@@ -15,7 +15,13 @@ const CartCheckoutArea = () => {
 
   return (
     <Box p={8}>
-      <VStack bg="gray.50" borderRadius={12} p={8} spacing={8}>
+      <VStack
+        bg="gray.50"
+        _dark={{ bg: "gray.700" }}
+        borderRadius={12}
+        p={8}
+        spacing={8}
+      >
         <Flex w="100%" justify="space-between" align="center">
           <Text fontSize={16}>合計金額(税込)</Text>
           <Price fontSize={28} fontWeight="bold" price={totalPrice} />
@@ -30,7 +36,9 @@ const CartCheckoutArea = () => {
 
         <CheckoutButton checkoutUrl={checkoutUrl} />
 
-        <Text color="red">※ テスト決済画面に遷移します</Text>
+        <Text color="red" _dark={{ color: "red.300" }}>
+          ※ テスト決済画面に遷移します
+        </Text>
       </VStack>
     </Box>
   );

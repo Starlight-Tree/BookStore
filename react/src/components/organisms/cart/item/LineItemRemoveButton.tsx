@@ -21,6 +21,7 @@ const LineItemRemoveButton = (props: Props) => {
     <IconButton
       bg="transparent"
       color="black"
+      _dark={{ color: "white" }}
       aria-label={`${item.title}を削除する`}
       icon={<Icon as={AiOutlineCloseCircle} />}
       onClick={onClickRemoveButton}

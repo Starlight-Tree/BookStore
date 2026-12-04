@@ -16,6 +16,7 @@ const LineItem = (props: Props) => {
       pos="relative"
       bg="white"
       borderColor="gray.200"
+      _dark={{ bg: "gray.700", borderColor: "gray.600" }}
       borderWidth={2}
       borderRadius={12}
       p={4}

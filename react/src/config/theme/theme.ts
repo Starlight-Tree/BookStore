@@ -1,6 +1,14 @@
-import { extendTheme } from "@chakra-ui/react";
+import { extendTheme, ThemeConfig } from "@chakra-ui/react";
+
+// 色モードは OS の設定に従い、ヘッダーのボタンで切り替える。
+// 選んだ値は localStorage の "chakra-ui-color-mode" に入り、Laravel 側の画面（common.js）も同じキーを読む。
+const config: ThemeConfig = {
+  initialColorMode: "system",
+  useSystemColorMode: false,
+};
 
 const theme = extendTheme({
+  config,
   styles: {
     global: {
       body: {
@@ -8,8 +16,10 @@ const theme = extendTheme({
       },
     },
   },
-  colors: {
-    brand: "#0F8299",
+  semanticTokens: {
+    colors: {
+      brand: { default: "#0F8299", _dark: "#0C6B7D" },
+    },
   },
 });
 
