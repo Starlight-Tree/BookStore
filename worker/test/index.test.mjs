@@ -54,3 +54,34 @@ test("POST は本文と方法をそのまま渡す", async () => {
   assert.equal(seen.init.method, "POST");
   assert.equal(await new Response(seen.init.body).text(), "email=a%40example.com");
 });
+
+function redirect(location, status = 301) {
+  globalThis.fetch = async () =>
+    new Response(null, { status, headers: { Location: location, "Set-Cookie": "s=1; Path=/" } });
+}
+
+test("Cloud Run のホスト名への Location は、公開側のホスト名（https）に書き換える", async () => {
+  redirect("http://bookstore-mdvhutkdtq-an.a.run.app/store/?a=1#top");
+  const res = await worker.fetch(new Request("https://bookstore.starlight-tree.workers.dev/store"));
+  assert.equal(res.status, 301);
+  assert.equal(res.headers.get("Location"), "https://bookstore.starlight-tree.workers.dev/store/?a=1#top");
+  assert.equal(res.headers.get("Set-Cookie"), "s=1; Path=/");
+});
+
+test("相対の Location と、別のホストへの Location は、そのまま返す", async () => {
+  redirect("/login");
+  let res = await worker.fetch(new Request("https://bookstore.starlight-tree.workers.dev/mypage"));
+  assert.equal(res.headers.get("Location"), "/login");
+  redirect("https://example.com/next", 302);
+  res = await worker.fetch(new Request("https://bookstore.starlight-tree.workers.dev/out"));
+  assert.equal(res.status, 302);
+  assert.equal(res.headers.get("Location"), "https://example.com/next");
+});
+
+test("Location が無い応答は、そのまま返す", async () => {
+  capture();
+  const res = await worker.fetch(new Request("https://bookstore.starlight-tree.workers.dev/"));
+  assert.equal(res.status, 200);
+  assert.equal(res.headers.get("Location"), null);
+  assert.equal(await res.text(), "ok");
+});
