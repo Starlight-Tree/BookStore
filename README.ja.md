@@ -59,4 +59,4 @@ PHPUnit の機能テストと単体テスト（本・お知らせ・バナー・
 
 ## ライセンス
 
-[MIT](LICENSE)。`hondana/` は everiGo が配布したサンプルで、このライセンスの対象外です。
+[MIT](LICENSE)。

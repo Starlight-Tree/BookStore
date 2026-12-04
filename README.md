@@ -59,4 +59,4 @@ A learning assignment, not a real shop. It started from a template distributed b
 
 ## License
 
-[MIT](LICENSE). `hondana/` is a sample provided by everiGo and is not covered by this license.
+[MIT](LICENSE).
