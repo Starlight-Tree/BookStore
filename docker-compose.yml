@@ -9,33 +9,43 @@ services:
     ports:
       - 80:80
     env_file: .env.docker
+    environment:
+      # DB は PostgreSQL。env_file の値より、ここが優先される
+      DB_CONNECTION: pgsql
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_DATABASE: sample_db
+      DB_USERNAME: sample
+      DB_PASSWORD: sample
+      # 画像は同じホストから配る（Apache の Alias。空文字なら /web/img/... の相対パスのまま）
+      HONDANA_URL: ""
     volumes:
       - ./laravel:/var/www/html
       - /var/www/html/vendor
+      - ./hondana/httpdocs/web/img/uploads:/var/www/hondana-img/uploads:ro
     depends_on:
-      - mysql
+      postgres:
+        condition: service_healthy
 
-  hondana:
-    build:
-      context: .
-      dockerfile: ./docker/hondana/Dockerfile
+  postgres:
+    image: postgres:18-alpine
     ports:
-      - 81:80
-    env_file: .env.docker
+      - 127.0.0.1:5432:5432
+    environment:
+      POSTGRES_DB: sample_db
+      POSTGRES_USER: sample
+      POSTGRES_PASSWORD: sample
+      TZ: Asia/Tokyo
     volumes:
-      - ./hondana:/var/www/sample
-    depends_on:
-      - mysql
-
-  mysql:
-    build:
-      context: .
-      dockerfile: ./docker/mysql/Dockerfile
-    ports:
-      - 3306:3306
-    env_file: .env.docker
-    volumes:
-      - ./docker/mysql/data:/var/lib/mysql
+      # PostgreSQL 18 のイメージは /var/lib/postgresql の下に版ごとの領域を作る
+      - ./docker/postgres/data:/var/lib/postgresql
+      # データ領域が空のときだけ、スキーマと初期データ（マスタ）を読み込む。Laravel の migration も同じ SQL を使う
+      - ./laravel/database/initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U sample -d sample_db"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
 
   node:
     image: "node:16.15"
