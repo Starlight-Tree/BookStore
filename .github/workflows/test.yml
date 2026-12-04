@@ -9,25 +9,26 @@ jobs:
     runs-on: ubuntu-latest
     
     services:
-      mysql:
-        image: mysql:5.7
+      postgres:
+        image: postgres:18
         ports:
-        - 3306:3306
+        - 5432:5432
         env:
-          MYSQL_DATABASE: sample_db
-          MYSQL_ROOT_PASSWORD: test
-        options: --health-cmd "mysqladmin ping -h localhost" --health-interval 20s --health-timeout 10s --health-retries 10
+          POSTGRES_DB: sample_db
+          POSTGRES_PASSWORD: test
+        options: --health-cmd "pg_isready -U postgres" --health-interval 10s --health-timeout 5s --health-retries 10
     env:
-        DB_CONNECTION: mysql
+        DB_CONNECTION: pgsql
         DB_HOST: 127.0.0.1
-        DB_PORT: 3306
+        DB_PORT: 5432
         DB_DATABASE: sample_db
-        DB_USER_NAME: root
+        DB_USERNAME: postgres
         DB_PASSWORD: test
     steps:
     - uses: shivammathur/setup-php@15c43e89cdef867065b0213be354c2841860869e
       with:
         php-version: '8.1'
+        extensions: pdo_pgsql
     - uses: actions/checkout@v2
     - name: Copy .env
       run: php -r "file_exists('.env') || copy('.env.example', '.env');"
