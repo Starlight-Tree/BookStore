@@ -53,4 +53,4 @@ A learning assignment, not a real shop. It started from a template distributed b
 
 ## License
 
-No license file. The code builds on training materials from everiGo, so it is not offered for reuse.
+[MIT](LICENSE). `hondana/` is a sample provided by everiGo and is not covered by this license.
