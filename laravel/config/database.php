@@ -75,7 +75,8 @@ return [
             'prefix' => '',
             'prefix_indexes' => true,
             'schema' => 'public',
-            'sslmode' => 'prefer',
+            // 外部の PostgreSQL（Prisma Postgres）は TLS 必須。本番は DB_SSLMODE=require
+            'sslmode' => env('DB_SSLMODE', 'prefer'),
             // 画面の「今」（NOW()）を日本時間にそろえる。接続ごとにセッションの時間帯を設定する
             'timezone' => 'Asia/Tokyo',
         ],
