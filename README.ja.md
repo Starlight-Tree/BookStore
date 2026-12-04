@@ -1,26 +1,31 @@
 # BookStore
 
+[![CI](https://github.com/Starlight-Tree/BookStore/actions/workflows/test.yml/badge.svg)](https://github.com/Starlight-Tree/BookStore/actions/workflows/test.yml)
+
 [English](README.md) | 日本語
 
-架空のオンライン書店「Starlight Books（星明かり書店）」です。北九州市の IT 人材育成プログラム「everiGo」の課題として作りました（PHP 8.1・Laravel 9・MySQL 5.7・Docker Compose・React）。本とお知らせの閲覧、会社情報の確認、お問い合わせの送信、会員登録とログインができます。本・お知らせ・会社情報は、すべて生成したダミーデータです。
+架空のオンライン書店「Starlight Books（星明かり書店）」です。北九州市の IT 人材育成プログラム「everiGo」の課題として作りました（PHP 8.1・Laravel 9・MySQL 5.7・Docker Compose・React）。本・お知らせ・ブログの閲覧、会社情報の確認、お問い合わせの送信、会員登録とログインができます。本・お知らせ・会社情報は、すべて生成したダミーデータです。
 
-| 画面 | |
+| トップ（バナーのカルーセル） | 書籍一覧（検索・並び順・件数） |
 |---|---|
-| **トップ**<br><a href="docs/screenshots/01-top.jpg"><img alt="トップ: ロゴ・ナビゲーション・バナーのカルーセル" src="docs/screenshots/01-top.jpg"></a> | **書籍一覧**<br><a href="docs/screenshots/02-books.jpg"><img alt="書籍一覧: 検索フォーム・並び順と件数のボタン・表紙の一覧" src="docs/screenshots/02-books.jpg"></a> |
-| **書籍詳細**<br><a href="docs/screenshots/03-book-detail.jpg"><img alt="書籍詳細: 表紙・発売日・価格・サイズ・ISBN・あらすじ" src="docs/screenshots/03-book-detail.jpg"></a> | **お知らせ**<br><a href="docs/screenshots/04-news.jpg"><img alt="お知らせの一覧（種別のラベルと日付）" src="docs/screenshots/04-news.jpg"></a> |
-| **会社概要**<br><a href="docs/screenshots/05-company.jpg"><img alt="会社概要とフッター" src="docs/screenshots/05-company.jpg"></a> |  |
+| <a href="docs/screenshots/01-top.jpg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/01-top-dark.jpg"><img alt="トップ: ロゴ・ナビゲーション・バナーのカルーセル" src="docs/screenshots/01-top.jpg"></picture></a> | <a href="docs/screenshots/02-books.jpg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/02-books-dark.jpg"><img alt="書籍一覧: 検索フォーム・並び順と件数のボタン・表紙の一覧" src="docs/screenshots/02-books.jpg"></picture></a> |
 
-## 機能
+| 書籍詳細 | お知らせ |
+|---|---|
+| <a href="docs/screenshots/03-book-detail.jpg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/03-book-detail-dark.jpg"><img alt="書籍詳細: 表紙・著者・発売日・価格・サイズ・ページ数・在庫状況・ISBN" src="docs/screenshots/03-book-detail.jpg"></picture></a> | <a href="docs/screenshots/04-news.jpg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/04-news-dark.jpg"><img alt="お知らせの一覧（種別のラベルと日付）" src="docs/screenshots/04-news.jpg"></picture></a> |
 
-- **本:** 一覧・詳細・新刊の画面。著者・シリーズ・消費税を扱います。
-- **お知らせとブログ:** 公開済みの記事だけを表示します。未公開は 404 です。
-- **会社情報:** 会社概要・プライバシーポリシー・採用情報・お問い合わせフォーム（確認 → 送信）。
-- **会員:** 登録・ログイン・プロフィールの編集（Laravel Breeze）。
+## 特徴
+
+- **本:** 一覧・詳細・新刊の画面。著者・シリーズ・ページ数・在庫状況・消費税を扱います。トップには、おすすめ・新刊・刊行予定の本を出します。
+- **お知らせとブログ:** 公開済みの記事だけを表示します。未公開は 404 です。ブログは別の一覧です。
+- **会社情報:** 会社概要・プライバシーポリシー・採用情報・お問い合わせフォーム（確認 → 送信。入力を検証して保存します）。
+- **会員:** 登録・ログイン・プロフィールの編集（Laravel Breeze）。画面とメッセージは日本語です。
+- **ダークモード:** OS の設定に従い、ヘッダーのボタンで切り替えられます。Laravel の画面と `/store/` で、選んだ色を共有します。
 - **HONDANA:** プログラムが配布した PHP 7.3 の管理画面のサンプル。同じ MySQL のデータベースを管理します（[hondana/](hondana/)）。
 - **`/store/` の React アプリ:** React 18・TypeScript・Chakra UI で、Shopify の Storefront API を使うストア画面です。Shopify のドメインとトークン（`REACT_APP_SHOPIFY_DOMAIN`・`REACT_APP_SHOPIFY_STOREFRONT_API_TOKEN`）が要りますが、この repo には含めていません。画面は開きますが、商品は出ません。
-- **ダミーデータ:** シーダー（Faker）が、本 300 冊・お知らせ 250 件・会社情報 3 件を作ります。
+- **ダミーデータ:** シーダー（Faker）が、本 300 冊・お知らせ 250 件・ブログ 12 件・会社情報 3 件を作ります。
 
-## 構成
+## アーキテクチャ
 
 ```mermaid
 flowchart LR
@@ -33,11 +38,11 @@ flowchart LR
 
 Compose は `laravel`・`hondana`・`mysql` を動かします。`node` は React アプリのビルドと開発用です。スキーマは、MySQL のデータ領域が空のときに `docker/mysql/initdb.d/` から読み込まれます。コンテナは `linux/amd64` なので、Apple シリコンではエミュレーションで動きます。
 
-## 起動手順
+## クイックスタート
 
 ```bash
 docker compose up -d --build laravel hondana mysql
-docker compose exec laravel php artisan db:seed        # ダミーの本・お知らせ・会社情報
+docker compose exec laravel php artisan db:seed        # ダミーの本・お知らせ・ブログ・会社情報
 docker compose run --rm node sh -c 'npm ci && npm run build'   # React アプリを laravel/public/store へ
 ```
 
@@ -45,18 +50,22 @@ docker compose run --rm node sh -c 'npm ci && npm run build'   # React アプリ
 - データベースは `docker/mysql/data/` にあります（Git の管理外）。空の状態からやり直すときは、コンテナを止めてこのフォルダーを削除します。
 - React のビルドは任意です。Laravel の画面はビルドなしで動きます。`/store/` で商品を出すには、上の Shopify の設定が要ります。
 
-## テスト
+テスト: 開発コンテナ（`.devcontainer/`）で `cd laravel && composer install && php artisan test` を実行します。PHPUnit の機能テストと単体テストを、使い捨ての MySQL（`test-db`）に対して流すので、開発用のデータベースには届きません。**開発用のデータベースに対して `php artisan test` を流さないでください**（たとえばホストでの `docker compose exec laravel php artisan test`）。テストがデータベースを初期化するので、`db:seed` をやり直すことになります。[codeceptjs/](codeceptjs/) は、ブラウザーのテスト（CodeceptJS と Puppeteer）です。対象の URL は、その中の `.env` に書きます。
 
-```bash
-docker compose exec laravel php artisan test
-```
+## ドキュメント
 
-PHPUnit の機能テストと単体テスト（本・お知らせ・バナー・税・キーワードの解析・ログイン）です。**データベースが初期化される**ので、終わったら `db:seed` をやり直してください。開発コンテナ（`.devcontainer/`）なら、使い捨ての MySQL（`test-db`）に対してテストを流すので、開発用のデータベースは消えません（`cd laravel && composer install && php artisan test`）。[codeceptjs/](codeceptjs/) は、ブラウザーのテスト（CodeceptJS と Puppeteer）です。対象の URL は、その中の `.env` に書きます。
+文書は日本語です。
+
+| 文書 | 内容 |
+|---|---|
+| [CLAUDE.md](CLAUDE.md) | 開発の規約（AI エージェント向け） |
+| [codeceptjs/README.md](codeceptjs/README.md) | ブラウザーのテスト（CodeceptJS）の準備と使い方 |
+| [react/README.md](react/README.md) | `/store/` の React アプリの準備（Shopify Buy SDK） |
 
 ## このリポジトリについて
 
-実在の店ではなく、学習の課題です。プログラムが配布した雛形から作りました。本・お知らせ・会社情報は架空のデータです。秘密は含みません（`.env.docker` はローカル開発用の値だけです）。
+ポートフォリオとして公開している個人開発です。プログラムが配布した雛形から作り、そのあとで、ダークモード・開発コンテナ・日本語のログイン画面・テストを足しました。実在の店ではなく、本・お知らせ・会社情報は架空のデータです。秘密情報は含みません（`.env.docker` はローカル開発用の値だけです）。パターンによる秘密の検査は、完全な保証ではありません。
 
 ## ライセンス
 
-[MIT](LICENSE)。
+[MIT](LICENSE)

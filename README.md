@@ -1,24 +1,29 @@
 # BookStore
 
+[![CI](https://github.com/Starlight-Tree/BookStore/actions/workflows/test.yml/badge.svg)](https://github.com/Starlight-Tree/BookStore/actions/workflows/test.yml)
+
 English | [日本語](README.ja.md)
 
-A fictional online bookstore, "Starlight Books", built as an assignment for everiGo, an IT training program run in Kitakyushu, Japan (PHP 8.1, Laravel 9, MySQL 5.7, Docker Compose, React). Visitors browse books and news, read company pages and send an inquiry; they can register and sign in. The book titles, news and company data are all generated dummy data.
+A fictional online bookstore, "Starlight Books", built as an assignment for everiGo, an IT training program run in Kitakyushu, Japan (PHP 8.1, Laravel 9, MySQL 5.7, Docker Compose, React). Visitors browse books, news and a blog, read company pages and send an inquiry; they can register and sign in. The book titles, news and company data are all generated dummy data.
 
-| Pages | |
+| Top (banner carousel) | Books (search, sort and page size) |
 |---|---|
-| **Top**<br><a href="docs/screenshots/01-top.jpg"><img alt="Top page: logo, navigation and a banner carousel" src="docs/screenshots/01-top.jpg"></a> | **Books**<br><a href="docs/screenshots/02-books.jpg"><img alt="Book list: search form, sort and page-size buttons, and a cover grid" src="docs/screenshots/02-books.jpg"></a> |
-| **Book detail**<br><a href="docs/screenshots/03-book-detail.jpg"><img alt="Book detail: cover, release date, price, size, ISBN and description" src="docs/screenshots/03-book-detail.jpg"></a> | **News**<br><a href="docs/screenshots/04-news.jpg"><img alt="News list with category labels and dates" src="docs/screenshots/04-news.jpg"></a> |
-| **Company**<br><a href="docs/screenshots/05-company.jpg"><img alt="Company page with the footer" src="docs/screenshots/05-company.jpg"></a> |  |
+| <a href="docs/screenshots/01-top.jpg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/01-top-dark.jpg"><img alt="Top page: logo, navigation and a banner carousel" src="docs/screenshots/01-top.jpg"></picture></a> | <a href="docs/screenshots/02-books.jpg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/02-books-dark.jpg"><img alt="Book list: search form, sort and page-size buttons, and a cover grid" src="docs/screenshots/02-books.jpg"></picture></a> |
+
+| Book detail | News |
+|---|---|
+| <a href="docs/screenshots/03-book-detail.jpg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/03-book-detail-dark.jpg"><img alt="Book detail: cover, author, release date, price, size, page count, stock status and ISBN" src="docs/screenshots/03-book-detail.jpg"></picture></a> | <a href="docs/screenshots/04-news.jpg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/04-news-dark.jpg"><img alt="News list with category labels and dates" src="docs/screenshots/04-news.jpg"></picture></a> |
 
 ## Features
 
-- **Books:** list, detail pages and a new-releases page, with authors, series and sales tax.
-- **News and blog:** published entries only; unpublished ones return 404.
-- **Company pages:** about, privacy, recruit and a contact form (confirm, then send).
-- **Accounts:** register, sign in and edit the profile (Laravel Breeze).
+- **Books:** list, detail pages and a new-releases page, with authors, series, page count, stock status and sales tax. The top page shows recommended books, new releases and upcoming ones.
+- **News and blog:** published entries only; unpublished ones return 404. The blog has its own list.
+- **Company pages:** about, privacy, recruit and a contact form (confirm, then send; the input is validated and saved).
+- **Accounts:** register, sign in and edit the profile (Laravel Breeze), with Japanese screens and messages.
+- **Dark mode:** follows the OS setting, with a button in the header. The Laravel pages and `/store/` share the choice.
 - **HONDANA:** a PHP 7.3 admin sample provided by the program. It manages the same MySQL database ([hondana/](hondana/)).
 - **React app at `/store/`:** a storefront built with React 18, TypeScript and Chakra UI on the Shopify Storefront API. It needs a Shopify domain and token (`REACT_APP_SHOPIFY_DOMAIN`, `REACT_APP_SHOPIFY_STOREFRONT_API_TOKEN`) that are not in this repository, so it loads but shows no products.
-- **Dummy data:** a seeder (Faker) creates 300 books, 250 news entries and 3 company records.
+- **Dummy data:** a seeder (Faker) creates 300 books, 250 news entries, 12 blog posts and 3 company records.
 
 ## Architecture
 
@@ -37,7 +42,7 @@ Compose runs `laravel`, `hondana` and `mysql`; `node` is only for building and d
 
 ```bash
 docker compose up -d --build laravel hondana mysql
-docker compose exec laravel php artisan db:seed        # dummy books, news and company data
+docker compose exec laravel php artisan db:seed        # dummy books, news, blog posts and company data
 docker compose run --rm node sh -c 'npm ci && npm run build'   # React app into laravel/public/store
 ```
 
@@ -45,18 +50,22 @@ docker compose run --rm node sh -c 'npm ci && npm run build'   # React app into 
 - The database lives in `docker/mysql/data/` (not in Git). To start from an empty database, stop the containers and delete that folder.
 - The React build is optional: the Laravel pages work without it, and `/store/` shows products only with the Shopify settings above.
 
-## Tests
+Tests: in the dev container (`.devcontainer/`), `cd laravel && composer install && php artisan test` runs PHPUnit (feature and unit tests) against a throwaway MySQL (`test-db`) that cannot reach the development database. **Do not run `php artisan test` against the development database** (for example `docker compose exec laravel php artisan test` on the host): the tests reset it, and you would have to run `db:seed` again. [codeceptjs/](codeceptjs/) holds browser tests (CodeceptJS with Puppeteer) that run against a base URL you set in its own `.env`.
 
-```bash
-docker compose exec laravel php artisan test
-```
+## Documentation
 
-PHPUnit feature and unit tests (books, news, banners, tax, keyword parsing, sign-in). **They reset the database**, so run `db:seed` again afterwards. A dev container (`.devcontainer/`) avoids this: it runs the tests against a throwaway MySQL (`test-db`) that cannot reach the development database (`cd laravel && composer install && php artisan test`). [codeceptjs/](codeceptjs/) holds browser tests (CodeceptJS with Puppeteer) that run against a base URL you set in its own `.env`.
+The documents are written in Japanese.
 
-## About
+| Document | Contents |
+|---|---|
+| [CLAUDE.md](CLAUDE.md) | Development conventions (for AI agents) |
+| [codeceptjs/README.md](codeceptjs/README.md) | Setup and use of the browser tests (CodeceptJS) |
+| [react/README.md](react/README.md) | Setup of the React app at `/store/` (Shopify Buy SDK) |
 
-A learning assignment, not a real shop. It started from a template distributed by the program. The books, news and company data are made up. It contains no secrets: `.env.docker` holds local development values only.
+## About this repository
+
+A personal project published as a portfolio. It started from a template distributed by the program and was extended afterwards (dark mode, a dev container, Japanese sign-in screens, tests). It is not a real shop, and the books, news and company data are made up. It contains no secrets: `.env.docker` holds local development values only. Pattern-based secret checks are not a complete guarantee.
 
 ## License
 
-[MIT](LICENSE).
+[MIT](LICENSE)

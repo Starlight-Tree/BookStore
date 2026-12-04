@@ -11,7 +11,7 @@ PHP 8.1・Laravel 9（`laravel/`）、MySQL 5.7、Docker Compose、React 18 + Ty
 | 起動 | `docker compose up -d --build laravel hondana mysql`。画面 <http://localhost>、HONDANA <http://localhost:81/admin/login> | ホスト |
 | ダミーデータ | `docker compose exec laravel php artisan db:seed` | ホスト |
 | React のビルド | `docker compose run --rm node sh -c 'npm ci && npm run build'`（`laravel/public/store` に出る。Git の管理外） | ホスト |
-| テスト | 初回だけ `cd laravel && composer install`、そのあと `php artisan test`（85 件） | 開発コンテナ |
+| テスト | 初回だけ `cd laravel && composer install`、そのあと `php artisan test`（93 件） | 開発コンテナ |
 
 **ホストで `docker compose exec laravel php artisan test` を流さない。** テストはデータベースを初期化するので、開発用の `mysql`（ダミーデータ入り）が消える。開発コンテナの `DB_HOST` は使い捨ての `test-db` を指す。
 
