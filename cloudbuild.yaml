@@ -1,0 +1,15 @@
+# Cloud Build でイメージを作って Artifact Registry へ push する（手元の arm64 でのエミュレーションビルドを避ける）。
+# 使い方: gcloud builds submit --config=cloudbuild.yaml --region=asia-northeast1 --substitutions=_TAG=<タグ> .
+steps:
+  - name: gcr.io/cloud-builders/docker
+    args:
+      - build
+      - -f
+      - docker/laravel/Dockerfile
+      - -t
+      - asia-northeast1-docker.pkg.dev/$PROJECT_ID/bookstore/app:$_TAG
+      - .
+images:
+  - asia-northeast1-docker.pkg.dev/$PROJECT_ID/bookstore/app:$_TAG
+options:
+  logging: CLOUD_LOGGING_ONLY
