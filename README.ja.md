@@ -29,6 +29,8 @@
 
 ## アーキテクチャ
 
+### ローカル（Docker Compose）
+
 ```mermaid
 flowchart LR
     B[ブラウザー] --> L["Laravel 9（Apache）<br/>laravel (:80)"]
@@ -37,6 +39,22 @@ flowchart LR
 ```
 
 Compose は `laravel`・`postgres` を動かします。`node` は React アプリのビルドと開発用です。スキーマは、PostgreSQL のデータ領域が空のときに `laravel/database/initdb/` から読み込まれます（Laravel の migration も同じ SQL を流します）。コンテナは `linux/amd64` なので、Apple シリコンではエミュレーションで動きます。
+
+### 公開版（Cloud Run）
+
+```mermaid
+flowchart LR
+    B[ブラウザー] --> W["Cloudflare Worker<br/>（workers.dev）"]
+    W --> C["Cloud Run: Laravel 9（Apache）<br/>（東京・0 台まで縮む）"]
+    C --> P[("Prisma Postgres")]
+    J["Cloud Run Job<br/>migrate と seed"] --> P
+    CB["Cloud Build"] --> AR["Artifact Registry<br/>（イメージ）"]
+    AR -.-> C
+    AR -.-> J
+    SM["Secret Manager<br/>アプリのキー・データベースの URL"] -.-> C
+```
+
+イメージは [cloudbuild.yaml](cloudbuild.yaml) で作ります。Cloud Run Job が `php artisan migrate --force && php artisan db:seed --force` を実行します。手前の Worker は [worker/](worker/) です。
 
 ## クイックスタート
 
@@ -51,22 +69,6 @@ docker compose run --rm node sh -c 'npm ci && npm run build'   # React アプリ
 - React のビルドは任意です。Laravel の画面はビルドなしで動きます。`/store/` で商品を出すには、上の Shopify の設定が要ります。
 
 テスト: 開発コンテナ（`.devcontainer/`）で `cd laravel && composer install && php artisan test` を実行します。PHPUnit の機能テストと単体テストを、使い捨ての PostgreSQL（`test-db`）に対して流すので、開発用のデータベースには届きません。**開発用のデータベースに対して `php artisan test` を流さないでください**（たとえばホストでの `docker compose exec laravel php artisan test`）。テストがデータベースを初期化するので、`db:seed` をやり直すことになります。[codeceptjs/](codeceptjs/) は、ブラウザーのテスト（CodeceptJS と Puppeteer）です。対象の URL は、その中の `.env` に書きます。
-
-## デプロイ
-
-[公開サイト](https://bookstore.starlight-tree.workers.dev)は、Google Cloud Run（東京）で動き（前に小さな Cloudflare Worker〔[worker/](worker/)〕を置いています）、データベースは Prisma Postgres です。[cloudbuild.yaml](cloudbuild.yaml) が Cloud Build でイメージを作り、Artifact Registry に push します。Cloud Run Job が `php artisan migrate --force && php artisan db:seed --force` を実行します。アプリのキーとデータベースの URL は Secret Manager に置いています。アクセスが無いときは 0 台まで縮むので、しばらくあとの最初の 1 回は遅いことがあります。
-
-```mermaid
-flowchart LR
-    B[ブラウザー] --> W["Cloudflare Worker<br/>（workers.dev）"]
-    W --> C["Cloud Run: Laravel 9（Apache）<br/>（東京・0 台まで縮む）"]
-    C --> P[("Prisma Postgres")]
-    J["Cloud Run Job<br/>migrate と seed"] --> P
-    CB["Cloud Build"] --> AR["Artifact Registry<br/>（イメージ）"]
-    AR -.-> C
-    AR -.-> J
-    SM["Secret Manager<br/>アプリのキー・データベースの URL"] -.-> C
-```
 
 ## ドキュメント
 

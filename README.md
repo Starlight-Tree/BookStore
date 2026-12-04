@@ -29,6 +29,8 @@ A fictional online bookstore, "Starlight Books", built as an assignment for ever
 
 ## Architecture
 
+### Local (Docker Compose)
+
 ```mermaid
 flowchart LR
     B[Browser] --> L["Laravel 9 on Apache<br/>laravel (:80)"]
@@ -37,6 +39,22 @@ flowchart LR
 ```
 
 Compose runs `laravel` and `postgres`; `node` is only for building and developing the React app. The schema is loaded from `laravel/database/initdb/` when the PostgreSQL data directory is empty (the Laravel migration runs the same SQL). The containers are `linux/amd64`, so they run under emulation on Apple silicon.
+
+### Live site (Cloud Run)
+
+```mermaid
+flowchart LR
+    B[Browser] --> W["Cloudflare Worker<br/>(workers.dev)"]
+    W --> C["Cloud Run: Laravel 9 on Apache<br/>(Tokyo, scales to zero)"]
+    C --> P[("Prisma Postgres")]
+    J["Cloud Run Job<br/>migrate and seed"] --> P
+    CB["Cloud Build"] --> AR["Artifact Registry<br/>(image)"]
+    AR -.-> C
+    AR -.-> J
+    SM["Secret Manager<br/>app key, database URL"] -.-> C
+```
+
+The image is built by [cloudbuild.yaml](cloudbuild.yaml). A Cloud Run Job runs `php artisan migrate --force && php artisan db:seed --force`. The Worker in front is in [worker/](worker/).
 
 ## Quick start
 
@@ -51,22 +69,6 @@ docker compose run --rm node sh -c 'npm ci && npm run build'   # React app into 
 - The React build is optional: the Laravel pages work without it, and `/store/` shows products only with the Shopify settings above.
 
 Tests: in the dev container (`.devcontainer/`), `cd laravel && composer install && php artisan test` runs PHPUnit (feature and unit tests) against a throwaway PostgreSQL (`test-db`) that cannot reach the development database. **Do not run `php artisan test` against the development database** (for example `docker compose exec laravel php artisan test` on the host): the tests reset it, and you would have to run `db:seed` again. [codeceptjs/](codeceptjs/) holds browser tests (CodeceptJS with Puppeteer) that run against a base URL you set in its own `.env`.
-
-## Deployment
-
-The [live demo](https://bookstore.starlight-tree.workers.dev) runs on Google Cloud Run (Tokyo) behind a small Cloudflare Worker ([worker/](worker/)), with Prisma Postgres as the database. [cloudbuild.yaml](cloudbuild.yaml) builds the image with Cloud Build and pushes it to Artifact Registry. A Cloud Run Job runs `php artisan migrate --force && php artisan db:seed --force`. The app key and the database URL are kept in Secret Manager. The service scales to zero when idle, so the first request after a pause can be slow.
-
-```mermaid
-flowchart LR
-    B[Browser] --> W["Cloudflare Worker<br/>(workers.dev)"]
-    W --> C["Cloud Run: Laravel 9 on Apache<br/>(Tokyo, scales to zero)"]
-    C --> P[("Prisma Postgres")]
-    J["Cloud Run Job<br/>migrate and seed"] --> P
-    CB["Cloud Build"] --> AR["Artifact Registry<br/>(image)"]
-    AR -.-> C
-    AR -.-> J
-    SM["Secret Manager<br/>app key, database URL"] -.-> C
-```
 
 ## Documentation
 
