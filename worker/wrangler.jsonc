@@ -1,0 +1,7 @@
+{
+  // BookStore の公開の入口。Cloud Run へ転送するだけ（src/index.js）。
+  "name": "bookstore",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true
+}

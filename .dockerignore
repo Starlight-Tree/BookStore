@@ -13,3 +13,4 @@ docker/mysql
 docker/postgres
 laravel/storage/logs
 laravel/public/store
+worker
