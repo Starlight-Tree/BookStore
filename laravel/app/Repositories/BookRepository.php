@@ -24,7 +24,7 @@ class BookRepository
             'book_size.name as size',
             'stock_status.name as stock_status',
         )
-            ->selectRaw('CONCAT(?, book.image) as image', [HondanaImage::host()])
+            ->selectRaw('CONCAT(CAST(? AS text), book.image) as image', [HondanaImage::host()])
             ->where('book_no', $book_no)
             ->leftJoin('book_size', 'book.book_size_no', '=', 'book_size.book_size_no')
             ->leftJoin('stock_status', 'book.stock_status_no', '=', 'stock_status.stock_status_no')
@@ -81,9 +81,9 @@ class BookRepository
             'page',
             'stock_status.name as stock_status'
         )
-            ->selectRaw('CONCAT(?, book.image) as image', [HondanaImage::host()])
+            ->selectRaw('CONCAT(CAST(? AS text), book.image) as image', [HondanaImage::host()])
             ->leftJoin('stock_status', 'book.stock_status_no', '=', 'stock_status.stock_status_no')
-            ->whereRaw('DATE_FORMAT(release_date, \'%Y%m\') = DATE_FORMAT(NOW(), \'%Y%m\')')
+            ->whereRaw('to_char(release_date, \'YYYYMM\') = to_char(NOW(), \'YYYYMM\')')
             ->orderBy('release_date', 'asc')
             ->paginate($limit);
     }
@@ -146,10 +146,10 @@ class BookRepository
             $query->where('release_date', '<=', $max_release_date);
         }
         if ($name != null) {
-            $query->where('book.name', 'LIKE', "%$name%");
+            $query->where('book.name', 'ILIKE', "%$name%");
         }
         if ($author_name != null) {
-            $query->where('author.name', 'LIKE', "%$author_name%");
+            $query->where('author.name', 'ILIKE', "%$author_name%");
         }
         if ($recommend_status != null) {
             $query->where('book.recommend_status', '=', $recommend_status);
@@ -158,10 +158,10 @@ class BookRepository
             foreach ($keywords as $keyword) {
                 $query->where(function ($query) use ($keyword) {
                     $query
-                        ->where('book.name', 'LIKE', "%$keyword%")
-                        ->orWhere('author.name', 'LIKE', "%$keyword%")
-                        ->orWhere('series.name', 'LIKE', "%$keyword%")
-                        ->orWhere('genre.name', 'LIKE', "%$keyword%");
+                        ->where('book.name', 'ILIKE', "%$keyword%")
+                        ->orWhere('author.name', 'ILIKE', "%$keyword%")
+                        ->orWhere('series.name', 'ILIKE', "%$keyword%")
+                        ->orWhere('genre.name', 'ILIKE', "%$keyword%");
                 });
             }
         }
@@ -218,6 +218,6 @@ class BookRepository
             'book.price',
             'book.recommend_status'
         )
-            ->selectRaw('CONCAT(?, book.image) as image', [HondanaImage::host()]);
+            ->selectRaw('CONCAT(CAST(? AS text), book.image) as image', [HondanaImage::host()]);
     }
 }

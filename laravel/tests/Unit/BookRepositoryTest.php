@@ -55,7 +55,7 @@ class BookRepositoryTest extends TestCase
         ]);
         $this->created_book = $book;
 
-        Book::factory()->create(['name' => 'test_release_date_asc', 'release_date' => new Carbon('0000-01-01')]);
+        Book::factory()->create(['name' => 'test_release_date_asc', 'release_date' => new Carbon('0001-01-01')]);
         Book::factory()->create(['name' => 'test_release_date_desc', 'release_date' => new Carbon('9999-12-31')]);
         Book::factory()->create(['name' => 'test_name_asc']);
         Book::factory()->create(['name' => '0']);

@@ -15,7 +15,7 @@ return [
     |
     */
 
-    'default' => env('DB_CONNECTION', 'mysql'),
+    'default' => env('DB_CONNECTION', 'pgsql'),
 
     /*
     |--------------------------------------------------------------------------
@@ -76,6 +76,8 @@ return [
             'prefix_indexes' => true,
             'schema' => 'public',
             'sslmode' => 'prefer',
+            // 画面の「今」（NOW()）を日本時間にそろえる。接続ごとにセッションの時間帯を設定する
+            'timezone' => 'Asia/Tokyo',
         ],
 
         'sqlsrv' => [

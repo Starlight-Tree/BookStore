@@ -14,11 +14,10 @@ class CreateHondanaTables extends Migration
      */
     public function up()
     {
-        $path = __DIR__.'/../initdb/*.sql';
-        $sql = [];
-        exec("cat $path",$sql);
-        $sql = implode($sql);
-        DB::unprepared($sql);
+        // initdb/ の SQL（PostgreSQL 用）を、ファイル名の順に流す。複数行の文を壊さないよう、行を連結しない。
+        foreach (glob(__DIR__.'/../initdb/*.sql') as $file) {
+            DB::unprepared(file_get_contents($file));
+        }
     }
 
     /**
