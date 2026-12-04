@@ -27,6 +27,20 @@
 - **`/store/` の React アプリ:** React 18・TypeScript・Chakra UI で、Shopify の Storefront API を使うストア画面です。Shopify のドメインとトークン（`REACT_APP_SHOPIFY_DOMAIN`・`REACT_APP_SHOPIFY_STOREFRONT_API_TOKEN`）が要りますが、この repo には含めていません。画面は開きますが、商品は出ません。
 - **ダミーデータ:** シーダー（Faker）が、本 300 冊・お知らせ 250 件・ブログ 12 件・会社情報 3 件を作ります。
 
+## クイックスタート
+
+```bash
+docker compose up -d --build laravel postgres
+docker compose exec laravel php artisan db:seed        # ダミーの本・お知らせ・ブログ・会社情報
+docker compose run --rm node sh -c 'npm ci && npm run build'   # React アプリを laravel/public/store へ
+```
+
+- サイト: <http://localhost>。
+- データベースは `docker/postgres/data/` にあります（Git の管理外）。空の状態からやり直すときは、コンテナを止めてこのフォルダーを削除します。
+- React のビルドは任意です。Laravel の画面はビルドなしで動きます。`/store/` で商品を出すには、上の Shopify の設定が要ります。
+
+テスト: 開発コンテナ（`.devcontainer/`）で `cd laravel && composer install && php artisan test` を実行します。PHPUnit の機能テストと単体テストを、使い捨ての PostgreSQL（`test-db`）に対して流すので、開発用のデータベースには届きません。**開発用のデータベースに対して `php artisan test` を流さないでください**（たとえばホストでの `docker compose exec laravel php artisan test`）。テストがデータベースを初期化するので、`db:seed` をやり直すことになります。[codeceptjs/](codeceptjs/) は、ブラウザーのテスト（CodeceptJS と Puppeteer）です。対象の URL は、その中の `.env` に書きます。
+
 ## アーキテクチャ
 
 ### ローカル環境（Docker Compose）
@@ -55,20 +69,6 @@ flowchart LR
 ```
 
 イメージは [cloudbuild.yaml](cloudbuild.yaml) で作ります。Cloud Run Job が `php artisan migrate --force && php artisan db:seed --force` を実行します。手前の Worker は [worker/](worker/) です。
-
-## クイックスタート
-
-```bash
-docker compose up -d --build laravel postgres
-docker compose exec laravel php artisan db:seed        # ダミーの本・お知らせ・ブログ・会社情報
-docker compose run --rm node sh -c 'npm ci && npm run build'   # React アプリを laravel/public/store へ
-```
-
-- サイト: <http://localhost>。
-- データベースは `docker/postgres/data/` にあります（Git の管理外）。空の状態からやり直すときは、コンテナを止めてこのフォルダーを削除します。
-- React のビルドは任意です。Laravel の画面はビルドなしで動きます。`/store/` で商品を出すには、上の Shopify の設定が要ります。
-
-テスト: 開発コンテナ（`.devcontainer/`）で `cd laravel && composer install && php artisan test` を実行します。PHPUnit の機能テストと単体テストを、使い捨ての PostgreSQL（`test-db`）に対して流すので、開発用のデータベースには届きません。**開発用のデータベースに対して `php artisan test` を流さないでください**（たとえばホストでの `docker compose exec laravel php artisan test`）。テストがデータベースを初期化するので、`db:seed` をやり直すことになります。[codeceptjs/](codeceptjs/) は、ブラウザーのテスト（CodeceptJS と Puppeteer）です。対象の URL は、その中の `.env` に書きます。
 
 ## ドキュメント
 

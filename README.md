@@ -27,6 +27,20 @@ A fictional online bookstore, "Starlight Books", built as an assignment for ever
 - **React app at `/store/`:** a storefront built with React 18, TypeScript and Chakra UI on the Shopify Storefront API. It needs a Shopify domain and token (`REACT_APP_SHOPIFY_DOMAIN`, `REACT_APP_SHOPIFY_STOREFRONT_API_TOKEN`) that are not in this repository, so it loads but shows no products.
 - **Dummy data:** a seeder (Faker) creates 300 books, 250 news entries, 12 blog posts and 3 company records.
 
+## Quick start
+
+```bash
+docker compose up -d --build laravel postgres
+docker compose exec laravel php artisan db:seed        # dummy books, news, blog posts and company data
+docker compose run --rm node sh -c 'npm ci && npm run build'   # React app into laravel/public/store
+```
+
+- Site: <http://localhost>.
+- The database lives in `docker/postgres/data/` (not in Git). To start from an empty database, stop the containers and delete that folder.
+- The React build is optional: the Laravel pages work without it, and `/store/` shows products only with the Shopify settings above.
+
+Tests: in the dev container (`.devcontainer/`), `cd laravel && composer install && php artisan test` runs PHPUnit (feature and unit tests) against a throwaway PostgreSQL (`test-db`) that cannot reach the development database. **Do not run `php artisan test` against the development database** (for example `docker compose exec laravel php artisan test` on the host): the tests reset it, and you would have to run `db:seed` again. [codeceptjs/](codeceptjs/) holds browser tests (CodeceptJS with Puppeteer) that run against a base URL you set in its own `.env`.
+
 ## Architecture
 
 ### Local (Docker Compose)
@@ -55,20 +69,6 @@ flowchart LR
 ```
 
 The image is built by [cloudbuild.yaml](cloudbuild.yaml). A Cloud Run Job runs `php artisan migrate --force && php artisan db:seed --force`. The Worker in front is in [worker/](worker/).
-
-## Quick start
-
-```bash
-docker compose up -d --build laravel postgres
-docker compose exec laravel php artisan db:seed        # dummy books, news, blog posts and company data
-docker compose run --rm node sh -c 'npm ci && npm run build'   # React app into laravel/public/store
-```
-
-- Site: <http://localhost>.
-- The database lives in `docker/postgres/data/` (not in Git). To start from an empty database, stop the containers and delete that folder.
-- The React build is optional: the Laravel pages work without it, and `/store/` shows products only with the Shopify settings above.
-
-Tests: in the dev container (`.devcontainer/`), `cd laravel && composer install && php artisan test` runs PHPUnit (feature and unit tests) against a throwaway PostgreSQL (`test-db`) that cannot reach the development database. **Do not run `php artisan test` against the development database** (for example `docker compose exec laravel php artisan test` on the host): the tests reset it, and you would have to run `db:seed` again. [codeceptjs/](codeceptjs/) holds browser tests (CodeceptJS with Puppeteer) that run against a base URL you set in its own `.env`.
 
 ## Documentation
 
