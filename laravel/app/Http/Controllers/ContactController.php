@@ -1,8 +1,9 @@
 <?php
 
 namespace App\Http\Controllers;
-use Illuminate\Http\Request;
+
 use App\Models\Contact;
+use Illuminate\Http\Request;
 
 class ContactController extends Controller
 {
@@ -13,27 +14,29 @@ class ContactController extends Controller
 
     public function check(Request $request)
     {
-        $request->validate([
-            'name' => 'required',
-            'phone' => 'nullable',
-            'email' => 'required',
-            'title' => 'required',
-            'text' => 'required',
-        ]);
-        $inputs = $request->all();
-        return view('company.check', [ 'inputs' => $inputs]);
+        $inputs = $request->validate($this->rules() + ['email-confirm' => 'required|same:email']);
+
+        return view('company.check', ['inputs' => $inputs]);
     }
 
     public function send(Request $request)
     {
-        $inputs = $request->all();
-        $contact = Contact::create([
-            'name' => $inputs['name'],
-            'phone' => $inputs['phone'],
-            'email' => $inputs['email'],
-            'title' => $inputs['title'],
-            'text' => $inputs['text']
-        ]);
+        $inputs = $request->validate($this->rules());
+
+        // contacts.phone は NOT NULL。電話番号は任意なので、空なら空文字で保存する
+        Contact::create(array_merge($inputs, ['phone' => $inputs['phone'] ?? '']));
+
         return view('company.send');
+    }
+
+    private function rules(): array
+    {
+        return [
+            'name' => 'required|string|max:255',
+            'phone' => 'nullable|string|max:255',
+            'email' => 'required|email|max:255',
+            'title' => 'required|string|max:255',
+            'text' => 'required|string|max:5000',
+        ];
     }
 }

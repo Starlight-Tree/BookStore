@@ -33,7 +33,7 @@ Route::get('company/privacy', [InfoController::class, 'privacy'])->name('company
 Route::get('company', [InfoController::class, 'about'])->name('company');
 Route::get('company/contact', [ContactController::class, 'contact'])->name('company.contact');
 Route::post('company/check', [ContactController::class, 'check'])->name('company.check');
-Route::get('company/send', [ContactController::class, 'send'])->name('company.send');
+Route::post('company/send', [ContactController::class, 'send'])->name('company.send');
 
 Route::get('blog', [NewsController::class, 'blogIndex'])->name('blog.index');
 Route::get('blog/{news_no}', [NewsController::class, 'blogDetail'])->whereNumber('news_no')->name('blog.detail');
