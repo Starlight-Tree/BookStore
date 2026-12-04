@@ -1,6 +1,6 @@
 # 開発コンテナから Docker を触るための、BookStore 専用のソケットプロキシ。
 # 開発コンテナにはホストのソケットを渡さず、このプロキシ（TCP）だけに DOCKER_HOST で接続させる。
-# JobNavi・DocuNavi・ShopOrder の docker-proxy と同じ方式（wollomatic/socket-proxy）で、書き込みは BookStore の 3 つのコンテナの
+# JobNavi・DocuNavi・ShopOrder の docker-proxy と同じ方式（wollomatic/socket-proxy）で、書き込みは BookStore の 2 つのコンテナの
 # start / stop / restart だけを許す。ほかのプロジェクトのプロキシとは別のコンテナ・別のネットワークにしてある（互いの許可を広げないため）。
 #
 # 起動はホストで行う（devcontainer.json の initializeCommand が実行する。手動なら次）:
@@ -10,10 +10,10 @@
 #   GET  /_ping, /version                          Docker CLI が最初に呼ぶ
 #   GET  /containers/json                          一覧（docker ps）。環境変数は含まれない
 #   GET  /containers/<名前か ID>/logs              ログの API（`docker logs` の CLI は、先に inspect を呼ぶので Forbidden になる。ログはホストで見る）
-#   POST /containers/bookstore-(laravel|hondana|mysql)-1/(start|stop|restart)
+#   POST /containers/bookstore-(laravel|postgres)-1/(start|stop|restart)
 #                                                  名前で指定したときだけ。docker restart bookstore-laravel-1 など
 # 許可しない: コンテナの作成・削除（POST /containers/create、DELETE）、exec、inspect（/containers/<id>/json）、
-#   build、images・volumes・networks・events・/info、上の 3 つ以外のコンテナへの POST。
+#   build、images・volumes・networks・events・/info、上の 2 つ以外のコンテナへの POST。
 #   したがって、`docker compose up --build` と `docker compose exec`（`db:seed` など）は、ホストで行う。
 #
 # 限界:
@@ -36,7 +36,7 @@ services:
       # 接続元はプライベートアドレスに限る。開発コンテナの IP は起動のたびに変わるので、CIDR にする。
       - "-allowfrom=172.16.0.0/12,192.168.0.0/16,10.0.0.0/8"
       - '-allowGET=(/v1\.[0-9]{1,2})?/(_ping|version|containers/json|containers/[a-zA-Z0-9_.-]+/logs)'
-      - '-allowPOST=(/v1\.[0-9]{1,2})?/containers/bookstore-(laravel|hondana|mysql)-1/(start|stop|restart)'
+      - '-allowPOST=(/v1\.[0-9]{1,2})?/containers/bookstore-(laravel|postgres)-1/(start|stop|restart)'
       # HEAD /_ping を使うバージョンの CLI があるため（これだけ）
       - '-allowHEAD=(/v1\.[0-9]{1,2})?/_ping'
       - "-loglevel=${DOCKER_PROXY_LOGLEVEL:-INFO}"

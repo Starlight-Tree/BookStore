@@ -1,11 +1,11 @@
 {
 	"name": "BookStore",
-	// Compose ベース。開発コンテナ（dev）と、アプリの laravel・hondana・mysql を、同じ Compose のプロジェクト bookstore に置く
+	// Compose ベース。開発コンテナ（dev）と、アプリの laravel・postgres を、同じ Compose のプロジェクト bookstore に置く
 	// （ルートの docker-compose.yml の `name: bookstore`。ホストの `docker compose up` と同じ名前）。
 	// 定義は ../docker-compose.yml（アプリ。ホストの `docker compose up` と共通）と ./docker-compose.yml（dev と test-db。ここだけ）。
 	"dockerComposeFile": ["../docker-compose.yml", "docker-compose.yml"],
 	"service": "dev",
-	"runServices": ["laravel", "hondana", "mysql", "test-db"],
+	"runServices": ["laravel", "postgres", "test-db"],
 	"workspaceFolder": "/workspaces/BookStore",
 	"remoteUser": "vscode",
 	// ウィンドウを閉じると、まとめて止める（down ではない。コンテナも DB のデータも残る）。
@@ -24,7 +24,7 @@
 	"postCreateCommand": {
 		"claude-volume": "sudo chown -R vscode:vscode /home/vscode/.claude",
 		"dependency-volumes": "sudo chown vscode:vscode /workspaces/BookStore/laravel/vendor /workspaces/BookStore/react/node_modules",
-		"tools": "for t in docker mysql php composer node npm git; do command -v $t >/dev/null || echo missing: $t >&2; done; docker --version; docker compose version; php -v | head -1"
+		"tools": "for t in docker psql php composer node npm git; do command -v $t >/dev/null || echo missing: $t >&2; done; docker --version; docker compose version; php -v | head -1"
 	},
 	"customizations": {
 		"vscode": {

@@ -1,5 +1,5 @@
 # 開発コンテナのイメージ。PHP 8.1・Composer・git・sudo は、ベースのイメージ（Microsoft 製の PHP 開発用）にある。
-# 足すもの: pdo_mysql（Laravel が MySQL に繋ぐ）、MySQL のクライアント（test-db を覗く）、unzip（Composer が使う）、
+# 足すもの: pdo_pgsql（Laravel が PostgreSQL に繋ぐ）、PostgreSQL のクライアント（test-db を覗く）、unzip（Composer が使う）、
 # Docker の CLI と Compose（docker CLI のイメージから、実行ファイルだけ写す）。
 # ログイン情報はイメージに含めない（Claude Code は専用の名前付きボリューム。.devcontainer/docker-compose.yml）。
 # Docker はソケットもデーモンも含まない。接続先は DOCKER_HOST（./docker-compose.yml）のプロキシだけ。
@@ -14,10 +14,10 @@ COPY --from=docker:27.5.1-cli /usr/local/libexec/docker/cli-plugins/docker-compo
 RUN export DEBIAN_FRONTEND=noninteractive \
     && rm -f /etc/apt/sources.list.d/yarn.list \
     && apt-get update -y \
-    && apt-get install -y --no-install-recommends default-mysql-client unzip \
+    && apt-get install -y --no-install-recommends libpq-dev postgresql-client unzip \
     && rm -rf /var/lib/apt/lists/* \
-    && docker-php-ext-install pdo_mysql \
+    && docker-php-ext-install pdo_pgsql \
     && docker --version \
     && docker compose version \
-    && mysql --version \
-    && php -m | grep -i pdo_mysql
+    && psql --version \
+    && php -m | grep -i pdo_pgsql

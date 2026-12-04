@@ -1,4 +1,4 @@
-# 開発コンテナ（dev）とテスト用の DB（test-db）の定義。devcontainer.json の dockerComposeFile が、../docker-compose.yml（laravel・hondana・mysql）に重ねて読む。
+# 開発コンテナ（dev）とテスト用の DB（test-db）の定義。devcontainer.json の dockerComposeFile が、../docker-compose.yml（laravel・postgres）に重ねて読む。
 # ホストの `docker compose up`（ルートの docker-compose.yml だけ）には、dev も test-db も含まれない。
 # 相対パスは、最初のファイル（../docker-compose.yml）のあるリポジトリ直下が基準（このファイルの場所ではない）。
 services:
@@ -37,12 +37,12 @@ services:
       # 読み取りが中心のプロキシ（.devcontainer/docker-proxy/compose.yml）。bookstore-dev の中でだけ引ける名前。
       # ホストのソケットは、この dev にはマウントしない。
       DOCKER_HOST: tcp://bookstore-docker-proxy:2375
-      # PHPUnit 用。開発用の DB（mysql）ではなく、使い捨ての test-db を指す（テストはデータベースを初期化する）。
-      # dev は mysql のあるネットワークに繋がないので、開発用の DB には届かない。
+      # PHPUnit 用。開発用の DB（postgres）ではなく、使い捨ての test-db を指す（テストはデータベースを初期化する）。
+      # dev は postgres のあるネットワークに繋がないので、開発用の DB には届かない。
       # dev に別のネットワークを足すときは、この前提を見直す。
-      DB_CONNECTION: mysql
+      DB_CONNECTION: pgsql
       DB_HOST: test-db
-      DB_PORT: "3306"
+      DB_PORT: "5432"
       DB_DATABASE: sample_db
       DB_USERNAME: sample
       DB_PASSWORD: sample
@@ -51,30 +51,29 @@ services:
       - dev-net
       - test-net
 
-  # PHPUnit 用の、使い捨ての MySQL 5.7。データは tmpfs（止めると消える）。スキーマとユーザーは、開発用の mysql と同じ initdb.d から作る。
-  # root のパスワードは空（test-net は internal で、外へ出ない）。
+  # PHPUnit 用の、使い捨ての PostgreSQL 18。データは tmpfs（止めると消える）。表は、テストの migration（RefreshDatabase）が作る。
+  # ユーザーとパスワードは開発用と同じ値（test-net は internal で、外へ出ない）。
   test-db:
-    image: mysql:5.7
-    platform: linux/amd64
+    image: postgres:18-alpine
     container_name: bookstore-test-db
     labels:
       local.ui.group: "Devcontainers"
-    command: ["mysqld", "--default-time-zone=Asia/Tokyo"]
     environment:
-      MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
-    volumes:
-      - ./docker/mysql/initdb.d:/docker-entrypoint-initdb.d:ro
+      POSTGRES_DB: sample_db
+      POSTGRES_USER: sample
+      POSTGRES_PASSWORD: sample
+      TZ: Asia/Tokyo
     tmpfs:
-      - /var/lib/mysql:size=1g
+      - /var/lib/postgresql:size=1g
     networks:
       - test-net
     healthcheck:
       # -h 127.0.0.1: 初回の初期化中の一時サーバー（ソケットだけ待ち受ける）を、起動済みと見なさないため
-      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot --silent"]
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U sample -d sample_db"]
       interval: 5s
       timeout: 3s
       retries: 20
-      start_period: 20s
+      start_period: 10s
     restart: unless-stopped
 
 networks:
