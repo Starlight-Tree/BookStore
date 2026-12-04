@@ -7,12 +7,12 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=1">
 <meta name="format-detection" content="telephone=no">
 <link rel="icon" href="{{ asset('favicon.ico') }}">
-<link href="https://unpkg.com/ress/dist/ress.min.css" rel="stylesheet"/>
+<link href="https://unpkg.com/ress@6.0.0/dist/ress.min.css" rel="stylesheet"/>
 <link rel="stylesheet" type="text/css" media="screen and (min-width:961px),print" href="{{ asset('css/style_pc.css') }}">
 <link rel="stylesheet" type="text/css" media="screen and (max-width:960px)" href="{{ asset('css/style_sp.css') }}">
 <link rel="stylesheet" type="text/css" media="screen,print" href="{{ asset('css/style.css') }}">
 <script type="text/javascript" src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
-<script src="//unpkg.com/alpinejs" defer></script>
+<script src="https://unpkg.com/alpinejs@3.17.6/dist/cdn.min.js" defer></script>
 <script type="text/javascript" src="{{ asset('js/common.js') }}"></script>
 @hasSection ('title')
 <title>@yield('title') | Starlight Books</title>
