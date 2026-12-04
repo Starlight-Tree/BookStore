@@ -2,6 +2,7 @@
 
 namespace App\Repositories;
 
+use App\Library\HondanaImage;
 use App\Models\Book;
 use App\Models\Opus;
 use App\Models\Series;
@@ -12,11 +13,9 @@ class BookRepository
     public function getBookDetail($book_no, $series_books_limit)
     {
         //本の情報を取得
-        $image_host = config('app.hondana_url') ?? url('') . ':81';
-        $book =  Book::select(
+        $book = Book::select(
             'book.book_no',
             'book.name',
-            DB::raw('CONCAT(\'' . $image_host . '\',book.image) as image'),
             'release_date',
             'page',
             'book.price',
@@ -25,6 +24,7 @@ class BookRepository
             'book_size.name as size',
             'stock_status.name as stock_status',
         )
+            ->selectRaw('CONCAT(?, book.image) as image', [HondanaImage::host()])
             ->where('book_no', $book_no)
             ->leftJoin('book_size', 'book.book_size_no', '=', 'book_size.book_size_no')
             ->leftJoin('stock_status', 'book.stock_status_no', '=', 'stock_status.stock_status_no')
@@ -72,17 +72,16 @@ class BookRepository
 
     public function getNewBooks($limit)
     {
-        $image_host = config('app.hondana_url') ?? url('') . ':81';
         return Book::select(
             'book_no',
             'book.name',
-            DB::raw('CONCAT(\'' . $image_host . '\',image) as image'),
             'release_date',
             'price',
             'content',
             'page',
             'stock_status.name as stock_status'
         )
+            ->selectRaw('CONCAT(?, book.image) as image', [HondanaImage::host()])
             ->leftJoin('stock_status', 'book.stock_status_no', '=', 'stock_status.stock_status_no')
             ->whereRaw('DATE_FORMAT(release_date, \'%Y%m\') = DATE_FORMAT(NOW(), \'%Y%m\')')
             ->orderBy('release_date', 'asc')
@@ -212,14 +211,13 @@ class BookRepository
 
     private function selectBookSalesInfo()
     {
-        $image_host = config('app.hondana_url') ?? url('') . ':81';
         return Book::select(
             'book.book_no',
             'book.name',
-            DB::raw('CONCAT(\'' . $image_host . '\',book.image) as image'),
             'book.release_date',
             'book.price',
             'book.recommend_status'
-        );
+        )
+            ->selectRaw('CONCAT(?, book.image) as image', [HondanaImage::host()]);
     }
 }
