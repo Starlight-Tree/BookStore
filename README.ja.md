@@ -29,7 +29,7 @@
 
 ## アーキテクチャ
 
-### ローカル（Docker Compose）
+### ローカル環境（Docker Compose）
 
 ```mermaid
 flowchart LR
@@ -40,7 +40,7 @@ flowchart LR
 
 Compose は `laravel`・`postgres` を動かします。`node` は React アプリのビルドと開発用です。スキーマは、PostgreSQL のデータ領域が空のときに `laravel/database/initdb/` から読み込まれます（Laravel の migration も同じ SQL を流します）。コンテナは `linux/amd64` なので、Apple シリコンではエミュレーションで動きます。
 
-### 公開版（Cloud Run）
+### 本番環境（Cloud Run）
 
 ```mermaid
 flowchart LR

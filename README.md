@@ -40,7 +40,7 @@ flowchart LR
 
 Compose runs `laravel` and `postgres`; `node` is only for building and developing the React app. The schema is loaded from `laravel/database/initdb/` when the PostgreSQL data directory is empty (the Laravel migration runs the same SQL). The containers are `linux/amd64`, so they run under emulation on Apple silicon.
 
-### Live site (Cloud Run)
+### Production (Cloud Run)
 
 ```mermaid
 flowchart LR
