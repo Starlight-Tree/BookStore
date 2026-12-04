@@ -4,7 +4,7 @@
 
 English | [日本語](README.ja.md)
 
-A fictional online bookstore, "Starlight Books", built as an assignment for everiGo, an IT training program run in Kitakyushu, Japan (PHP 8.1, Laravel 9, MySQL 5.7, Docker Compose, React). Visitors browse books, news and a blog, read company pages and send an inquiry; they can register and sign in. The book titles, news and company data are all generated dummy data.
+A fictional online bookstore, "Starlight Books", built as an assignment for everiGo, an IT training program run in Kitakyushu, Japan (PHP 8.1, Laravel 9, PostgreSQL 18, Docker Compose, React). Visitors browse books, news and a blog, read company pages and send an inquiry; they can register and sign in. The book titles, news and company data are all generated dummy data.
 
 | Top (banner carousel) | Books (search, sort and page size) |
 |---|---|
@@ -21,7 +21,7 @@ A fictional online bookstore, "Starlight Books", built as an assignment for ever
 - **Company pages:** about, privacy, recruit and a contact form (confirm, then send; the input is validated and saved).
 - **Accounts:** register, sign in and edit the profile (Laravel Breeze), with Japanese screens and messages.
 - **Dark mode:** follows the OS setting, with a button in the header. The Laravel pages and `/store/` share the choice.
-- **HONDANA:** a PHP 7.3 admin sample provided by the program. It manages the same MySQL database ([hondana/](hondana/)).
+- **Cover images:** served by Laravel's Apache from the images in [hondana/](hondana/) (HONDANA is the PHP 7.3 admin sample provided by the program; it works with MySQL only, so it is no longer started). The MySQL version, with HONDANA, is tagged `mysql-version`.
 - **React app at `/store/`:** a storefront built with React 18, TypeScript and Chakra UI on the Shopify Storefront API. It needs a Shopify domain and token (`REACT_APP_SHOPIFY_DOMAIN`, `REACT_APP_SHOPIFY_STOREFRONT_API_TOKEN`) that are not in this repository, so it loads but shows no products.
 - **Dummy data:** a seeder (Faker) creates 300 books, 250 news entries, 12 blog posts and 3 company records.
 
@@ -30,27 +30,25 @@ A fictional online bookstore, "Starlight Books", built as an assignment for ever
 ```mermaid
 flowchart LR
     B[Browser] --> L["Laravel 9 on Apache<br/>laravel (:80)"]
-    B --> H["HONDANA admin (PHP 7.3)<br/>hondana (:81)"]
-    L --> DB[("MySQL 5.7<br/>mysql (:3306)")]
-    H --> DB
+    L --> DB[("PostgreSQL 18<br/>postgres (:5432)")]
     L -. "/store/ (React build)" .-> R["React app<br/>Shopify Storefront API"]
 ```
 
-Compose runs `laravel`, `hondana` and `mysql`; `node` is only for building and developing the React app. The schema is loaded from `docker/mysql/initdb.d/` when the MySQL data directory is empty. The containers are `linux/amd64`, so they run under emulation on Apple silicon.
+Compose runs `laravel` and `postgres`; `node` is only for building and developing the React app. The schema is loaded from `laravel/database/initdb/` when the PostgreSQL data directory is empty (the Laravel migration runs the same SQL). The containers are `linux/amd64`, so they run under emulation on Apple silicon.
 
 ## Quick start
 
 ```bash
-docker compose up -d --build laravel hondana mysql
+docker compose up -d --build laravel postgres
 docker compose exec laravel php artisan db:seed        # dummy books, news, blog posts and company data
 docker compose run --rm node sh -c 'npm ci && npm run build'   # React app into laravel/public/store
 ```
 
-- Site: <http://localhost>, HONDANA admin: <http://localhost:81/admin/login>.
-- The database lives in `docker/mysql/data/` (not in Git). To start from an empty database, stop the containers and delete that folder.
+- Site: <http://localhost>.
+- The database lives in `docker/postgres/data/` (not in Git). To start from an empty database, stop the containers and delete that folder.
 - The React build is optional: the Laravel pages work without it, and `/store/` shows products only with the Shopify settings above.
 
-Tests: in the dev container (`.devcontainer/`), `cd laravel && composer install && php artisan test` runs PHPUnit (feature and unit tests) against a throwaway MySQL (`test-db`) that cannot reach the development database. **Do not run `php artisan test` against the development database** (for example `docker compose exec laravel php artisan test` on the host): the tests reset it, and you would have to run `db:seed` again. [codeceptjs/](codeceptjs/) holds browser tests (CodeceptJS with Puppeteer) that run against a base URL you set in its own `.env`.
+Tests: in the dev container (`.devcontainer/`), `cd laravel && composer install && php artisan test` runs PHPUnit (feature and unit tests) against a throwaway PostgreSQL (`test-db`) that cannot reach the development database. **Do not run `php artisan test` against the development database** (for example `docker compose exec laravel php artisan test` on the host): the tests reset it, and you would have to run `db:seed` again. [codeceptjs/](codeceptjs/) holds browser tests (CodeceptJS with Puppeteer) that run against a base URL you set in its own `.env`.
 
 ## Documentation
 

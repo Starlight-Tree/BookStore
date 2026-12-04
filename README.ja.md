@@ -4,7 +4,7 @@
 
 [English](README.md) | 日本語
 
-架空のオンライン書店「Starlight Books（星明かり書店）」です。北九州市の IT 人材育成プログラム「everiGo」の課題として作りました（PHP 8.1・Laravel 9・MySQL 5.7・Docker Compose・React）。本・お知らせ・ブログの閲覧、会社情報の確認、お問い合わせの送信、会員登録とログインができます。本・お知らせ・会社情報は、すべて生成したダミーデータです。
+架空のオンライン書店「Starlight Books（星明かり書店）」です。北九州市の IT 人材育成プログラム「everiGo」の課題として作りました（PHP 8.1・Laravel 9・PostgreSQL 18・Docker Compose・React）。本・お知らせ・ブログの閲覧、会社情報の確認、お問い合わせの送信、会員登録とログインができます。本・お知らせ・会社情報は、すべて生成したダミーデータです。
 
 | トップ（バナーのカルーセル） | 書籍一覧（検索・並び順・件数） |
 |---|---|
@@ -21,7 +21,7 @@
 - **会社情報:** 会社概要・プライバシーポリシー・採用情報・お問い合わせフォーム（確認 → 送信。入力を検証して保存します）。
 - **会員:** 登録・ログイン・プロフィールの編集（Laravel Breeze）。画面とメッセージは日本語です。
 - **ダークモード:** OS の設定に従い、ヘッダーのボタンで切り替えられます。Laravel の画面と `/store/` で、選んだ色を共有します。
-- **HONDANA:** プログラムが配布した PHP 7.3 の管理画面のサンプル。同じ MySQL のデータベースを管理します（[hondana/](hondana/)）。
+- **表紙の画像:** Laravel の Apache が、[hondana/](hondana/) にある画像を配ります（HONDANA はプログラムが配布した PHP 7.3 の管理画面のサンプルです。MySQL 専用なので、今は起動しません）。MySQL 版（HONDANA つき）は、タグ `mysql-version` です。
 - **`/store/` の React アプリ:** React 18・TypeScript・Chakra UI で、Shopify の Storefront API を使うストア画面です。Shopify のドメインとトークン（`REACT_APP_SHOPIFY_DOMAIN`・`REACT_APP_SHOPIFY_STOREFRONT_API_TOKEN`）が要りますが、この repo には含めていません。画面は開きますが、商品は出ません。
 - **ダミーデータ:** シーダー（Faker）が、本 300 冊・お知らせ 250 件・ブログ 12 件・会社情報 3 件を作ります。
 
@@ -30,27 +30,25 @@
 ```mermaid
 flowchart LR
     B[ブラウザー] --> L["Laravel 9（Apache）<br/>laravel (:80)"]
-    B --> H["HONDANA 管理画面（PHP 7.3）<br/>hondana (:81)"]
-    L --> DB[("MySQL 5.7<br/>mysql (:3306)")]
-    H --> DB
+    L --> DB[("PostgreSQL 18<br/>postgres (:5432)")]
     L -. "/store/（React のビルド）" .-> R["React アプリ<br/>Shopify Storefront API"]
 ```
 
-Compose は `laravel`・`hondana`・`mysql` を動かします。`node` は React アプリのビルドと開発用です。スキーマは、MySQL のデータ領域が空のときに `docker/mysql/initdb.d/` から読み込まれます。コンテナは `linux/amd64` なので、Apple シリコンではエミュレーションで動きます。
+Compose は `laravel`・`postgres` を動かします。`node` は React アプリのビルドと開発用です。スキーマは、PostgreSQL のデータ領域が空のときに `laravel/database/initdb/` から読み込まれます（Laravel の migration も同じ SQL を流します）。コンテナは `linux/amd64` なので、Apple シリコンではエミュレーションで動きます。
 
 ## クイックスタート
 
 ```bash
-docker compose up -d --build laravel hondana mysql
+docker compose up -d --build laravel postgres
 docker compose exec laravel php artisan db:seed        # ダミーの本・お知らせ・ブログ・会社情報
 docker compose run --rm node sh -c 'npm ci && npm run build'   # React アプリを laravel/public/store へ
 ```
 
-- サイト: <http://localhost>、HONDANA の管理画面: <http://localhost:81/admin/login>。
-- データベースは `docker/mysql/data/` にあります（Git の管理外）。空の状態からやり直すときは、コンテナを止めてこのフォルダーを削除します。
+- サイト: <http://localhost>。
+- データベースは `docker/postgres/data/` にあります（Git の管理外）。空の状態からやり直すときは、コンテナを止めてこのフォルダーを削除します。
 - React のビルドは任意です。Laravel の画面はビルドなしで動きます。`/store/` で商品を出すには、上の Shopify の設定が要ります。
 
-テスト: 開発コンテナ（`.devcontainer/`）で `cd laravel && composer install && php artisan test` を実行します。PHPUnit の機能テストと単体テストを、使い捨ての MySQL（`test-db`）に対して流すので、開発用のデータベースには届きません。**開発用のデータベースに対して `php artisan test` を流さないでください**（たとえばホストでの `docker compose exec laravel php artisan test`）。テストがデータベースを初期化するので、`db:seed` をやり直すことになります。[codeceptjs/](codeceptjs/) は、ブラウザーのテスト（CodeceptJS と Puppeteer）です。対象の URL は、その中の `.env` に書きます。
+テスト: 開発コンテナ（`.devcontainer/`）で `cd laravel && composer install && php artisan test` を実行します。PHPUnit の機能テストと単体テストを、使い捨ての PostgreSQL（`test-db`）に対して流すので、開発用のデータベースには届きません。**開発用のデータベースに対して `php artisan test` を流さないでください**（たとえばホストでの `docker compose exec laravel php artisan test`）。テストがデータベースを初期化するので、`db:seed` をやり直すことになります。[codeceptjs/](codeceptjs/) は、ブラウザーのテスト（CodeceptJS と Puppeteer）です。対象の URL は、その中の `.env` に書きます。
 
 ## ドキュメント
 

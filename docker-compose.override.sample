@@ -1,16 +1,12 @@
 services: 
-    phpmyadmin:
-        image: phpmyadmin/phpmyadmin
+    pgadmin:
+        image: dpage/pgadmin4
         environment:
-            - PMA_ARBITRARY=1
-            - PMA_HOST=mysql
-            - PMA_USER=root
-            - PMA_PASSWORD=password
-            - UPLOAD_LIMIT=100M
+            - PGADMIN_DEFAULT_EMAIL=admin@example.com
+            - PGADMIN_DEFAULT_PASSWORD=password
+            - PGADMIN_CONFIG_SERVER_MODE=False
         depends_on:
-            - mysql
+            - postgres
         ports:
             - 8080:80
-        volumes:
-            - /sessions 
             
