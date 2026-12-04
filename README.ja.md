@@ -6,6 +6,8 @@
 
 架空のオンライン書店「Starlight Books（星明かり書店）」です。北九州市の IT 人材育成プログラム「everiGo」の課題として作りました（PHP 8.1・Laravel 9・PostgreSQL 18・Docker Compose・React）。本・お知らせ・ブログの閲覧、会社情報の確認、お問い合わせの送信、会員登録とログインができます。本・お知らせ・会社情報は、すべて生成したダミーデータです。
 
+**[Live demo](https://bookstore-mdvhutkdtq-an.a.run.app)**（Google Cloud Run で公開しています。しばらくアクセスが無いあとの最初の 1 回は、表示が遅いことがあります）
+
 | トップ（バナーのカルーセル） | 書籍一覧（検索・並び順・件数） |
 |---|---|
 | <a href="docs/screenshots/01-top.jpg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/01-top-dark.jpg"><img alt="トップ: ロゴ・ナビゲーション・バナーのカルーセル" src="docs/screenshots/01-top.jpg"></picture></a> | <a href="docs/screenshots/02-books.jpg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/02-books-dark.jpg"><img alt="書籍一覧: 検索フォーム・並び順と件数のボタン・表紙の一覧" src="docs/screenshots/02-books.jpg"></picture></a> |
@@ -49,6 +51,10 @@ docker compose run --rm node sh -c 'npm ci && npm run build'   # React アプリ
 - React のビルドは任意です。Laravel の画面はビルドなしで動きます。`/store/` で商品を出すには、上の Shopify の設定が要ります。
 
 テスト: 開発コンテナ（`.devcontainer/`）で `cd laravel && composer install && php artisan test` を実行します。PHPUnit の機能テストと単体テストを、使い捨ての PostgreSQL（`test-db`）に対して流すので、開発用のデータベースには届きません。**開発用のデータベースに対して `php artisan test` を流さないでください**（たとえばホストでの `docker compose exec laravel php artisan test`）。テストがデータベースを初期化するので、`db:seed` をやり直すことになります。[codeceptjs/](codeceptjs/) は、ブラウザーのテスト（CodeceptJS と Puppeteer）です。対象の URL は、その中の `.env` に書きます。
+
+## デプロイ
+
+[公開サイト](https://bookstore-mdvhutkdtq-an.a.run.app)は、Google Cloud Run（東京）で動き、データベースは Prisma Postgres です。[cloudbuild.yaml](cloudbuild.yaml) が Cloud Build でイメージを作り、Artifact Registry に push します。Cloud Run Job が `php artisan migrate --force && php artisan db:seed --force` を実行します。アプリのキーとデータベースの URL は Secret Manager に置いています。アクセスが無いときは 0 台まで縮むので、しばらくあとの最初の 1 回は遅いことがあります。
 
 ## ドキュメント
 
