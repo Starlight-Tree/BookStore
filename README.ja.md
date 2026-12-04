@@ -6,9 +6,9 @@
 
 架空のオンライン書店「Starlight Books（星明かり書店）」です。北九州市の IT 人材育成プログラム「everiGo」の課題として作りました（PHP 8.1・Laravel 9・PostgreSQL 18・Docker Compose・React）。本・お知らせ・ブログの閲覧、会社情報の確認、お問い合わせの送信、会員登録とログインができます。本・お知らせ・会社情報は、すべて生成したダミーデータです。
 
-**[Live demo](https://bookstore.starlight-tree.workers.dev)**（Google Cloud Run で公開しています。しばらくアクセスが無いあとの最初の 1 回は、表示が遅いことがあります）
+**[Live demo](https://bookstore.starlight-tree.workers.dev)**（Google Cloud Run で公開しています。初回の表示は遅いことがあります）
 
-**デモ用アカウント**: `demo@example.com` / `StarlightDemo2026`（名前・メールアドレス・パスワードの変更と退会はできません）
+**デモ用アカウント**: `demo@example.com` / `StarlightDemo2026`
 
 | トップ（バナーのカルーセル） | 書籍一覧（検索・並び順・件数） |
 |---|---|
