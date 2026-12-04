@@ -49,22 +49,20 @@ Scenario(
 );
 
 Scenario('WEBプログラミング基礎（2022）修正課題1', ({ I }) => {
-  // I.see('everiGO専用のシステム教材です',locate("p").after("h1"))
-  // I.see('everiGO専用のシステム教材です',locate("p").after('h1')) }
-  I.see('everiGO専用のシステム教材です', locate('.hd-logo').find('p').after('h1')) }
+  I.see('星明かり書店は、架空のオンライン書店です', locate('.hd-logo').find('p').after('h1')) }
 ).tag("01-1");
 
 Scenario('WEBプログラミング基礎（2022）修正課題1', ({ I }) => {
   within(
     '.hd-logo',
-    () => {I.see('everiGO専用のシステム教材です', locate('p').after('h1'))}
+    () => {I.see('星明かり書店は、架空のオンライン書店です', locate('p').after('h1'))}
   )
 }).tag("01-2");
 
 Scenario('WEBプログラミング基礎（2022）修正課題2', ({ I }) => {
-  I.see('知識よりも実践に重きを置いた講座です', locate('.hd-logo p').at(2));
+  I.see('本との出会いを、夜空の星のように', locate('.hd-logo p').at(2));
   I.see(
-    '本システムの修正を繰り返すことで開発技術を身に着けます',
+    '掲載している本やお知らせは、すべてダミーデータです',
     locate('.hd-logo p').at(3)
   );
   I.seeCssPropertiesOnElements(locate('.hd-logo p').at(1), {
@@ -79,9 +77,9 @@ Scenario('WEBプログラミング基礎（2022）修正課題2', ({ I }) => {
   
   I.resizeWindow(960, 900);
   
-  I.see('知識よりも実践に重きを置いた講座です', locate('.hd-logo p').at(2));
+  I.see('本との出会いを、夜空の星のように', locate('.hd-logo p').at(2));
   I.see(
-    '本システムの修正を繰り返すことで開発技術を身に着けます',
+    '掲載している本やお知らせは、すべてダミーデータです',
     locate('.hd-logo p').at(3)
   );
   I.seeCssPropertiesOnElements(locate('.hd-logo p').at(1), {
@@ -102,8 +100,8 @@ Scenario(
     const p2 = locate('.hd-logo p').at(2);
     const p3 = locate('.hd-logo p').at(3);
 
-    I.see('知識よりも実践に重きを置いた講座です', p2);
-    I.see('本システムの修正を繰り返すことで開発技術を身に着けます', p3);
+    I.see('本との出会いを、夜空の星のように', p2);
+    I.see('掲載している本やお知らせは、すべてダミーデータです', p3);
     I.seeCssPropertiesOnElements(p1, {
       'font-size': '18px',
     });
@@ -116,8 +114,8 @@ Scenario(
 
     I.resizeWindowToTabletSize();
 
-    I.see('知識よりも実践に重きを置いた講座です', p2);
-    I.see('本システムの修正を繰り返すことで開発技術を身に着けます', p3);
+    I.see('本との出会いを、夜空の星のように', p2);
+    I.see('掲載している本やお知らせは、すべてダミーデータです', p3);
     I.seeCssPropertiesOnElements(p1, {
       'font-size': '14px',
     });

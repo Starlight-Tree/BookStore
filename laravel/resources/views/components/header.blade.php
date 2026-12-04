@@ -2,9 +2,9 @@
     <div id="Hd">
         <div class="hd-logo">
             <h1><a href="{{ route('index') }}"><img src="{{ asset('image/common/logo.png') }}" alt="" /></a></h1>
-            <p>everiGO専用のシステム教材です</p>
-            <p>知識よりも実践に重きを置いた講座です</p>
-            <p>本システムの修正を繰り返すことで開発技術を身に着けます</p>
+            <p>星明かり書店は、架空のオンライン書店です</p>
+            <p>本との出会いを、夜空の星のように</p>
+            <p>掲載している本やお知らせは、すべてダミーデータです</p>
         </div>
         <div class="hd-global">
             <nav>

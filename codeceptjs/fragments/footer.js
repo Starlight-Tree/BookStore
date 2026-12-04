@@ -6,7 +6,7 @@ module.exports = {
     logo: root.find('img'),
     address: root
       .find('address')
-      .withText('〒100-0014 東京都千代田区永田町1丁目7-1'),
+      .withText('〒000-0000 星明かり県星野市1丁目2-3（架空の住所）'),
     copyright: root.find('.ft-copyright p').withText('©'),
     nav: root.find('nav'),
   },
