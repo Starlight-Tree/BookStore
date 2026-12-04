@@ -1,2 +1,15 @@
 laravel/vendor
 */node_modules/
+# 秘密・ローカルの設定はイメージに入れない（本番の値は Cloud Run の環境変数と Secret で渡す）
+**/.env
+.env.docker
+# イメージに要らないもの（ビルドの入力を小さくする）
+.git
+.devcontainer
+.github
+docs
+codeceptjs
+docker/mysql
+docker/postgres
+laravel/storage/logs
+laravel/public/store
