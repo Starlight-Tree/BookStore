@@ -45,7 +45,7 @@ docker compose run --rm node sh -c 'npm ci && npm run build'   # React app into 
 docker compose exec laravel php artisan test
 ```
 
-PHPUnit feature and unit tests (books, news, banners, tax, keyword parsing, sign-in). **They reset the database**, so run `db:seed` again afterwards. [codeceptjs/](codeceptjs/) holds browser tests (CodeceptJS with Puppeteer) that run against a base URL you set in its own `.env`.
+PHPUnit feature and unit tests (books, news, banners, tax, keyword parsing, sign-in). **They reset the database**, so run `db:seed` again afterwards. A dev container (`.devcontainer/`) avoids this: it runs the tests against a throwaway MySQL (`test-db`) that cannot reach the development database (`cd laravel && composer install && php artisan test`). [codeceptjs/](codeceptjs/) holds browser tests (CodeceptJS with Puppeteer) that run against a base URL you set in its own `.env`.
 
 ## About
 

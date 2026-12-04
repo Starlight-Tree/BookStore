@@ -1,0 +1,40 @@
+{
+	"name": "BookStore",
+	// Compose ベース。開発コンテナ（dev）と、アプリの laravel・hondana・mysql を、同じ Compose のプロジェクト bookstore に置く
+	// （ルートの docker-compose.yml の `name: bookstore`。ホストの `docker compose up` と同じ名前）。
+	// 定義は ../docker-compose.yml（アプリ。ホストの `docker compose up` と共通）と ./docker-compose.yml（dev と test-db。ここだけ）。
+	"dockerComposeFile": ["../docker-compose.yml", "docker-compose.yml"],
+	"service": "dev",
+	"runServices": ["laravel", "hondana", "mysql", "test-db"],
+	"workspaceFolder": "/workspaces/BookStore",
+	"remoteUser": "vscode",
+	// ウィンドウを閉じると、まとめて止める（down ではない。コンテナも DB のデータも残る）。
+	"shutdownAction": "stopCompose",
+	// Docker は、ホストのソケットを渡さず、BookStore 専用のプロキシ（.devcontainer/docker-proxy/compose.yml）経由にする。
+	// initializeCommand: ホストで、コンテナの作成の前に実行される。専用ボリューム bookstore-claude-config（external。既にあれば何もしない）を作り、
+	// プロキシを起動し、ネットワーク bookstore-dev を作る。
+	"initializeCommand": "docker volume create bookstore-claude-config >/dev/null && docker compose -f .devcontainer/docker-proxy/compose.yml up -d",
+	// PHP 8.1 と Composer は、イメージ（./Dockerfile）に入っている。Node は react/ のビルドに使う（docker/laravel/Dockerfile と同じ 16 系）。
+	"features": {
+		"ghcr.io/devcontainers/features/node:2": { "version": "16" }
+	},
+	// 環境変数（DOCKER_HOST・DB_HOST など）は ./docker-compose.yml の dev の environment に置く
+	// （Compose ベースでは containerEnv が効かないため。ここには置かない）。
+	// 専用ボリュームは、新規作成直後は root 所有になりうるので、vscode が書けるようにする。
+	"postCreateCommand": {
+		"claude-volume": "sudo chown -R vscode:vscode /home/vscode/.claude",
+		"dependency-volumes": "sudo chown vscode:vscode /workspaces/BookStore/laravel/vendor /workspaces/BookStore/react/node_modules",
+		"tools": "for t in docker mysql php composer node npm git; do command -v $t >/dev/null || echo missing: $t >&2; done; docker --version; docker compose version; php -v | head -1"
+	},
+	"customizations": {
+		"vscode": {
+			"extensions": [
+				"anthropic.claude-code",
+				"bmewburn.vscode-intelephense-client",
+				"mhutchie.git-graph",
+				"ms-azuretools.vscode-containers",
+				"ms-ceintl.vscode-language-pack-ja"
+			]
+		}
+	}
+}

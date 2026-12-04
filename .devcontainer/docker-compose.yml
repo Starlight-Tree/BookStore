@@ -1,0 +1,100 @@
+# 開発コンテナ（dev）とテスト用の DB（test-db）の定義。devcontainer.json の dockerComposeFile が、../docker-compose.yml（laravel・hondana・mysql）に重ねて読む。
+# ホストの `docker compose up`（ルートの docker-compose.yml だけ）には、dev も test-db も含まれない。
+# 相対パスは、最初のファイル（../docker-compose.yml）のあるリポジトリ直下が基準（このファイルの場所ではない）。
+services:
+  dev:
+    build:
+      context: .devcontainer
+      dockerfile: Dockerfile
+    container_name: bookstore-devcontainer
+    # 表示用ラベル（VS Code の Container Tools のグループ。ほかのプロジェクトの開発コンテナと同じ）
+    labels:
+      local.ui.group: "Devcontainers"
+    init: true
+    command: sleep infinity
+    depends_on:
+      test-db:
+        condition: service_healthy
+    # アプリと同じ開発用の値（APP_KEY など。ローカル専用）。DB の接続先だけ、下の environment で test-db に上書きする。
+    env_file: .env.docker
+    volumes:
+      - .:/workspaces/BookStore:cached
+      # 上のワークスペースは書き込み可。そのままだと、dev の中のコード（依存の導入スクリプトや、注入された指示に従う Claude）が、
+      # ホストで承認なしに動くファイルを書き換えられる。次を :ro で重ねて、dev からは読み取り専用にする。変更はホストで行う。
+      #   .devcontainer : initializeCommand（ホストで実行）と、docker-proxy の許可リスト
+      #   .git/hooks    : ホストの git が実行する
+      - ./.devcontainer:/workspaces/BookStore/.devcontainer:ro
+      - ./.git/hooks:/workspaces/BookStore/.git/hooks:ro
+      # このプロジェクト専用のボリューム。Claude Code の認証情報・履歴が、他のプロジェクトと混ざらない。
+      - claude-config:/home/vscode/.claude
+      # 依存は、ホスト（macOS）のものと分ける。Linux 用の依存をホストの作業ツリーに書かないため。
+      # アプリのサービス（laravel の /var/www/html/vendor・node の /app）とも別のボリューム。
+      - dev-vendor:/workspaces/BookStore/laravel/vendor
+      - dev-node-modules:/workspaces/BookStore/react/node_modules
+    environment:
+      TZ: Asia/Tokyo
+      CLAUDE_CONFIG_DIR: /home/vscode/.claude
+      # 読み取りが中心のプロキシ（.devcontainer/docker-proxy/compose.yml）。bookstore-dev の中でだけ引ける名前。
+      # ホストのソケットは、この dev にはマウントしない。
+      DOCKER_HOST: tcp://bookstore-docker-proxy:2375
+      # PHPUnit 用。開発用の DB（mysql）ではなく、使い捨ての test-db を指す（テストはデータベースを初期化する）。
+      # dev は mysql のあるネットワークに繋がないので、開発用の DB には届かない。
+      # dev に別のネットワークを足すときは、この前提を見直す。
+      DB_CONNECTION: mysql
+      DB_HOST: test-db
+      DB_PORT: "3306"
+      DB_DATABASE: sample_db
+      DB_USERNAME: sample
+      DB_PASSWORD: sample
+    # bookstore-dev（プロキシとの通信用。外へも出られる）と bookstore-test（test-db 用。外へ出られない）だけに繋ぐ。
+    networks:
+      - dev-net
+      - test-net
+
+  # PHPUnit 用の、使い捨ての MySQL 5.7。データは tmpfs（止めると消える）。スキーマとユーザーは、開発用の mysql と同じ initdb.d から作る。
+  # root のパスワードは空（test-net は internal で、外へ出ない）。
+  test-db:
+    image: mysql:5.7
+    platform: linux/amd64
+    container_name: bookstore-test-db
+    labels:
+      local.ui.group: "Devcontainers"
+    command: ["mysqld", "--default-time-zone=Asia/Tokyo"]
+    environment:
+      MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+    volumes:
+      - ./docker/mysql/initdb.d:/docker-entrypoint-initdb.d:ro
+    tmpfs:
+      - /var/lib/mysql:size=1g
+    networks:
+      - test-net
+    healthcheck:
+      # -h 127.0.0.1: 初回の初期化中の一時サーバー（ソケットだけ待ち受ける）を、起動済みと見なさないため
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -uroot --silent"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 20s
+    restart: unless-stopped
+
+networks:
+  # .devcontainer/docker-proxy/compose.yml が作る（devcontainer.json の initializeCommand が先に起動する）。
+  dev-net:
+    name: bookstore-dev
+    external: true
+  # dev と test-db だけが繋がる。internal: 外へも、ホストへも出られない。
+  test-net:
+    name: bookstore-test
+    internal: true
+
+volumes:
+  # このプロジェクト専用。devcontainer.json の initializeCommand が、無ければ作る（`docker volume create` は冪等）。
+  # `compose down -v` で消えないよう external にしてある。作った直後は空なので、コンテナの中でログインする。
+  claude-config:
+    name: bookstore-claude-config
+    external: true
+  # 依存のキャッシュ。無ければ Compose が作る。消えても、`composer install`・`npm ci` をやり直すだけ。
+  dev-vendor:
+    name: bookstore-dev-vendor
+  dev-node-modules:
+    name: bookstore-dev-node-modules

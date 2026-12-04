@@ -45,7 +45,7 @@ docker compose run --rm node sh -c 'npm ci && npm run build'   # React アプリ
 docker compose exec laravel php artisan test
 ```
 
-PHPUnit の機能テストと単体テスト（本・お知らせ・バナー・税・キーワードの解析・ログイン）です。**データベースが初期化される**ので、終わったら `db:seed` をやり直してください。[codeceptjs/](codeceptjs/) は、ブラウザーのテスト（CodeceptJS と Puppeteer）です。対象の URL は、その中の `.env` に書きます。
+PHPUnit の機能テストと単体テスト（本・お知らせ・バナー・税・キーワードの解析・ログイン）です。**データベースが初期化される**ので、終わったら `db:seed` をやり直してください。開発コンテナ（`.devcontainer/`）なら、使い捨ての MySQL（`test-db`）に対してテストを流すので、開発用のデータベースは消えません（`cd laravel && composer install && php artisan test`）。[codeceptjs/](codeceptjs/) は、ブラウザーのテスト（CodeceptJS と Puppeteer）です。対象の URL は、その中の `.env` に書きます。
 
 ## このリポジトリについて
 
