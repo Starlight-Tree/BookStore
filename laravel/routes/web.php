@@ -5,7 +5,6 @@ use App\Http\Controllers\BookController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\NewsController;
 use App\Http\Controllers\TopPageServer;
-use App\Http\Controllers\EverigoController;
 use App\Http\Controllers\InfoController;
 use App\Http\Controllers\ProfileController;
 
@@ -38,12 +37,6 @@ Route::get('company/send', [ContactController::class, 'send'])->name('company.se
 
 Route::get('blog', [NewsController::class, 'blogIndex'])->name('blog.index');
 Route::get('blog/{news_no}', [NewsController::class, 'blogDetail'])->whereNumber('news_no')->name('blog.detail');
-
-Route::get('everigo/index', [EverigoController::class,'index'])->name('everigo.index');
-Route::get('everigo/webbasic', [EverigoController::class,'webbasic'])->name('everigo.webbasic');
-Route::get('everigo/program', [EverigoController::class,'program'])->name('everigo.program');
-Route::get('everigo/feedback', [EverigoController::class, 'feedback'])->name('everigo.feedback');
-Route::get('everigo/qa', [EverigoController::class, 'qa'])->name('everigo.qa');
 
 Route::get('store/{any?}', function () {
     return view('store.index');
