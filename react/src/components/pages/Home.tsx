@@ -10,8 +10,8 @@ const Home = () => {
     <>
       <Hero
         imgSrc="http://placekitten.com/1600/900"
-        overlayText="BOOK STORE"
-        overlaySubText="BOOK STORE"
+        overlayText="Starlight Books"
+        overlaySubText="Starlight Books"
       />
 
       <PageContentContainer>
@@ -19,7 +19,7 @@ const Home = () => {
 
         <VStack mb={8}>
           <Text>限定グッズや人気の書籍を特別価格で！</Text>
-          <Text>BOOK STORE 公式オンラインストア</Text>
+          <Text>Starlight Books 公式オンラインストア</Text>
         </VStack>
 
         <ProductCardList />

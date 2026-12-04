@@ -9,7 +9,7 @@ const Footer = () => {
       <Container>
         <VStack py={8}>
           <BrandLogo w={{ base: "60%", lg: "30%" }} m="auto" />
-          <Text color="white">© BOOK STORE All Rights Reserved</Text>
+          <Text color="white">© Starlight Books All Rights Reserved</Text>
         </VStack>
       </Container>
     </Box>

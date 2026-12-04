@@ -15,9 +15,9 @@
 <script src="//unpkg.com/alpinejs" defer></script>
 <script type="text/javascript" src="{{ asset('js/common.js') }}"></script>
 @hasSection ('title')
-<title>@yield('title') | BOOK STORE</title>
+<title>@yield('title') | Starlight Books</title>
 @else
-<title>BOOK STORE</title>
+<title>Starlight Books</title>
 @endif
 
 <link rel="stylesheet" href="{{ asset('css/inc_index.css') }}">

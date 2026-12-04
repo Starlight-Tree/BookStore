@@ -9,7 +9,7 @@ type Props = {
 const Seo = (props: Props) => {
   const { title, description } = props;
 
-  const defaultTitle = "オンラインストア | BOOK STORE";
+  const defaultTitle = "オンラインストア | Starlight Books";
   const defaultDescription = "オンラインストアです。";
 
   return (

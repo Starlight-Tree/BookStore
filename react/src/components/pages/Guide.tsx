@@ -13,7 +13,7 @@ const Guide = () => {
         <StyledHeading as="h1">お買い物ガイド</StyledHeading>
 
         <Stack>
-          <Heading as="h2">BOOK STORE について</Heading>
+          <Heading as="h2">Starlight Books について</Heading>
           <Box p={10}>
             <Text>説明説明説明説明説明説明説明説明説明説明</Text>
           </Box>

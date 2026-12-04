@@ -16,7 +16,7 @@ class CompanyTableSeeder extends Seeder
         $rows = [
             CompanyConsts::COMPANY_NO_ABOUT => [
                 'name' => '会社概要',
-                'value' => "BOOK STORE は、書籍の検索・閲覧を学習するための架空の EC サイトです。\n"
+                'value' => "Starlight Books は、書籍の検索・閲覧を学習するための架空の EC サイトです。\n"
                     . "掲載している書籍・お知らせ・会社情報は、すべて学習用のダミーデータです。",
             ],
             CompanyConsts::COMPANY_NO_PRIVACY => [

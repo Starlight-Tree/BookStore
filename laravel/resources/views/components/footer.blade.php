@@ -13,7 +13,7 @@
             </nav>
         </div>
         <div class="ft-copyright">
-            <p>© BOOK STORE All Rights Reserved</p>
+            <p>© Starlight Books All Rights Reserved</p>
         </div>
     </div>
 </footer>
