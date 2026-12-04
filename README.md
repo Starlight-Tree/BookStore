@@ -74,10 +74,13 @@ The image is built by [cloudbuild.yaml](cloudbuild.yaml). A Cloud Run Job runs `
 
 ## Documentation
 
-The documents are written in Japanese.
+The documents are in Japanese.
 
 | Document | Contents |
 |---|---|
+| [docs/database.md](docs/database.md) | Database design: the tables the app uses, their relations, and the conventions |
+| [docs/screens.md](docs/screens.md) | Screens and routes: URLs, search options, sign-in pages, and the headers |
+| [docs/deployment.md](docs/deployment.md) | Deploying to Cloud Run: build, switch, roll back, migrate, and the Worker |
 | [CLAUDE.md](CLAUDE.md) | Development conventions (for AI agents) |
 | [codeceptjs/README.md](codeceptjs/README.md) | Setup and use of the browser tests (CodeceptJS) |
 | [react/README.md](react/README.md) | Setup of the React app at `/store/` (Shopify Buy SDK) |

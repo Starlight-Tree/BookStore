@@ -78,6 +78,9 @@ flowchart LR
 
 | 文書 | 内容 |
 |---|---|
+| [docs/database.md](docs/database.md) | データベース設計（アプリが使うテーブル・つながり・決まり） |
+| [docs/screens.md](docs/screens.md) | 画面とルート（URL・検索の条件・会員の画面・ヘッダー） |
+| [docs/deployment.md](docs/deployment.md) | 配備の手順（ビルド・切り替え・戻し方・DB の更新・Worker） |
 | [CLAUDE.md](CLAUDE.md) | 開発の規約（AI エージェント向け） |
 | [codeceptjs/README.md](codeceptjs/README.md) | ブラウザーのテスト（CodeceptJS）の準備と使い方 |
 | [react/README.md](react/README.md) | `/store/` の React アプリの準備（Shopify Buy SDK） |
