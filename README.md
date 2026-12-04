@@ -56,6 +56,18 @@ Tests: in the dev container (`.devcontainer/`), `cd laravel && composer install 
 
 The [live demo](https://bookstore.starlight-tree.workers.dev) runs on Google Cloud Run (Tokyo) behind a small Cloudflare Worker ([worker/](worker/)), with Prisma Postgres as the database. [cloudbuild.yaml](cloudbuild.yaml) builds the image with Cloud Build and pushes it to Artifact Registry. A Cloud Run Job runs `php artisan migrate --force && php artisan db:seed --force`. The app key and the database URL are kept in Secret Manager. The service scales to zero when idle, so the first request after a pause can be slow.
 
+```mermaid
+flowchart LR
+    B[Browser] --> W["Cloudflare Worker<br/>(workers.dev)"]
+    W --> C["Cloud Run: Laravel 9 on Apache<br/>(Tokyo, scales to zero)"]
+    C --> P[("Prisma Postgres")]
+    J["Cloud Run Job<br/>migrate and seed"] --> P
+    CB["Cloud Build"] --> AR["Artifact Registry<br/>(image)"]
+    AR -.-> C
+    AR -.-> J
+    SM["Secret Manager<br/>app key, database URL"] -.-> C
+```
+
 ## Documentation
 
 The documents are written in Japanese.
@@ -68,7 +80,7 @@ The documents are written in Japanese.
 
 ## About this repository
 
-A personal project published as a portfolio. It started from a template distributed by the program and was extended afterwards (dark mode, a dev container, Japanese sign-in screens, tests). It is not a real shop, and the books, news and company data are made up. It contains no secrets: `.env.docker` holds local development values only. Pattern-based secret checks are not a complete guarantee.
+A personal project published as a portfolio. It started in 2022 from a template distributed by the program, which ran on MySQL 5.7 (managed with phpMyAdmin) in Docker Compose. In December 2026 it was extended: the database moved to PostgreSQL (the MySQL version is kept as the tag `mysql-version`), and it gained the deployment on Cloud Run, dark mode, a dev container, Japanese sign-in screens and tests. It is not a real shop, and the books, news and company data are made up. It contains no secrets: `.env.docker` holds local development values only. Pattern-based secret checks are not a complete guarantee.
 
 ## License
 

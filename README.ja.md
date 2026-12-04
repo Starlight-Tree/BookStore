@@ -56,6 +56,18 @@ docker compose run --rm node sh -c 'npm ci && npm run build'   # React アプリ
 
 [公開サイト](https://bookstore.starlight-tree.workers.dev)は、Google Cloud Run（東京）で動き（前に小さな Cloudflare Worker〔[worker/](worker/)〕を置いています）、データベースは Prisma Postgres です。[cloudbuild.yaml](cloudbuild.yaml) が Cloud Build でイメージを作り、Artifact Registry に push します。Cloud Run Job が `php artisan migrate --force && php artisan db:seed --force` を実行します。アプリのキーとデータベースの URL は Secret Manager に置いています。アクセスが無いときは 0 台まで縮むので、しばらくあとの最初の 1 回は遅いことがあります。
 
+```mermaid
+flowchart LR
+    B[ブラウザー] --> W["Cloudflare Worker<br/>（workers.dev）"]
+    W --> C["Cloud Run: Laravel 9（Apache）<br/>（東京・0 台まで縮む）"]
+    C --> P[("Prisma Postgres")]
+    J["Cloud Run Job<br/>migrate と seed"] --> P
+    CB["Cloud Build"] --> AR["Artifact Registry<br/>（イメージ）"]
+    AR -.-> C
+    AR -.-> J
+    SM["Secret Manager<br/>アプリのキー・データベースの URL"] -.-> C
+```
+
 ## ドキュメント
 
 文書は日本語です。
@@ -68,7 +80,7 @@ docker compose run --rm node sh -c 'npm ci && npm run build'   # React アプリ
 
 ## このリポジトリについて
 
-ポートフォリオとして公開している個人開発です。プログラムが配布した雛形から作り、そのあとで、ダークモード・開発コンテナ・日本語のログイン画面・テストを足しました。実在の店ではなく、本・お知らせ・会社情報は架空のデータです。秘密情報は含みません（`.env.docker` はローカル開発用の値だけです）。パターンによる秘密の検査は、完全な保証ではありません。
+ポートフォリオとして公開している個人開発です。2022 年に、プログラムが配布した雛形（Docker Compose の MySQL 5.7。phpMyAdmin で操作）から作りました。2026 年 12 月に、データベースを PostgreSQL に移し（移行前の MySQL 版はタグ `mysql-version`）、Cloud Run での公開・ダークモード・開発コンテナ・日本語のログイン画面・テストを足しました。実在の店ではなく、本・お知らせ・会社情報は架空のデータです。秘密情報は含みません（`.env.docker` はローカル開発用の値だけです）。パターンによる秘密の検査は、完全な保証ではありません。
 
 ## ライセンス
 
