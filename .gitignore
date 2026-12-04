@@ -1,5 +1,6 @@
 /docker/mysql/data/
 /docker/postgres/data/
+/worker/.wrangler/
 /hondana/libdb/smarty/templates_c/
 docker-compose.override.yml
 # 配布サンプルの Basic 認証用ファイル（資格情報を含むためコミットしない）
