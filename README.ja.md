@@ -8,15 +8,11 @@
 
 **[Live demo](https://bookstore.starlight-tree.workers.dev)**（Google Cloud Run で公開しています。初回の表示は遅いことがあります）
 
-**デモ用アカウント**
-
-メールアドレス:
+**デモ用アカウント**（メールアドレス / パスワード）
 
 ```text
 demo@example.com
 ```
-
-パスワード:
 
 ```text
 StarlightDemo2026
