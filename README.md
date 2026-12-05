@@ -8,7 +8,19 @@ A fictional online bookstore, "Starlight Books", built as an assignment for ever
 
 **[Live demo](https://bookstore.starlight-tree.workers.dev)** (hosted on Google Cloud Run; the first load can be slow)
 
-**Demo account**: `demo@example.com` / `StarlightDemo2026`
+**Demo account**
+
+Email:
+
+```text
+demo@example.com
+```
+
+Password:
+
+```text
+StarlightDemo2026
+```
 
 | Top (banner carousel) | Books (search, sort and page size) |
 |---|---|

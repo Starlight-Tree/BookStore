@@ -8,7 +8,19 @@
 
 **[Live demo](https://bookstore.starlight-tree.workers.dev)**（Google Cloud Run で公開しています。初回の表示は遅いことがあります）
 
-**デモ用アカウント**: `demo@example.com` / `StarlightDemo2026`
+**デモ用アカウント**
+
+メールアドレス:
+
+```text
+demo@example.com
+```
+
+パスワード:
+
+```text
+StarlightDemo2026
+```
 
 | トップ（バナーのカルーセル） | 書籍一覧（検索・並び順・件数） |
 |---|---|
