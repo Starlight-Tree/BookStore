@@ -10,13 +10,24 @@ A fictional online bookstore, "Starlight Books", built as an assignment for ever
 
 **Demo account** (email / password)
 
+<table>
+<tr>
+<td>
+
 ```text
 demo@example.com
 ```
 
+</td>
+<td>
+
 ```text
 StarlightDemo2026
 ```
+
+</td>
+</tr>
+</table>
 
 | Top (banner carousel) | Books (search, sort and page size) |
 |---|---|
