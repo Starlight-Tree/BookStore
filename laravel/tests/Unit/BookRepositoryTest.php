@@ -229,6 +229,30 @@ class BookRepositoryTest extends TestCase
         $this->assertFalse($books->contains('name', 'test_keywords'));
     }
 
+    public function test_getBookSalesInfoList_keywords_match_across_authors_series_and_genres()
+    {
+        // 1 冊に、著者 2 人とシリーズ 2 つ
+        $book = Book::factory()->create(['name' => 'キーワードの本']);
+        foreach (['青木一郎', '井上二郎'] as $name) {
+            $author = Author::factory()->create(['name' => $name]);
+            Opus::factory()->create(['book_no' => $book->book_no, 'author_no' => $author->author_no]);
+        }
+        foreach (['海の文庫', '山の文庫'] as $name) {
+            $series = Series::factory()->create(['name' => $name]);
+            BookSeries::factory()->create(['book_no' => $book->book_no, 'series_no' => $series->series_no]);
+        }
+        $genre_no = DB::table('genre')->insertGetId(['name' => '天文', 'lft' => 1, 'rgt' => 1, 'depth' => 1], 'genre_no');
+        BookGenre::factory()->create(['book_no' => $book->book_no, 'genre_no' => $genre_no]);
+
+        $search = fn ($keywords) => $this->book_repository
+            ->getBookSalesInfoList(limit: 100, keywords: $keywords)->pluck('book_no')->all();
+
+        $this->assertSame([$book->book_no], $search(['青木', '井上']));
+        $this->assertSame([$book->book_no], $search(['海の', '山の']));
+        $this->assertSame([$book->book_no], $search(['キーワード', '井上', '海の', '天文']));
+        $this->assertSame([], $search(['青木', '川の']));
+    }
+
     public function test_getBookSalesInfoList_name()
     {
         Book::factory()->create(['name' => 'test_name']);

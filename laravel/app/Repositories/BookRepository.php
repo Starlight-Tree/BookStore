@@ -106,22 +106,16 @@ class BookRepository
         $query = $this->selectBookSalesInfo();
 
         //絞り込みに使用するカラムをJOIN
-        if ($keywords != null || $author_name != null) {
+        if ($author_name != null) {
             $query
                 ->leftJoin('opus', 'book.book_no', 'opus.book_no')
                 ->leftJoin('author', 'opus.author_no', 'author.author_no');
         }
-        if ($keywords != null || $series_no != null) {
+        if ($series_no != null) {
             $query->leftJoin('book_series', 'book.book_no', 'book_series.book_no');
         }
-        if ($keywords != null) {
-            $query->leftJoin('series', 'book_series.series_no', 'series.series_no');
-        }
-        if ($keywords != null || $genre_no != null) {
+        if ($genre_no != null) {
             $query->leftJoin('book_genre', 'book.book_no', 'book_genre.book_no');
-        }
-        if ($keywords != null) {
-            $query->leftJoin('genre', 'book_genre.genre_no', 'genre.genre_no');
         }
 
         //絞り込み
@@ -150,13 +144,19 @@ class BookRepository
             $query->where('book.recommend_status', '=', $recommend_status);
         }
         if ($keywords != null) {
+            //語ごとに、書名・著者・シリーズ・ジャンルのどれかに含まれるかを見る。
+            //1冊に著者やシリーズが複数あるので、JOINの行ではなくEXISTSで調べる
             foreach ($keywords as $keyword) {
                 $query->where(function ($query) use ($keyword) {
-                    $query
-                        ->where('book.name', 'ILIKE', "%$keyword%")
-                        ->orWhere('author.name', 'ILIKE', "%$keyword%")
-                        ->orWhere('series.name', 'ILIKE', "%$keyword%")
-                        ->orWhere('genre.name', 'ILIKE', "%$keyword%");
+                    $query->where('book.name', 'ILIKE', "%$keyword%");
+                    foreach (['author' => 'opus', 'series' => 'book_series', 'genre' => 'book_genre'] as $table => $link) {
+                        $query->orWhereExists(function ($query) use ($keyword, $table, $link) {
+                            $query->from($link)
+                                ->join($table, "$link.{$table}_no", "$table.{$table}_no")
+                                ->whereColumn("$link.book_no", 'book.book_no')
+                                ->where("$table.name", 'ILIKE', "%$keyword%");
+                        });
+                    }
                 });
             }
         }
