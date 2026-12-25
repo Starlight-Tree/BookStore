@@ -410,10 +410,7 @@ img {
     margin: 0 0 15px 0; }
 
   .list-result__property {
-    flex-wrap: wrap; }
-
-  .list-result__pager ul li {
-    font-size: 13px; } }
+    flex-wrap: wrap; } }
 /********************詳細********************/
 .detail-property {
   margin-top: 60px;
