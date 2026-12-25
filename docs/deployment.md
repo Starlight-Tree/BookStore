@@ -15,12 +15,15 @@ gcloud builds submit --config=cloudbuild.yaml --region=asia-northeast1 \
 
 # 2. 新しいイメージに切り替える（ビルドの成功後）
 gcloud run services update bookstore --region asia-northeast1 --project=<プロジェクト ID> \
-  --image asia-northeast1-docker.pkg.dev/<プロジェクト ID>/bookstore/app:$(git rev-parse --short HEAD)
+  --image asia-northeast1-docker.pkg.dev/<プロジェクト ID>/bookstore/app:$(git rev-parse --short HEAD) \
+  --port 8080
 ```
 
-- `services update --image` は、イメージだけを替えます。環境変数・Secret・サービスアカウント・公開設定は、そのまま残ります。
+- `services update` は、指定したイメージとポートだけを替えます。環境変数・Secret・サービスアカウント・公開設定は、そのまま残ります。
+- イメージは、root 以外の利用者（`www-data`）で、`PORT` の番号（既定は 8080）で待ち受けます。サービスのポートが 80 のままだと、起動できないことがあります。`--port` は一度替えれば残りますが、毎回付けても変わりません。
+- 書き込めるのは `storage` と `bootstrap/cache` だけです。
 - 新しい版が起動できたら、そちらへトラフィックが移ります。起動できなかったときは、前の版が動き続けます。
-- ビルドを流す前に `git status` で、手元の変更が無いことを確かめます（`.` の中身をそのままイメージに入れます）。
+- ビルドを流す前に `git status` で、手元の変更が無いことを確かめます（`.dockerignore` で除くもののほかは、`.` の中身をそのままイメージに入れます）。
 
 ### 戻す
 
@@ -57,6 +60,7 @@ gcloud run jobs execute bookstore-migrate --region asia-northeast1 --project=<�
 ```
 
 - シーダーには削除の処理が無いので、再実行すると書籍やお知らせが増えます。スキーマの変更だけのときは、次のように引数を替えて `migrate` だけ流します。
+- 本番のイメージには、開発用の依存（`composer.json` の `require-dev`）を入れません。シーダーが使う Faker は、`require` に入れてあります。
 - Job のイメージは、サービスとは別に指定してあります。新しいイメージで流すなら、先に Job のイメージを更新します（`gcloud run jobs update bookstore-migrate --image …`）。
 
 ### 引数を替えて 1 回だけ流す
