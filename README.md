@@ -50,7 +50,7 @@ docker compose run --rm node sh -c 'npm ci && npm run build'   # React app into 
 - The database lives in `docker/postgres/data/` (not in Git). To start from an empty database, stop the containers and delete that folder.
 - The React build is optional: the Laravel pages work without it, and `/store/` shows products only with the Shopify settings above.
 
-Tests: in the dev container (`.devcontainer/`), run `cd laravel && composer install && php artisan test` (PHPUnit, against a throwaway PostgreSQL). **Do not run it against the development database** (for example `docker compose exec laravel php artisan test` on the host): the tests reset it. Browser tests are in [codeceptjs/](codeceptjs/).
+Tests: in the dev container (`.devcontainer/`), run `cd laravel && composer install && php artisan test` (PHPUnit, against a throwaway PostgreSQL). **Do not run it against the development database** (for example `docker compose exec laravel php artisan test` on the host): the tests reset it. The browser tests in [codeceptjs/](codeceptjs/) were written for the 2022 screens and do not pass on the current ones.
 
 ## Architecture
 
@@ -91,7 +91,7 @@ The documents are in Japanese.
 | [docs/screens.md](docs/screens.md) | Screens and routes: URLs, search options, sign-in pages, and the headers |
 | [docs/deployment.md](docs/deployment.md) | Deploying to Cloud Run: build, switch, roll back, migrate, and the Worker |
 | [CLAUDE.md](CLAUDE.md) | Development conventions (for AI agents) |
-| [codeceptjs/README.md](codeceptjs/README.md) | Setup and use of the browser tests (CodeceptJS) |
+| [codeceptjs/README.md](codeceptjs/README.md) | Setup and use of the browser tests (CodeceptJS; for the 2022 screens) |
 | [react/README.md](react/README.md) | Setup of the React app at `/store/` (Shopify Buy SDK) |
 
 ## About this repository

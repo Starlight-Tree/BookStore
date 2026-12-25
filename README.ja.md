@@ -50,7 +50,7 @@ docker compose run --rm node sh -c 'npm ci && npm run build'   # React アプリ
 - データベースは `docker/postgres/data/` にあります（Git の管理外）。空の状態からやり直すときは、コンテナを止めてこのフォルダーを削除します。
 - React のビルドは任意です。Laravel の画面はビルドなしで動きます。`/store/` で商品を出すには、上の Shopify の設定が要ります。
 
-テスト: 開発コンテナ（`.devcontainer/`）で `cd laravel && composer install && php artisan test` を実行します（PHPUnit。使い捨ての PostgreSQL に対して流します）。**開発用のデータベースに対しては流さないでください**（たとえばホストでの `docker compose exec laravel php artisan test`）。テストがデータベースを初期化します。ブラウザーのテストは [codeceptjs/](codeceptjs/) です。
+テスト: 開発コンテナ（`.devcontainer/`）で `cd laravel && composer install && php artisan test` を実行します（PHPUnit。使い捨ての PostgreSQL に対して流します）。**開発用のデータベースに対しては流さないでください**（たとえばホストでの `docker compose exec laravel php artisan test`）。テストがデータベースを初期化します。[codeceptjs/](codeceptjs/) のブラウザーのテストは、2022 年の旧版の画面向けで、今の画面では通りません。
 
 ## アーキテクチャ
 
@@ -91,7 +91,7 @@ flowchart LR
 | [docs/screens.md](docs/screens.md) | 画面とルート（URL・検索の条件・会員の画面・ヘッダー） |
 | [docs/deployment.md](docs/deployment.md) | 配備の手順（ビルド・切り替え・戻し方・DB の更新・Worker） |
 | [CLAUDE.md](CLAUDE.md) | 開発の規約（AI エージェント向け） |
-| [codeceptjs/README.md](codeceptjs/README.md) | ブラウザーのテスト（CodeceptJS）の準備と使い方 |
+| [codeceptjs/README.md](codeceptjs/README.md) | ブラウザーのテスト（CodeceptJS。旧版の画面向け）の準備と使い方 |
 | [react/README.md](react/README.md) | `/store/` の React アプリの準備（Shopify Buy SDK） |
 
 ## このリポジトリについて
