@@ -45,7 +45,7 @@ Route::get('store/{any?}', function () {
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
-    Route::patch('/profile', [ProfileController::class, 'update'])->middleware('demo.protect')->name('profile.update');
+    Route::patch('/profile', [ProfileController::class, 'update'])->middleware(['demo.protect', 'email.lowercase'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->middleware('demo.protect')->name('profile.destroy');
 });
 require __DIR__.'/auth.php';

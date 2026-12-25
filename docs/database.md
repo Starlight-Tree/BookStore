@@ -7,6 +7,7 @@ PostgreSQL 18。データはすべて架空です。
 - `laravel/database/initdb/*.sql` が 59 テーブルを作ります。構造は、プログラムが配った HONDANA（出版社向けの管理サンプル）のものです。
 - Laravel のマイグレーション `create_hondana_tables` が、この SQL をファイル名の順に流します。Docker Compose では、データのフォルダーが空のときに PostgreSQL が同じ SQL を読み込みます。表が既にあるときは、マイグレーションは SQL を流しません（データは残ります）。
 - `contacts`（お問い合わせ）だけは、Laravel のマイグレーションで作ります。Docker Compose でも、最初に `php artisan migrate` を流します。
+- `users.email` は小文字だけにします。前に登録された行は、マイグレーション `lowercase_user_emails` が小文字にそろえます。そろえると重複する会員がいるときは、何も変えずに件数だけを出して止まります。
 - ダミーデータは、シーダー（Faker）が入れます。書籍 300 件、お知らせ 250 件、ブログ 12 件、会社情報 3 件です。
 
 ## 決まり

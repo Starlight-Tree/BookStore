@@ -57,6 +57,7 @@ class Kernel extends HttpKernel
         'demo.protect' => \App\Http\Middleware\BlockDemoUserChanges::class,
         'cache.headers' => \Illuminate\Http\Middleware\SetCacheHeaders::class,
         'can' => \Illuminate\Auth\Middleware\Authorize::class,
+        'email.lowercase' => \App\Http\Middleware\LowercaseEmail::class,
         'guest' => \App\Http\Middleware\RedirectIfAuthenticated::class,
         'password.confirm' => \Illuminate\Auth\Middleware\RequirePassword::class,
         'signed' => \Illuminate\Routing\Middleware\ValidateSignature::class,

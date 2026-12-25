@@ -6,6 +6,7 @@ use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Illuminate\Support\Str;
 
 class User extends Authenticatable
 {
@@ -19,6 +20,12 @@ class User extends Authenticatable
     public function isDemo(): bool
     {
         return $this->email === self::DEMO_EMAIL;
+    }
+
+    // メールアドレスは、必ず小文字で保存する（照合の前にも小文字にそろえる。LowercaseEmail）
+    public function setEmailAttribute($value)
+    {
+        $this->attributes['email'] = Str::lower($value);
     }
 
     /**
