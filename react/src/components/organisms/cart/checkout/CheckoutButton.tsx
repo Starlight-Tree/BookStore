@@ -1,5 +1,5 @@
 import React from "react";
-import { useMutateCheckout } from "../../../../hooks/checkout/useMutateCheckout";
+import { useCheckoutMutable } from "../../../../hooks/checkout/useCheckoutMutable";
 import PrimaryButton from "../../../atoms/button/PrimaryButton";
 
 type Props = {
@@ -8,7 +8,7 @@ type Props = {
 
 const CheckoutButton = (props: Props) => {
   const { checkoutUrl } = props;
-  const { mutable } = useMutateCheckout();
+  const mutable = useCheckoutMutable();
 
   const onClickCheckout = (): void => {
     if (mutable) {

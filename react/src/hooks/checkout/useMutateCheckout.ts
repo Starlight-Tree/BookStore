@@ -1,14 +1,21 @@
-import { useContext } from "react";
+import { UseToastOptions } from "@chakra-ui/react";
 import client from "../../config/clients/shopify-buy";
-import { CheckoutMutableFlagContext } from "../../providers/CheckoutMutableFlagProvider";
 import { useCartDisclosure } from "../cart/useCartDisclosure";
+import { useCheckoutMutable } from "./useCheckoutMutable";
 import { useCreateCheckoutMutation } from "./useCreateCheckoutMutation";
 
-export const useMutateCheckout = () => {
-  const { checkoutMutableFlag: mutable } = useContext(
-    CheckoutMutableFlagContext
-  );
+const cartToast = (
+  status: UseToastOptions["status"],
+  title: string
+): UseToastOptions => ({
+  position: "top-left",
+  title,
+  status,
+  isClosable: true,
+});
 
+export const useMutateCheckout = () => {
+  const mutable = useCheckoutMutable();
   const { onOpen } = useCartDisclosure();
 
   const addLineItemsMutation = useCreateCheckoutMutation<
@@ -18,18 +25,8 @@ export const useMutateCheckout = () => {
     checkoutMutationFn: (checkoutId, lineItemsToAdd) =>
       client.checkout.addLineItems(checkoutId, lineItemsToAdd),
     onSuccess: () => onOpen(),
-    onSuccessToast: {
-      position: "top-left",
-      title: "カートに追加しました！",
-      status: "success",
-      isClosable: true,
-    },
-    onErrorToast: {
-      position: "top-left",
-      title: "追加に失敗しました",
-      status: "error",
-      isClosable: true,
-    },
+    onSuccessToast: cartToast("success", "カートに追加しました！"),
+    onErrorToast: cartToast("error", "追加に失敗しました"),
   });
 
   const removeLineItemsMutation = useCreateCheckoutMutation<
@@ -38,12 +35,7 @@ export const useMutateCheckout = () => {
   >({
     checkoutMutationFn: (checkoutId, removeLineItems) =>
       client.checkout.removeLineItems(checkoutId, removeLineItems),
-    onSuccessToast: {
-      position: "top-left",
-      title: "カートから削除しました",
-      status: "success",
-      isClosable: true,
-    },
+    onSuccessToast: cartToast("success", "カートから削除しました"),
   });
 
   const updateLineItemsMutation = useCreateCheckoutMutation<
@@ -52,12 +44,7 @@ export const useMutateCheckout = () => {
   >({
     checkoutMutationFn: (checkoutId, updateLineItems) =>
       client.checkout.updateLineItems(checkoutId, updateLineItems),
-    onSuccessToast: {
-      position: "top-left",
-      title: "カートを更新しました",
-      status: "success",
-      isClosable: true,
-    },
+    onSuccessToast: cartToast("success", "カートを更新しました"),
   });
 
   return {

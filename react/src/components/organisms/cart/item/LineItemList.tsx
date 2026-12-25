@@ -1,13 +1,13 @@
 import { Center, VStack } from "@chakra-ui/react";
 import React from "react";
 import { useCheckoutProperties } from "../../../../hooks/checkout/useCheckoutProperties";
-import { useMutateCheckout } from "../../../../hooks/checkout/useMutateCheckout";
+import { useCheckoutMutable } from "../../../../hooks/checkout/useCheckoutMutable";
 import Loading from "../../../molecules/Loading";
 import LineItem from "./LineItem";
 
 const LineItemList = () => {
   const { items, itemCount, isLoading, isError } = useCheckoutProperties();
-  const { mutable } = useMutateCheckout();
+  const mutable = useCheckoutMutable();
 
   return (
     <>
