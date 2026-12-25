@@ -4,6 +4,7 @@ import { HelmetProvider } from "react-helmet-async";
 import { QueryClientProvider } from "react-query";
 import { ReactQueryDevtools } from "react-query/devtools";
 import client from "./config/clients/react-query";
+import colorModeManager from "./config/theme/colorModeManager";
 import theme from "./config/theme/theme";
 import { CartDisclosureProvider } from "./providers/CartDisclosureProvider";
 import { CheckoutProvider } from "./providers/CheckoutContextProvider";
@@ -12,7 +13,7 @@ import Router from "./router/Router";
 
 const App = () => {
   return (
-    <ChakraProvider theme={theme}>
+    <ChakraProvider theme={theme} colorModeManager={colorModeManager}>
       <HelmetProvider>
         <QueryClientProvider client={client}>
           <CheckoutMutableFlagProvider>
