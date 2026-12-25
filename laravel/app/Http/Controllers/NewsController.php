@@ -18,11 +18,7 @@ class NewsController extends Controller
 
     public function detail($news_no)
     {
-        $news = $this->news_repository->getNewsDetail($news_no);
-        if (is_null($news)) {
-            abort(404);
-        }
-        return view('news.detail', ['news' => $news]);
+        return $this->detailView('news.detail', $news_no);
     }
 
     public function blogIndex()
@@ -33,10 +29,15 @@ class NewsController extends Controller
 
     public function blogDetail($news_no)
     {
+        return $this->detailView('blog.detail', $news_no);
+    }
+
+    private function detailView($view, $news_no)
+    {
         $news = $this->news_repository->getNewsDetail($news_no);
         if (is_null($news)) {
             abort(404);
         }
-        return view('blog.detail', ['news' => $news]);
+        return view($view, ['news' => $news]);
     }
 }

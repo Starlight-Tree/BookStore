@@ -25,6 +25,6 @@
     </div>
 
     <x-headline title="お知らせ" link="{{ route('news.index') }}" />
-    @include('components.news.list')
+    @include('components.news.list', ['detail_route' => 'news.detail'])
 </article>
 @endsection

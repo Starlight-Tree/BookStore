@@ -3,16 +3,9 @@
 @section('title',$info->name)
 
 @section('content')
-<article>
-    <div class="information-detail">
-        <x-headline title="{{ $info->name }}" />
-        <div class="information-detail__header">
-            <time>更新日：{{ date('Y.m.d', strtotime($info->update_date)) }}</time>
-            <x-sns-share title="{{ $info->name }}" link="{{ url()->current() }}" />
-        </div>
-        <div class="information-detail__text">
-            {!! $info->value !!}
-        </div>
-    </div>
-</article>
+@include('components.information-detail', [
+    'item' => $info,
+    // 会社情報の本文は HTML のまま出す。お知らせ・ブログはエスケープする
+    'text' => new \Illuminate\Support\HtmlString($info->value),
+])
 @endsection

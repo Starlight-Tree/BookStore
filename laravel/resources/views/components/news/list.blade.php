@@ -1,5 +1,5 @@
 <div class="information">
     <ul>
-        @each('components.news.item', $news_list, 'news_item')
+        @foreach ($news_list as $news_item)@include('components.news.item')@endforeach
     </ul>
 </div>
