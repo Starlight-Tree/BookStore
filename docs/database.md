@@ -22,7 +22,7 @@ PostgreSQL 18。データはすべて架空です。
 
 ## アプリが使うテーブル
 
-59 テーブルのうち、アプリが使うのは 16 です。残りの 43 は、HONDANA の管理機能用で、画面からは使いません。
+59 テーブルのうち、アプリが使うのは 17 です。残りの 42 は、画面からは使いません（41 は HONDANA の管理機能用。`personal_access_tokens` は Laravel の標準の表）。
 
 ```mermaid
 erDiagram
@@ -71,7 +71,7 @@ erDiagram
 
 | テーブル | 役割 | 主な使い方 |
 |---|---|---|
-| `book` | 書籍 | 一覧・詳細・新刊・おすすめ。`release_date` で新刊と発売予定を分け、`recommend_status = 1` がおすすめ |
+| `book` | 書籍 | 一覧・詳細・新刊・おすすめ。`release_date` で新刊と刊行予定を分け、`recommend_status = 1` がおすすめ |
 | `author`・`opus`・`author_type` | 著者と、書籍との対応 | `opus` が書籍と著者を結び、`author_type` が役割の名前を持つ（詳細で「著」などの役割として表示） |
 | `series`・`book_series` | シリーズと、書籍との対応 | シリーズでの絞り込みと、詳細の同じシリーズの書籍（6 件） |
 | `genre`・`book_genre` | ジャンルと、書籍との対応 | ジャンルでの絞り込み |
@@ -81,6 +81,7 @@ erDiagram
 | `company` | 会社情報 | `company_no` の 1 が採用情報、2 がプライバシーポリシー、3 が会社概要 |
 | `banner_big` | トップのバナー | 公開中のものを、更新が新しい順に 3 件 |
 | `users` | 会員 | 登録・ログイン・会員情報（Laravel Breeze） |
+| `password_resets` | パスワードの再設定 | 再設定のトークンの保存（Laravel Breeze） |
 | `contacts` | お問い合わせ | 送信された内容の保存 |
 
 ## 会員
