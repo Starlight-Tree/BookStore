@@ -24,7 +24,7 @@ class BookRepository
             'book_size.name as size',
             'stock_status.name as stock_status',
         )
-            ->selectRaw('CONCAT(CAST(? AS text), book.image) as image', [HondanaImage::host()])
+            ->selectRaw(...HondanaImage::selectUrl('book.image'))
             ->where('book_no', $book_no)
             ->leftJoin('book_size', 'book.book_size_no', '=', 'book_size.book_size_no')
             ->leftJoin('stock_status', 'book.stock_status_no', '=', 'stock_status.stock_status_no')
@@ -81,7 +81,7 @@ class BookRepository
             'page',
             'stock_status.name as stock_status'
         )
-            ->selectRaw('CONCAT(CAST(? AS text), book.image) as image', [HondanaImage::host()])
+            ->selectRaw(...HondanaImage::selectUrl('book.image'))
             ->leftJoin('stock_status', 'book.stock_status_no', '=', 'stock_status.stock_status_no')
             ->whereRaw('to_char(release_date, \'YYYYMM\') = to_char(NOW(), \'YYYYMM\')')
             ->orderBy('release_date', 'asc')
@@ -218,6 +218,6 @@ class BookRepository
             'book.price',
             'book.recommend_status'
         )
-            ->selectRaw('CONCAT(CAST(? AS text), book.image) as image', [HondanaImage::host()]);
+            ->selectRaw(...HondanaImage::selectUrl('book.image'));
     }
 }
