@@ -109,4 +109,34 @@ class BookTest extends TestCase
     {
         return array_map(fn ($key) => [$key], array_keys(BookConsts::ORDER_RULES));
     }
+
+    /**
+     * @dataProvider unexpectedQueries
+     */
+    public function test_book_index_ignores_unexpected_query_values($query)
+    {
+        $all = $this->get('/book')->viewData('books')->total();
+
+        $response = $this->get("/book?$query");
+
+        $response->assertStatus(200);
+        $this->assertSame($all, $response->viewData('books')->total());
+    }
+
+    public function unexpectedQueries()
+    {
+        return array_map(fn ($query) => [$query], [
+            'series=abc', 'genre=x', 'series=99999999999',
+            'keyword[]=a', 'name[]=a', 'author[]=a', 'isbn[]=1', 'series[]=1', 'genre[]=1', 'limit[]=60', 'order_rule[]=a',
+            'keyword=%FF', // UTF-8 でないバイト列
+        ]);
+    }
+
+    public function test_detail_pages_return_404_for_numbers_beyond_integer()
+    {
+        foreach (['book', 'news', 'blog'] as $path) {
+            $this->get("/$path/99999999999")->assertStatus(404);
+            $this->get("/$path/2147483648")->assertStatus(404);
+        }
+    }
 }

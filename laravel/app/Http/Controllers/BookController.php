@@ -15,6 +15,8 @@ class BookController extends Controller
 
     public function index(Request $request)
     {
+        $this->dropUnexpectedQuery($request);
+
         $keywords = KeywordsParser::parseFromString($request->keyword);
 
         // 1 ページの件数（既定 30、最大 120）
@@ -53,5 +55,18 @@ class BookController extends Controller
             abort(404);
         }
         return view('book.detail', ['book' => $book]);
+    }
+
+    // URL は自由に書き換えられるので、配列・UTF-8 でない値・数字でないシリーズとジャンルは、指定が無かったことにする。
+    // 画面も request()->query() を読むので、リクエストから取り除く
+    private function dropUnexpectedQuery(Request $request)
+    {
+        $request->query->replace(array_filter(
+            $request->query(),
+            fn ($value, $key) => is_string($value)
+                && mb_check_encoding($value, 'UTF-8')
+                && (!in_array($key, ['series', 'genre'], true) || preg_match('/\A[0-9]{1,9}\z/', $value)),
+            ARRAY_FILTER_USE_BOTH
+        ));
     }
 }
