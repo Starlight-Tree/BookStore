@@ -115,11 +115,11 @@ class BookRepositoryTest extends TestCase
 
     public function test_getNewBooks_release_date_is_not_this_month()
     {
-        Book::factory()->create(['name' => 'test_not_new_book1', 'release_date' => Carbon::now()->subMonths(1)->endOfMonth()]);
+        Book::factory()->create(['name' => 'test_not_new_book1', 'release_date' => Carbon::now()->startOfMonth()->subSecond()]);
         Book::factory()->create(['name' => 'test_not_new_book2', 'release_date' => Carbon::now()->addMonths(1)->startOfMonth()]);
         $books = $this->book_repository->getNewBooks(limit: 100);
         $this->assertFalse($books->contains('name', 'test_not_new_book1'));
-        $this->assertFalse($books->contains('name', 'test_not_now_new_book2'));
+        $this->assertFalse($books->contains('name', 'test_not_new_book2'));
     }
 
     public function test_getNewBooks_release_date_desc()
