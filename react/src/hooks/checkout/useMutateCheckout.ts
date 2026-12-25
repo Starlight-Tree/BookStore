@@ -36,6 +36,7 @@ export const useMutateCheckout = () => {
     checkoutMutationFn: (checkoutId, removeLineItems) =>
       client.checkout.removeLineItems(checkoutId, removeLineItems),
     onSuccessToast: cartToast("success", "カートから削除しました"),
+    onErrorToast: cartToast("error", "削除に失敗しました"),
   });
 
   const updateLineItemsMutation = useCreateCheckoutMutation<
@@ -45,6 +46,7 @@ export const useMutateCheckout = () => {
     checkoutMutationFn: (checkoutId, updateLineItems) =>
       client.checkout.updateLineItems(checkoutId, updateLineItems),
     onSuccessToast: cartToast("success", "カートを更新しました"),
+    onErrorToast: cartToast("error", "更新に失敗しました"),
   });
 
   return {

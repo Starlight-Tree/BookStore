@@ -37,7 +37,6 @@ export const useCreateCheckoutMutation = <T, V>(
     {
       onSuccess: (mutatedCheckout) => {
         queryClient.setQueryData("checkout", mutatedCheckout);
-        setCheckoutMutableFlag(true);
         onSuccess && onSuccess(mutatedCheckout);
         onSuccessToast && toast(onSuccessToast);
       },
@@ -45,6 +44,8 @@ export const useCreateCheckoutMutation = <T, V>(
         onError && onError(error);
         onErrorToast && toast(onErrorToast);
       },
+      // 失敗しても、カートがあれば、また操作できるようにする
+      onSettled: () => setCheckoutMutableFlag(!!checkout),
     }
   );
 };

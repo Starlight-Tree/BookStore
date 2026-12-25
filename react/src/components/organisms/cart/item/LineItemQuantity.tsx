@@ -12,9 +12,15 @@ const LineItemQuantity = (props: Props) => {
   const { mutable, updateLineItemsMutation } = useMutateCheckout();
 
   const onChangeQuantity = (e: ChangeEvent<HTMLSelectElement>): void => {
-    const newQuantity = parseInt(e.target.value, 10);
+    const select = e.target;
+    const newQuantity = parseInt(select.value, 10);
     mutable &&
-      updateLineItemsMutation.mutate([{ id: item.id, quantity: newQuantity }]);
+      updateLineItemsMutation.mutate([{ id: item.id, quantity: newQuantity }], {
+        // 失敗したときは、カートに入っている数量の表示に戻す
+        onError: () => {
+          select.value = String(item.quantity);
+        },
+      });
   };
 
   return (
