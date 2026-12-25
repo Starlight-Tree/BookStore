@@ -2,6 +2,7 @@
 
 namespace App\Repositories;
 
+use App\Consts\BookConsts;
 use App\Library\HondanaImage;
 use App\Models\Book;
 use App\Models\Opus;
@@ -161,24 +162,8 @@ class BookRepository
         }
 
         //並び替え
-        switch ($order_rule) {
-            case 'name_asc':
-                $query->orderBy('name', 'asc');
-                break;
-            case 'price_asc':
-                $query->orderBy('price', 'asc');
-                break;
-            case 'price_desc':
-                $query->orderBy('price', 'desc');
-                break;
-            case 'release_date_asc':
-                $query->orderBy('release_date', 'asc');
-                break;
-            case 'release_date_desc':
-            default:
-                $query->orderBy('release_date', 'desc');
-                break;
-        }
+        ['column' => $column, 'direction' => $direction] = BookConsts::orderRule($order_rule);
+        $query->orderBy($column, $direction);
 
         $query->groupBy('book.book_no');
         return $this->getResult($query, $limit, $use_paginate);

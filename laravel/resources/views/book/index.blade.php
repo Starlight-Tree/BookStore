@@ -53,16 +53,10 @@
                     <div class="list-result__property--sort">
                         <p>表示順</p>
                         <select id="order_rule">
-                            @php $order_rules = [
-                            'release_date_desc' => '出版年月日の新しい順',
-                            'release_date_asc' => '出版年月日の古い順',
-                            'price_asc' => '価格の安い順',
-                            'price_desc' => '価格の高い順',
-                            'name_asc' => 'タイトル順',
-                            ]@endphp
-                            @foreach ($order_rules as $order_rule => $order_rule_name)
+                            @php $order_rules = \App\Consts\BookConsts::ORDER_RULES; @endphp
+                            @foreach ($order_rules as $order_rule => $order_rule_item)
                             <option @if(request()->query('order_rule') == $order_rule) selected @endif
-                                value="{{ $order_rule }}">{{ $order_rule_name }}</option>
+                                value="{{ $order_rule }}">{{ $order_rule_item['label'] }}</option>
                             @endforeach
                         </select>
                     </div>
