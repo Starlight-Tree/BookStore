@@ -52,7 +52,8 @@ class NewsRepository
     {
         return News::select('news.news_no', 'news.name', 'news.public_date', 'news_category.name as category')
             ->leftJoin('news_category', 'news.news_category_no', '=', 'news_category.news_category_no')
-            ->orderBy('public_date', 'desc');
+            ->orderBy('public_date', 'desc')
+            ->orderBy('news.news_no');
     }
 
     private function getResult($query, $limit, $use_paginate)

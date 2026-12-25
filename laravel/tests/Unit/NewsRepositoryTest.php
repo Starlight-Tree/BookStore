@@ -5,6 +5,7 @@ namespace Tests\Unit;
 use App\Models\News;
 use App\Repositories\NewsRepository;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Pagination\Paginator;
 use Tests\TestCase;
 use Carbon\Carbon;
 
@@ -119,5 +120,18 @@ class NewsRepositoryTest extends TestCase
         $names = $this->news_repository->getBlogList(limit: 100)->pluck('name')->all();
 
         $this->assertSame(['blog-post'], $names);
+    }
+
+    public function test_getNewsList_shows_each_news_once_when_public_date_ties()
+    {
+        News::query()->delete();
+        News::factory()->count(100)->create(['public_date' => Carbon::now()->subDay()]);
+
+        $found = [];
+        for ($page = 1; $page <= 7; $page++) {
+            Paginator::currentPageResolver(fn () => $page);
+            $found = array_merge($found, $this->news_repository->getNewsList(limit: 15, use_paginate: true)->pluck('news_no')->all());
+        }
+        $this->assertCount(100, array_unique($found));
     }
 }

@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use App\Consts\BookConsts;
 use App\Models\Author;
 use App\Models\Book;
 use App\Models\Opus;
@@ -60,13 +61,10 @@ class BookTest extends TestCase
             Opus::factory()->create(['book_no' => $book->book_no, 'author_no' => $author->author_no]);
         }
 
-        $url = '/book?' . http_build_query([
-            'keyword' => 'ページ送り 星野',
-            'order_rule' => 'price_asc',
-            'limit' => 30,
-        ]);
+        $conditions = ['keyword' => 'ページ送り 星野', 'order_rule' => 'price_asc', 'limit' => '20'];
+        $url = '/book?' . http_build_query($conditions);
         $found = [];
-        foreach ([30, 30, 10] as $index => $count) {
+        foreach ([20, 20, 20, 10] as $index => $count) {
             $response = $this->get($url);
             $response->assertStatus(200);
             $list = $response->viewData('books');
@@ -76,11 +74,39 @@ class BookTest extends TestCase
 
             // 画面に出ている「次の番号」のリンクを、そのまま開く
             $next = $index + 2;
-            if ($next <= 3) {
+            if ($next <= 4) {
                 $this->assertSame(1, preg_match("/<a href=\"([^\"]+)\">$next<\/a>/", $response->getContent(), $link));
                 $url = html_entity_decode($link[1]);
+                parse_str(parse_url($url, PHP_URL_QUERY), $query);
+                $this->assertEquals($conditions + ['page' => $next], $query);
             }
         }
         $this->assertEqualsCanonicalizing($books->pluck('book_no')->all(), $found);
+    }
+
+    /**
+     * @dataProvider orderRules
+     */
+    public function test_book_index_shows_each_book_once_when_order_values_tie($order_rule)
+    {
+        // 名前・価格・発売日がすべて同じ本。並び順は、書籍番号で決まる
+        Book::query()->delete();
+        Book::factory()->count(300)->create([
+            'name' => '同じ名前の本',
+            'price' => 2000,
+            'release_date' => now()->subDay(),
+        ]);
+
+        $found = [];
+        for ($page = 1; $page <= 5; $page++) {
+            $books = $this->get("/book?order_rule=$order_rule&limit=60&page=$page")->viewData('books');
+            $found = array_merge($found, $books->pluck('book_no')->all());
+        }
+        $this->assertCount(300, array_unique($found));
+    }
+
+    public function orderRules()
+    {
+        return array_map(fn ($key) => [$key], array_keys(BookConsts::ORDER_RULES));
     }
 }

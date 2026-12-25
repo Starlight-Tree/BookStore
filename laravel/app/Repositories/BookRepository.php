@@ -161,9 +161,9 @@ class BookRepository
             }
         }
 
-        //並び替え
+        //並び替え。同順位の本は書籍番号で順番を決める(ページをまたいだ重複・抜けを防ぐ)
         ['column' => $column, 'direction' => $direction] = BookConsts::orderRule($order_rule);
-        $query->orderBy($column, $direction);
+        $query->orderBy($column, $direction)->orderBy('book.book_no');
 
         $query->groupBy('book.book_no');
         return $this->getResult($query, $limit, $use_paginate);
