@@ -9,11 +9,8 @@ export const useFetchOrCreateCheckout = () => {
       const checkout = await client.checkout.fetch(checkoutId);
       console.log("checkout fetched.");
 
-      if (!!checkout.completedAt) {
-        console.log(`checkout completed at ${checkout.completedAt}.`);
-      } else {
-        return checkout;
-      }
+      // 期限切れなどで Shopify 側から消えたカートは null になる。null か購入済みなら、下で作り直す
+      if (checkout && !checkout.completedAt) return checkout;
     }
 
     const checkout = await client.checkout.create();
