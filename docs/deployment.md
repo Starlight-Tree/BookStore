@@ -43,6 +43,7 @@ gcloud run services update-traffic bookstore --region asia-northeast1 --project=
 | `DB_SSLMODE` | 環境変数 | `require` |
 | `SESSION_DRIVER` | 環境変数 | `cookie`（台数が 0 になるので、サーバーにセッションを置かない） |
 | `LOG_CHANNEL`・`MAIL_MAILER` | 環境変数 | ログとメールの出し先 |
+| `TRUSTED_FORWARDED_HOSTS` | 環境変数（任意） | `X-Forwarded-Host` として受け入れるホスト名（コンマ区切り）。設定しなければ、今の Worker のホスト名（`bookstore.starlight-tree.workers.dev`）だけ。Worker のホスト名を変えるときに設定する |
 | `APP_KEY` | Secret Manager | Laravel の暗号化の鍵 |
 | `DATABASE_URL` | Secret Manager | データベースへの接続 |
 
@@ -77,6 +78,8 @@ gcloud run jobs execute bookstore-migrate --region asia-northeast1 --project=<�
 ## Worker を更新する
 
 `worker/` の Cloudflare Worker が、Cloud Run へ転送します。`X-Forwarded-Host` を付け、Apache の `Location`（Cloud Run の URL）を公開側のホスト名と https に書き換えます。
+
+Laravel は、`TRUSTED_FORWARDED_HOSTS` にあるホスト名のときだけ `X-Forwarded-Host` を使います。それ以外の値は無視し、画面とメールのリンクは、届いたリクエストのホスト名（Cloud Run の URL）で作ります。
 
 ```sh
 cd worker

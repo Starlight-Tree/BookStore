@@ -60,6 +60,21 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Trusted Forwarded Hosts
+    |--------------------------------------------------------------------------
+    |
+    | X-Forwarded-Host として受け入れるホスト名（コンマ区切り）。公開の入口の Worker（worker/）が付ける値。
+    | ここに無い値は無視して、URL は届いたリクエストのホスト名で作る（TrustProxies）。
+    |
+    */
+
+    'trusted_forwarded_hosts' => array_filter(array_map('trim', explode(
+        ',',
+        env('TRUSTED_FORWARDED_HOSTS', 'bookstore.starlight-tree.workers.dev')
+    ))),
+
+    /*
+    |--------------------------------------------------------------------------
     | Application Timezone
     |--------------------------------------------------------------------------
     |
