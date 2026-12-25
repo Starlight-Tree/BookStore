@@ -48,7 +48,7 @@ docker compose run --rm node sh -c 'npm ci && npm run build'   # React app into 
 
 - Site: <http://localhost>.
 - The database lives in `docker/postgres/data/` (not in Git). To start from an empty database, stop the containers and delete that folder.
-- The React build is optional: the Laravel pages work without it, and `/store/` shows products only with the Shopify settings above.
+- The React build is optional: the Laravel pages work without it, and `/store/` shows products only with the Shopify settings (see [react/README.md](react/README.md)).
 
 Tests: in the dev container (`.devcontainer/`), run `cd laravel && composer install && php artisan test` (PHPUnit, against a throwaway PostgreSQL). **Do not run it against the development database** (for example `docker compose exec laravel php artisan test` on the host): the tests reset it. The browser tests in [codeceptjs/](codeceptjs/) were written for the 2022 screens and do not pass on the current ones.
 
@@ -63,7 +63,7 @@ flowchart LR
     L -. "/store/ (React build)" .-> R["React app<br/>Shopify Storefront API"]
 ```
 
-Compose runs `laravel` and `postgres`; `node` is only for building and developing the React app. The schema is loaded from `laravel/database/initdb/` when the PostgreSQL data directory is empty (the Laravel migration runs the same SQL on an empty database and skips it otherwise); `php artisan migrate` adds the `contacts` table. The containers are `linux/amd64`, so they run under emulation on Apple silicon.
+Compose runs `laravel` and `postgres`; `node` is only for building and developing the React app. How the schema is created is described in [docs/database.md](docs/database.md). The containers are `linux/amd64`, so they run under emulation on Apple silicon.
 
 ### Production (Cloud Run)
 

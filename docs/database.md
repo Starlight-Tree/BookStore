@@ -76,7 +76,7 @@ erDiagram
 | `series`・`book_series` | シリーズと、書籍との対応 | シリーズでの絞り込みと、詳細の同じシリーズの書籍（6 件） |
 | `genre`・`book_genre` | ジャンルと、書籍との対応 | ジャンルでの絞り込み |
 | `book_size`・`stock_status` | 判型・在庫の状態 | 書籍の詳細の表示 |
-| `sales_tax` | 消費税率 | 書籍詳細の税込価格。`start_date` が現在以前で、いちばん新しい行の税率を使う（`TaxRepository`） |
+| `sales_tax` | 消費税率 | 書籍詳細の税込価格。税率の列は `late`。`start_date` が現在以前で、いちばん新しい行の税率を使う（`TaxRepository`） |
 | `news`・`news_category` | お知らせとブログ | `news_category_no = 4` がブログ。それ以外がお知らせ |
 | `company` | 会社情報 | `company_no` の 1 が採用情報、2 がプライバシーポリシー、3 が会社概要 |
 | `banner_big` | トップのバナー | 公開中のものを、更新が新しい順に 3 件 |
@@ -87,4 +87,4 @@ erDiagram
 
 - メールアドレスは一意です（`users_email_unique`）。
 - パスワードは bcrypt で保存します。
-- メールアドレスが `demo@example.com` の会員は、デモ用のアカウントです。名前・メールアドレス・パスワードの変更と退会はできません（`BlockDemoUserChanges`）。
+- メールアドレスが `demo@example.com` の会員は、デモ用のアカウントです（制限は [画面とルート](screens.md#会員の画面)）。

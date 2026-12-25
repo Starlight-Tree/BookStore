@@ -1,4 +1,4 @@
-# study-codeceptjs-froidale
+# ブラウザーのテスト（CodeceptJS）
 
 > このテストは、2022 年の旧版の画面向けです。その後、ボタン名・URL・メニュー・ダミーデータが変わったので、今の画面では多くが失敗します。
 
@@ -47,7 +47,7 @@ npx codeceptjs run --steps tests/pages/top_test.js
 Scenario 名
 
 ```bash
-npx codeceptjs run --steps ---grep '「x月の新刊情報」セクションが正しく表示されること'
+npx codeceptjs run --steps --grep '「x月の新刊情報」セクションが正しく表示されること'
 ```
 
 ## その他(興味があれば使ってみて下さい。)

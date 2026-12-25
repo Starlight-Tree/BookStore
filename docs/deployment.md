@@ -8,6 +8,8 @@
 
 イメージのタグには、コミットの短い SHA を使います。
 
+ビルドを流す前に `git status` で、手元の変更が無いことを確かめます（`.dockerignore` で除くもののほかは、`.` の中身をそのままイメージに入れます）。
+
 ```sh
 # 1. ビルドして Artifact Registry に置く（約 4 分）。リポジトリのルートで流す
 gcloud builds submit --config=cloudbuild.yaml --region=asia-northeast1 \
@@ -23,7 +25,6 @@ gcloud run services update bookstore --region asia-northeast1 --project=<プロ�
 - イメージは、root 以外の利用者（`www-data`）で、`PORT` の番号（既定は 8080）で待ち受けます。サービスのポートが 80 のままだと、起動できないことがあります。`--port` は一度替えれば残りますが、毎回付けても変わりません。
 - 書き込めるのは `storage` と `bootstrap/cache` だけです。
 - 新しい版が起動できたら、そちらへトラフィックが移ります。起動できなかったときは、前の版が動き続けます。
-- ビルドを流す前に `git status` で、手元の変更が無いことを確かめます（`.dockerignore` で除くもののほかは、`.` の中身をそのままイメージに入れます）。
 
 ### 戻す
 
@@ -44,22 +45,26 @@ gcloud run services update-traffic bookstore --region asia-northeast1 --project=
 | `APP_DEBUG` | 環境変数 | `false` |
 | `DB_CONNECTION` | 環境変数 | `pgsql` |
 | `DB_SSLMODE` | 環境変数 | `require` |
-| `SESSION_DRIVER` | 環境変数 | `cookie`（台数が 0 になるので、サーバーにセッションを置かない）。Cookie は約 4KB までなので、お問い合わせの本文のような長い入力は、セッションに入れない |
+| `SESSION_DRIVER` | 環境変数 | `cookie` |
 | `LOG_CHANNEL`・`MAIL_MAILER` | 環境変数 | ログとメールの出し先 |
-| `HONDANA_URL` | 環境変数（任意） | 本・バナーの画像を配るホスト。設定しなければ、画面と同じホストから配る（イメージに画像が入っている） |
-| `TRUSTED_FORWARDED_HOSTS` | 環境変数（任意） | `X-Forwarded-Host` として受け入れるホスト名（コンマ区切り）。設定しなければ、今の Worker のホスト名（`bookstore.starlight-tree.workers.dev`）だけ。Worker のホスト名を変えるときに設定する |
+| `HONDANA_URL` | 環境変数（任意） | 本・バナーの画像を配るホスト |
+| `TRUSTED_FORWARDED_HOSTS` | 環境変数（任意） | `X-Forwarded-Host` として受け入れるホスト名（[Worker を更新する](#worker-を更新する)） |
 | `APP_KEY` | Secret Manager | Laravel の暗号化の鍵 |
 | `DATABASE_URL` | Secret Manager | データベースへの接続 |
+
+- `SESSION_DRIVER` が `cookie` なのは、台数が 0 になるので、サーバーにセッションを置かないためです。Cookie は約 4KB までなので、お問い合わせの本文のような長い入力は、セッションに入れません。
+- `HONDANA_URL` を設定しなければ、画面と同じホストから配ります（イメージに画像が入っています）。
 
 ## データベースを更新する
 
 Cloud Run Job `bookstore-migrate` が、`php artisan migrate --force && php artisan db:seed --force` を流します。手元の Mac からはデータベースに届かなかったので、Cloud Run の中（Job）から流します。
 
+シーダーには削除の処理が無いので、再実行すると書籍やお知らせが増えます。スキーマの変更だけのときは、下の「[引数を替えて 1 回だけ流す](#引数を替えて-1-回だけ流す)」のとおり、`migrate` だけを流します。
+
 ```sh
 gcloud run jobs execute bookstore-migrate --region asia-northeast1 --project=<プロジェクト ID> --wait
 ```
 
-- シーダーには削除の処理が無いので、再実行すると書籍やお知らせが増えます。スキーマの変更だけのときは、次のように引数を替えて `migrate` だけ流します。
 - 本番のイメージには、開発用の依存（`composer.json` の `require-dev`）を入れません。シーダーが使う Faker は、`require` に入れてあります。
 - Job のイメージは、サービスとは別に指定してあります。新しいイメージで流すなら、先に Job のイメージを更新します（`gcloud run jobs update bookstore-migrate --image …`）。
 
@@ -85,6 +90,8 @@ gcloud run jobs execute bookstore-migrate --region asia-northeast1 --project=<�
 `worker/` の Cloudflare Worker が、Cloud Run へ転送します。`X-Forwarded-Host` を付け、Apache の `Location`（Cloud Run の URL）を公開側のホスト名と https に書き換えます。
 
 Laravel は、`TRUSTED_FORWARDED_HOSTS` にあるホスト名のときだけ `X-Forwarded-Host` を使います。それ以外の値は無視し、画面とメールのリンクは、届いたリクエストのホスト名（Cloud Run の URL）で作ります。
+
+`TRUSTED_FORWARDED_HOSTS` には、ホスト名をコンマ区切りで書きます。設定しなければ、今の Worker のホスト名（`bookstore.starlight-tree.workers.dev`）だけを受け入れます。Worker のホスト名を変えるときに設定します。
 
 ```sh
 cd worker

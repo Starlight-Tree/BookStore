@@ -48,7 +48,7 @@ docker compose run --rm node sh -c 'npm ci && npm run build'   # React アプリ
 
 - サイト: <http://localhost>。
 - データベースは `docker/postgres/data/` にあります（Git の管理外）。空の状態からやり直すときは、コンテナを止めてこのフォルダーを削除します。
-- React のビルドは任意です。Laravel の画面はビルドなしで動きます。`/store/` で商品を出すには、上の Shopify の設定が要ります。
+- React のビルドは任意です。Laravel の画面はビルドなしで動きます。`/store/` で商品を出すには、Shopify の設定が要ります（手順は [react/README.md](react/README.md)）。
 
 テスト: 開発コンテナ（`.devcontainer/`）で `cd laravel && composer install && php artisan test` を実行します（PHPUnit。使い捨ての PostgreSQL に対して流します）。**開発用のデータベースに対しては流さないでください**（たとえばホストでの `docker compose exec laravel php artisan test`）。テストがデータベースを初期化します。[codeceptjs/](codeceptjs/) のブラウザーのテストは、2022 年の旧版の画面向けで、今の画面では通りません。
 
@@ -63,7 +63,7 @@ flowchart LR
     L -. "/store/（React のビルド）" .-> R["React アプリ<br/>Shopify Storefront API"]
 ```
 
-Compose は `laravel`・`postgres` を動かします。`node` は React アプリのビルドと開発用です。スキーマは、PostgreSQL のデータ領域が空のときに `laravel/database/initdb/` から読み込まれます（Laravel の migration は、空のデータベースなら同じ SQL を流し、表が既にあれば流しません）。`contacts` テーブルは `php artisan migrate` が足します。コンテナは `linux/amd64` なので、Apple シリコンではエミュレーションで動きます。
+Compose は `laravel`・`postgres` を動かします。`node` は React アプリのビルドと開発用です。スキーマの作り方は、[docs/database.md](docs/database.md) にあります。コンテナは `linux/amd64` なので、Apple シリコンではエミュレーションで動きます。
 
 ### 本番環境（Cloud Run）
 
