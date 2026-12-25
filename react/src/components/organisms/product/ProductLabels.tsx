@@ -20,7 +20,7 @@ const ProductLabels = (props: Props) => {
 
   return (
     <HStack {...stackProps}>
-      <Badge variant="outline">{vendor}</Badge>;
+      <Badge variant="outline">{vendor}</Badge>
       <Badge colorScheme={colorScheme}>{productType}</Badge>
     </HStack>
   );
