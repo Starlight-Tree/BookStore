@@ -19,6 +19,8 @@ const theme = extendTheme({
   semanticTokens: {
     colors: {
       brand: { default: "#0F8299", _dark: "#0C6B7D" },
+      cardBg: { default: "gray.50", _dark: "gray.700" },
+      subtleBorder: { default: "gray.200", _dark: "gray.600" },
     },
   },
 });

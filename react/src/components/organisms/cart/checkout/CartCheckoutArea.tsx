@@ -15,13 +15,7 @@ const CartCheckoutArea = () => {
 
   return (
     <Box p={8}>
-      <VStack
-        bg="gray.50"
-        _dark={{ bg: "gray.700" }}
-        borderRadius={12}
-        p={8}
-        spacing={8}
-      >
+      <VStack bg="cardBg" borderRadius={12} p={8} spacing={8}>
         <Flex w="100%" justify="space-between" align="center">
           <Text fontSize={16}>合計金額(税込)</Text>
           <Price fontSize={28} fontWeight="bold" price={totalPrice} />

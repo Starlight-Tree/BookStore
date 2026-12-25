@@ -32,8 +32,7 @@ const ProductCard = (props: Props) => {
       <RouterLinkBox h="100%" to={`/product/${handle}`} linkDisabled={soldOut}>
         <Card
           h="100%"
-          bg="gray.50"
-          _dark={{ bg: "gray.700" }}
+          bg="cardBg"
           imgSrc={images[0]?.src}
           {...(soldOut && soldOutCardProps)}
         >

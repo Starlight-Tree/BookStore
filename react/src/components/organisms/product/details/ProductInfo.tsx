@@ -16,12 +16,7 @@ const ProductInfo = (props: Props) => {
       <Stack
         spacing={8}
         align="center"
-        divider={
-          <StackDivider
-            borderColor="gray.200"
-            _dark={{ borderColor: "gray.600" }}
-          />
-        }
+        divider={<StackDivider borderColor="subtleBorder" />}
       >
         <Center w="100%">
           <Heading as="h1" fontSize={48}>
