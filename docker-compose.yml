@@ -11,7 +11,7 @@ services:
         # bootstrap/cache/packages.php（開発用のパッケージを含む）を読む。入れないと、クラスが見つからず起動しない
         COMPOSER_NO_DEV: "0"
     ports:
-      - 80:80
+      - 80:8080
     env_file: .env.docker
     environment:
       # DB は PostgreSQL。env_file の値より、ここが優先される
