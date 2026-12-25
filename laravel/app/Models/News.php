@@ -2,18 +2,11 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use App\Scopes\ScopePublished;
+use App\Models\Concerns\HasPublishedScope;
 
 class News extends HondanaModelBase
 {
-    use HasFactory;
+    use HasPublishedScope;
 
     protected $table = 'news';
-
-    protected static function boot()
-    {
-        parent::boot();
-        static::addGlobalScope(new ScopePublished);
-    }
 }

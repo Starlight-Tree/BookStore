@@ -2,19 +2,12 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use App\Scopes\ScopePublished;
+use App\Models\Concerns\HasPublishedScope;
 use Illuminate\Support\Facades\DB;
 
 class Book extends HondanaModelBase
 {
-    use HasFactory;
+    use HasPublishedScope;
 
     protected $table = 'book';
-
-    protected static function boot()
-    {
-        parent::boot();
-        static::addGlobalScope(new ScopePublished);
-    }
 }
