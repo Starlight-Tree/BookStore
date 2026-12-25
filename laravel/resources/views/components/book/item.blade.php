@@ -16,7 +16,7 @@
         <div class="newbook-box__document--attribute">
             <ul>
                 <li><span>発売日</span><span>{{ date('y年n月j日', strtotime($book->release_date)) }}</span></li>
-                <li><span>価格</span><span>&yen;{{ number_format( $book->price * ( 1 + $sales_tax_late )) }}</span></li>
+                <li><span>価格</span><span>&yen;<x-book.price :price="$book->price" /></span></li>
                 <li><span>ページ数</span><span>{{ $book->page }}</span></li>
                 <li><span>在庫状況</span><span>{{ $book->stock_status }}</span></li>
             </ul>

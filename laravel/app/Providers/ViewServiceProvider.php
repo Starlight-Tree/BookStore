@@ -16,7 +16,7 @@ class ViewServiceProvider extends ServiceProvider
     public function boot()
     {
         View::composers([
-            TaxComposer::class => ['components.book.sales-info-card', 'components.book.item', 'book.detail'],
+            TaxComposer::class => ['components.book.price', 'book.detail'],
         ]);
     }
 }

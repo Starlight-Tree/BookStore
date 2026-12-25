@@ -39,7 +39,7 @@
                             </tr>
                             <tr>
                                 <th scope="row">価格</th>
-                                <td>{{ number_format( $book->price * ( 1 + $sales_tax_late )) }}円 （本体{{ number_format( $book->price )}}円＋税{{ $sales_tax_late * 100 }}%）</td>
+                                <td><x-book.price :price="$book->price" />円 （本体{{ number_format( $book->price )}}円＋税{{ $sales_tax_late * 100 }}%）</td>
                             </tr>
                             <tr>
                                 <th scope="row">サイズ</th>
