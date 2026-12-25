@@ -41,7 +41,7 @@ gcloud run services update-traffic bookstore --region asia-northeast1 --project=
 | `APP_DEBUG` | 環境変数 | `false` |
 | `DB_CONNECTION` | 環境変数 | `pgsql` |
 | `DB_SSLMODE` | 環境変数 | `require` |
-| `SESSION_DRIVER` | 環境変数 | `cookie`（台数が 0 になるので、サーバーにセッションを置かない） |
+| `SESSION_DRIVER` | 環境変数 | `cookie`（台数が 0 になるので、サーバーにセッションを置かない）。Cookie は約 4KB までなので、お問い合わせの本文のような長い入力は、セッションに入れない |
 | `LOG_CHANNEL`・`MAIL_MAILER` | 環境変数 | ログとメールの出し先 |
 | `HONDANA_URL` | 環境変数（任意） | 本・バナーの画像を配るホスト。設定しなければ、画面と同じホストから配る（イメージに画像が入っている） |
 | `TRUSTED_FORWARDED_HOSTS` | 環境変数（任意） | `X-Forwarded-Host` として受け入れるホスト名（コンマ区切り）。設定しなければ、今の Worker のホスト名（`bookstore.starlight-tree.workers.dev`）だけ。Worker のホスト名を変えるときに設定する |
