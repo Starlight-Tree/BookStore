@@ -3,16 +3,7 @@
 @section('title', '入力内容の確認')
 
 @section('content')
-<link rel="stylesheet" href="/css/contact.css" />
-
-<article class="contact">
-    <h2 class="page-title">お問い合わせフォーム</h2>
-    <ol class="contact-steps">
-        <li>お問い合わせ内容の入力</li>
-        <li class="is-current">入力内容の確認</li>
-        <li>送信完了</li>
-    </ol>
-
+<x-contact.frame :step="2">
     <form action="{{ route('company.send') }}" method="post">
         @csrf
         <input type="hidden" name="name" value="{{ $inputs['name'] }}" />
@@ -43,5 +34,5 @@
             <input class="button-submit" type="submit" value="入力内容を送信する" />
         </div>
     </form>
-</article>
+</x-contact.frame>
 @endsection

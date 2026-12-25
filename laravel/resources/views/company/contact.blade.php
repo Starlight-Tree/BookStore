@@ -3,16 +3,7 @@
 @section('title','お問い合わせ内容の入力')
 
 @section('content')
-<link rel="stylesheet" href="/css/contact.css" />
-
-<article class="contact">
-    <h2 class="page-title">お問い合わせフォーム</h2>
-    <ol class="contact-steps">
-        <li class="is-current">お問い合わせ内容の入力</li>
-        <li>入力内容の確認</li>
-        <li>送信完了</li>
-    </ol>
-
+<x-contact.frame :step="1">
     @if ($errors->any())
     <ul class="contact-errors">
         @foreach ($errors->all() as $error)
@@ -59,5 +50,5 @@
             <input class="button-submit" type="submit" value="入力内容を確認する" />
         </div>
     </form>
-</article>
+</x-contact.frame>
 @endsection
