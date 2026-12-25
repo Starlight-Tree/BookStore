@@ -56,7 +56,8 @@ return [
 
     'asset_url' => env('ASSET_URL', null),
 
-    'hondana_url' => env('HONDANA_URL', null),
+    // 本・バナーの画像を配るホスト。空文字なら、画面と同じホスト（Apache の Alias /web/img）
+    'hondana_url' => env('HONDANA_URL', ''),
 
     /*
     |--------------------------------------------------------------------------

@@ -5,11 +5,11 @@ namespace App\Library;
 class HondanaImage
 {
     /**
-     * 本の画像・バナーは HONDANA（hondana/）が配る。DB には相対パスだけがあるので、先頭に付けるホストを返す。
+     * 本の画像・バナーの URL の先頭に付けるホスト。DB には /web/img/... だけがあり、空文字なら画面と同じホストから読む。
      */
     public static function host(): string
     {
-        return config('app.hondana_url') ?? url('') . ':81';
+        return config('app.hondana_url');
     }
 
     /**

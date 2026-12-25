@@ -43,6 +43,7 @@ gcloud run services update-traffic bookstore --region asia-northeast1 --project=
 | `DB_SSLMODE` | 環境変数 | `require` |
 | `SESSION_DRIVER` | 環境変数 | `cookie`（台数が 0 になるので、サーバーにセッションを置かない） |
 | `LOG_CHANNEL`・`MAIL_MAILER` | 環境変数 | ログとメールの出し先 |
+| `HONDANA_URL` | 環境変数（任意） | 本・バナーの画像を配るホスト。設定しなければ、画面と同じホストから配る（イメージに画像が入っている） |
 | `TRUSTED_FORWARDED_HOSTS` | 環境変数（任意） | `X-Forwarded-Host` として受け入れるホスト名（コンマ区切り）。設定しなければ、今の Worker のホスト名（`bookstore.starlight-tree.workers.dev`）だけ。Worker のホスト名を変えるときに設定する |
 | `APP_KEY` | Secret Manager | Laravel の暗号化の鍵 |
 | `DATABASE_URL` | Secret Manager | データベースへの接続 |
