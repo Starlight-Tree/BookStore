@@ -118,9 +118,11 @@ class PasswordResetTest extends TestCase
     // 再設定を申し込み、実際に送られたメールの本文（テストでは配列にたまる）を返す
     private function sentResetMail($origin, $headers)
     {
+        config(['mail.from.address' => 'shop@example.com']); // .env の値に頼らない（空だと、メールを作れず 500 になる）
         $user = User::factory()->create();
 
         $this->withHeaders($headers)->post("$origin/forgot-password", ['email' => $user->email])
+            ->assertRedirect()
             ->assertSessionHasNoErrors();
 
         return app('mailer')->getSymfonyTransport()->messages()->last()->getOriginalMessage()->getTextBody();
