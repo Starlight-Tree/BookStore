@@ -58,6 +58,7 @@ $(function () {
     function reloadWith(name, value) {
         const url = new URL(location);
         url.searchParams.set(name, value);
+        url.searchParams.delete('page'); // 件数が変わるとページ数も変わるので、1 ページ目から出し直す
         window.location.href = url.toString();
     }
     $('#order_rule').on('change', function () { reloadWith('order_rule', $(this).val()); });
