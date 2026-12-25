@@ -2,6 +2,7 @@
 
 namespace Tests\Unit;
 
+use App\Models\SalesTax;
 use App\Repositories\TaxRepository;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -22,6 +23,12 @@ class TaxRepositoryTest extends TestCase
     {
         parent::setUp();
         $this->tax_repository = new TaxRepository;
+    }
+
+    public function test_sales_tax_can_be_found_by_its_key()
+    {
+        $sales_tax_no = DB::table('sales_tax')->insertGetId(['late' => 3.14, 'start_date' => Carbon::today()], 'sales_tax_no');
+        $this->assertEquals(3.14, SalesTax::find($sales_tax_no)->late);
     }
 
     public function test_getSalesTaxLate_start_date_today()

@@ -11,5 +11,5 @@ class SalesTax extends Model
 
     public $timestamps = false;
     protected $table = 'sales_tax';
-    protected $primarykey = 'sales_tax_no';
+    protected $primaryKey = 'sales_tax_no';
 }
