@@ -41,6 +41,7 @@ StarlightDemo2026
 
 ```bash
 docker compose up -d --build laravel postgres
+docker compose exec laravel php artisan migrate        # the contacts table (the other tables are loaded on first start)
 docker compose exec laravel php artisan db:seed        # dummy books, news, blog posts and company data
 docker compose run --rm node sh -c 'npm ci && npm run build'   # React app into laravel/public/store
 ```
@@ -62,7 +63,7 @@ flowchart LR
     L -. "/store/ (React build)" .-> R["React app<br/>Shopify Storefront API"]
 ```
 
-Compose runs `laravel` and `postgres`; `node` is only for building and developing the React app. The schema is loaded from `laravel/database/initdb/` when the PostgreSQL data directory is empty (the Laravel migration runs the same SQL). The containers are `linux/amd64`, so they run under emulation on Apple silicon.
+Compose runs `laravel` and `postgres`; `node` is only for building and developing the React app. The schema is loaded from `laravel/database/initdb/` when the PostgreSQL data directory is empty (the Laravel migration runs the same SQL on an empty database and skips it otherwise); `php artisan migrate` adds the `contacts` table. The containers are `linux/amd64`, so they run under emulation on Apple silicon.
 
 ### Production (Cloud Run)
 

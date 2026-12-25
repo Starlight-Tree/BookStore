@@ -41,6 +41,7 @@ StarlightDemo2026
 
 ```bash
 docker compose up -d --build laravel postgres
+docker compose exec laravel php artisan migrate        # contacts テーブル（ほかの表は、最初の起動で読み込まれる）
 docker compose exec laravel php artisan db:seed        # ダミーの本・お知らせ・ブログ・会社情報
 docker compose run --rm node sh -c 'npm ci && npm run build'   # React アプリを laravel/public/store へ
 ```
@@ -62,7 +63,7 @@ flowchart LR
     L -. "/store/（React のビルド）" .-> R["React アプリ<br/>Shopify Storefront API"]
 ```
 
-Compose は `laravel`・`postgres` を動かします。`node` は React アプリのビルドと開発用です。スキーマは、PostgreSQL のデータ領域が空のときに `laravel/database/initdb/` から読み込まれます（Laravel の migration も同じ SQL を流します）。コンテナは `linux/amd64` なので、Apple シリコンではエミュレーションで動きます。
+Compose は `laravel`・`postgres` を動かします。`node` は React アプリのビルドと開発用です。スキーマは、PostgreSQL のデータ領域が空のときに `laravel/database/initdb/` から読み込まれます（Laravel の migration は、空のデータベースなら同じ SQL を流し、表が既にあれば流しません）。`contacts` テーブルは `php artisan migrate` が足します。コンテナは `linux/amd64` なので、Apple シリコンではエミュレーションで動きます。
 
 ### 本番環境（Cloud Run）
 
