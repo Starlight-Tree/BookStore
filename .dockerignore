@@ -1,8 +1,15 @@
 laravel/vendor
-*/node_modules/
+**/node_modules
 # 秘密・ローカルの設定はイメージに入れない（本番の値は Cloud Run の環境変数と Secret で渡す）
 **/.env
 .env.docker
+# 手元で動かしたときの生成物（セッション・ビルド済みビュー・キャッシュ・ログ）。/* で中身だけを除き、空のフォルダーは残す（Laravel が書き込みに使う）
+laravel/bootstrap/cache/*
+laravel/storage/framework/cache/data/*
+laravel/storage/framework/sessions/*
+laravel/storage/framework/testing/*
+laravel/storage/framework/views/*
+laravel/storage/logs/*
 # イメージに要らないもの（ビルドの入力を小さくする）
 .git
 .devcontainer
@@ -11,6 +18,5 @@ docs
 codeceptjs
 docker/mysql
 docker/postgres
-laravel/storage/logs
 laravel/public/store
 worker
