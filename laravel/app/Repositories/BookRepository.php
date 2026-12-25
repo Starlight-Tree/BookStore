@@ -105,28 +105,22 @@ class BookRepository
         $query = $this->selectBookSalesInfo();
 
         //絞り込みに使用するカラムをJOIN
-        if ($keywords != null) {
+        if ($keywords != null || $author_name != null) {
             $query
                 ->leftJoin('opus', 'book.book_no', 'opus.book_no')
-                ->leftJoin('author', 'opus.author_no', 'author.author_no')
-                ->leftJoin('book_series', 'book.book_no', 'book_series.book_no')
-                ->leftJoin('series', 'book_series.series_no', 'series.series_no')
-                ->leftJoin('book_genre', 'book.book_no', 'book_genre.book_no')
-                ->leftJoin('genre', 'book_genre.genre_no', 'genre.genre_no');
-        } else {
-            if ($author_name != null) {
-                $query
-                    ->leftJoin('opus', 'book.book_no', 'opus.book_no')
-                    ->leftJoin('author', 'opus.author_no', 'author.author_no');
-            }
-            if ($series_no != null) {
-                $query
-                    ->leftJoin('book_series', 'book.book_no', 'book_series.book_no');
-            }
-            if ($genre_no != null) {
-                $query
-                    ->leftJoin('book_genre', 'book.book_no', 'book_genre.book_no');
-            }
+                ->leftJoin('author', 'opus.author_no', 'author.author_no');
+        }
+        if ($keywords != null || $series_no != null) {
+            $query->leftJoin('book_series', 'book.book_no', 'book_series.book_no');
+        }
+        if ($keywords != null) {
+            $query->leftJoin('series', 'book_series.series_no', 'series.series_no');
+        }
+        if ($keywords != null || $genre_no != null) {
+            $query->leftJoin('book_genre', 'book.book_no', 'book_genre.book_no');
+        }
+        if ($keywords != null) {
+            $query->leftJoin('genre', 'book_genre.genre_no', 'genre.genre_no');
         }
 
         //絞り込み
