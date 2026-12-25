@@ -6,6 +6,10 @@ services:
     build:
       context: .
       dockerfile: ./docker/laravel/Dockerfile
+      args:
+        # 開発用の依存も入れる。./laravel をマウントするので、開発コンテナの composer install が書いた
+        # bootstrap/cache/packages.php（開発用のパッケージを含む）を読む。入れないと、クラスが見つからず起動しない
+        COMPOSER_NO_DEV: "0"
     ports:
       - 80:80
     env_file: .env.docker

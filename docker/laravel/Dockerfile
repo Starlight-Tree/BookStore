@@ -23,6 +23,9 @@ RUN apt-get update && apt-get install -y \
     && apt-get clean \
     && rm -rf /var/lib/apt/lists/*
 
+# 1 なら開発用の依存（require-dev）を入れない（composer install --no-dev と同じ）。手元の docker compose だけ 0 にする
+ARG COMPOSER_NO_DEV=1
+
 RUN curl -sS https://getcomposer.org/installer | php \
     && mv composer.phar /usr/local/bin/composer \
     && docker-php-ext-install pdo_pgsql \
