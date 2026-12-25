@@ -9,20 +9,14 @@ class NewsRepository
 {
     public function getNewsList($limit, $use_paginate = false)
     {
-        // ブログ記事は /blog に出すので、お知らせの一覧には入れない
-        $query = $this->selectNewsList()->where(function ($query) {
-            $query->whereNull('news.news_category_no')
-                ->orWhere('news.news_category_no', '<>', NewsConsts::BLOG_CATEGORY_NO);
-        });
+        $query = $this->withoutBlog($this->selectNewsList());
 
         return $this->getResult($query, $limit, $use_paginate);
     }
 
     public function getNewsDetail($news_no)
     {
-        return News::select('news.name', 'news.value', 'news.u_stamp as update_date')
-            ->where('news.news_no', $news_no)
-            ->first();
+        return $this->withoutBlog($this->selectNewsDetail($news_no))->first();
     }
 
     public function getBlogList($limit, $use_paginate = false)
@@ -30,6 +24,28 @@ class NewsRepository
         $query = $this->selectNewsList()->where('news.news_category_no', NewsConsts::BLOG_CATEGORY_NO);
 
         return $this->getResult($query, $limit, $use_paginate);
+    }
+
+    public function getBlogDetail($news_no)
+    {
+        return $this->selectNewsDetail($news_no)
+            ->where('news.news_category_no', NewsConsts::BLOG_CATEGORY_NO)
+            ->first();
+    }
+
+    // ブログ記事は /blog に出すので、お知らせの一覧と詳細には入れない
+    private function withoutBlog($query)
+    {
+        return $query->where(function ($query) {
+            $query->whereNull('news.news_category_no')
+                ->orWhere('news.news_category_no', '<>', NewsConsts::BLOG_CATEGORY_NO);
+        });
+    }
+
+    private function selectNewsDetail($news_no)
+    {
+        return News::select('news.name', 'news.value', 'news.u_stamp as update_date')
+            ->where('news.news_no', $news_no);
     }
 
     private function selectNewsList()
