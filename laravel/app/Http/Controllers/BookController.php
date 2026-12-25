@@ -34,7 +34,7 @@ class BookController extends Controller
         );
 
         return view('book.index', [
-            'books' => $books,
+            'books' => $books->withQueryString(), // ページ送りのリンクに、検索・並び替え・件数の条件を付ける
             'series_list' => $this->book_repository->getSeriesList(),
             'genres' => $this->book_repository->getGenres(),
         ]);
