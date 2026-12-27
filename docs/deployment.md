@@ -80,7 +80,7 @@ gcloud run jobs execute bookstore-migrate --region asia-northeast1 --project=<�
 デモ用のアカウントは、シーダーでは作りません。次のように、Job で 1 回だけ作ります（メールに `@` があるので、区切りは `#` にします）。
 
 ```sh
-PHP='App\Models\User::updateOrCreate(["email"=>"demo@example.com"],["name"=>"Demo User","password"=>bcrypt("<パスワード>")]);'
+PHP='App\Models\User::updateOrCreate(["email"=>"admin@example.com"],["name"=>"Demo User","password"=>bcrypt("<パスワード>")]);'
 gcloud run jobs execute bookstore-migrate --region asia-northeast1 --project=<プロジェクト ID> --wait \
   --args="^#^-c#php artisan tinker --execute='${PHP}'"
 ```

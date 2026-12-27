@@ -11,7 +11,7 @@ A fictional online bookstore, "Starlight Books", built as an assignment for ever
 **Demo account** (email / password)
 
 ```text
-demo@example.com
+admin@example.com
 ```
 
 ```text

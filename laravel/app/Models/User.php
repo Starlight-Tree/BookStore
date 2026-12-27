@@ -15,7 +15,7 @@ class User extends Authenticatable
     /**
      * 制作実績に載せるデモ用アカウント。名前・メール・パスワードの変更と退会はできない。
      */
-    public const DEMO_EMAIL = 'demo@example.com';
+    public const DEMO_EMAIL = 'admin@example.com';
 
     public function isDemo(): bool
     {

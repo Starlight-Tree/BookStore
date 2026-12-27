@@ -88,4 +88,4 @@ erDiagram
 
 - メールアドレスは一意です（`users_email_unique`）。
 - パスワードは bcrypt で保存します。
-- メールアドレスが `demo@example.com` の会員は、デモ用のアカウントです（制限は [画面とルート](screens.md#会員の画面)）。
+- メールアドレスが `admin@example.com` の会員は、デモ用のアカウントです（制限は [画面とルート](screens.md#会員の画面)）。

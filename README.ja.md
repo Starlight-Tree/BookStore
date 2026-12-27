@@ -11,7 +11,7 @@
 **デモ用アカウント**（メールアドレス / パスワード）
 
 ```text
-demo@example.com
+admin@example.com
 ```
 
 ```text
