@@ -18,24 +18,31 @@ demo@example.com
 StarlightDemo2026
 ```
 
-| Top (banner carousel) | Books (search, sort and page size) |
-|---|---|
-| <a href="docs/screenshots/01-top.jpg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/01-top-dark.jpg"><img alt="Top page: logo, navigation and a banner carousel" src="docs/screenshots/01-top.jpg"></picture></a> | <a href="docs/screenshots/02-books.jpg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/02-books-dark.jpg"><img alt="Book list: search form, sort and page-size buttons, and a cover grid" src="docs/screenshots/02-books.jpg"></picture></a> |
+| Top: logo, navigation and a banner carousel |
+|---|
+| <a href="docs/screenshots/01-top.jpg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/01-top-dark.jpg"><img alt="Top page: logo, navigation and a banner carousel" src="docs/screenshots/01-top.jpg"></picture></a> |
 
-| Book detail | News |
+| Books (search, sort and page size) | Book detail |
 |---|---|
-| <a href="docs/screenshots/03-book-detail.jpg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/03-book-detail-dark.jpg"><img alt="Book detail: cover, author, release date, price, size, page count, stock status and ISBN" src="docs/screenshots/03-book-detail.jpg"></picture></a> | <a href="docs/screenshots/04-news.jpg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/04-news-dark.jpg"><img alt="News list with category labels and dates" src="docs/screenshots/04-news.jpg"></picture></a> |
+| <a href="docs/screenshots/02-books.jpg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/02-books-dark.jpg"><img alt="Book list: search form, sort and page-size buttons, and a cover grid" src="docs/screenshots/02-books.jpg"></picture></a> | <a href="docs/screenshots/03-book-detail.jpg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/03-book-detail-dark.jpg"><img alt="Book detail: cover, author, release date, price, size, page count, stock status and ISBN" src="docs/screenshots/03-book-detail.jpg"></picture></a> |
 
 ## Features
 
 - **Books:** list, detail pages and a new-releases page, with authors, series, page count, stock status and sales tax. The top page shows recommended books, new releases and upcoming ones.
-- **News and blog:** published entries only; unpublished ones return 404. The blog has its own list.
-- **Company pages:** about, privacy, recruit and a contact form (confirm, then send; the input is validated and saved).
+- **News, blog and company pages:** news and blog show published entries only (unpublished ones return 404). The company pages include a contact form that validates, confirms, then saves the inquiry.
 - **Accounts:** register, sign in and edit the profile (Laravel Breeze), with Japanese screens and messages.
 - **Dark mode:** follows the OS setting, with a button in the header. The Laravel pages and `/store/` share the choice.
 - **Cover images:** served from [hondana/](hondana/), the PHP 7.3 admin sample provided by the program (MySQL only, so it is no longer started). The MySQL version is tagged `mysql-version`.
 - **React app at `/store/`:** a storefront (React 18, TypeScript, Chakra UI) on the Shopify Storefront API. The Shopify settings are not in this repository, so it loads but shows no products.
 - **Dummy data:** a seeder (Faker) creates 300 books, 250 news entries, 12 blog posts and 3 company records.
+
+## Development approach
+
+**A 2022 course assignment, extended in December 2026 with AI assistance under written rules.**
+
+- **Rules for the AI:** [CLAUDE.md](CLAUDE.md) says where each command runs, what needs approval (pushes, history rewrites) and what must never be committed.
+- **Design records:** the database, the screens and the deployment are each written down ([docs/database.md](docs/database.md), [docs/screens.md](docs/screens.md), [docs/deployment.md](docs/deployment.md)).
+- **Verification:** PHPUnit in the dev container against a throwaway PostgreSQL, and in CI on every push. Never run the tests against the development database: they reset it.
 
 ## Quick start
 
@@ -46,11 +53,22 @@ docker compose exec laravel php artisan db:seed        # dummy books, news, blog
 docker compose run --rm node sh -c 'npm ci && npm run build'   # React app into laravel/public/store
 ```
 
-- Site: <http://localhost>.
-- The database lives in `docker/postgres/data/` (not in Git). To start from an empty database, stop the containers and delete that folder.
-- The React build is optional: the Laravel pages work without it, and `/store/` shows products only with the Shopify settings (see [react/README.md](react/README.md)).
+Open <http://localhost>. The database lives in `docker/postgres/data/` (not in Git); to start from an empty database, stop the containers and delete that folder.
 
-Tests: in the dev container (`.devcontainer/`), run `cd laravel && composer install && php artisan test` (PHPUnit, against a throwaway PostgreSQL). **Do not run it against the development database** (for example `docker compose exec laravel php artisan test` on the host): the tests reset it. The browser tests in [codeceptjs/](codeceptjs/) were written for the 2022 screens and do not pass on the current ones.
+The React build is optional: the Laravel pages work without it, and `/store/` shows products only with the Shopify settings ([react/README.md](react/README.md)).
+
+## How it works
+
+```mermaid
+flowchart LR
+    V["Visitor"] --> R["Laravel<br/>routes and controllers"]
+    R --> M["Eloquent models"]
+    M --> DB[("PostgreSQL")]
+    R --> T["Blade pages<br/>(Japanese UI,<br/>dark mode)"]
+    H["Cover images<br/>from hondana/"] --> T
+```
+
+Laravel serves every page: a controller reads books, news and blog posts through Eloquent and renders a Blade page. News and blog return published entries only, and the contact form validates the input, shows a confirmation page, then saves the inquiry. Details: [docs/screens.md](docs/screens.md) and [docs/database.md](docs/database.md) (both in Japanese).
 
 ## Architecture
 
@@ -85,14 +103,26 @@ The image is built by [cloudbuild.yaml](cloudbuild.yaml). A Cloud Run Job runs `
 
 The documents are in Japanese.
 
+### Start here
+
+| Document | Contents |
+|---|---|
+| [docs/screens.md](docs/screens.md) | Screens and routes: URLs, search options, sign-in pages, and the headers |
+
+### Design
+
 | Document | Contents |
 |---|---|
 | [docs/database.md](docs/database.md) | Database design: the tables the app uses, their relations, and the conventions |
-| [docs/screens.md](docs/screens.md) | Screens and routes: URLs, search options, sign-in pages, and the headers |
 | [docs/deployment.md](docs/deployment.md) | Deploying to Cloud Run: build, switch, roll back, migrate, and the Worker |
-| [CLAUDE.md](CLAUDE.md) | Development conventions (for AI agents) |
-| [codeceptjs/README.md](codeceptjs/README.md) | Setup and use of the browser tests (CodeceptJS; for the 2022 screens) |
 | [react/README.md](react/README.md) | Setup of the React app at `/store/` (Shopify Buy SDK) |
+| [CLAUDE.md](CLAUDE.md) | Rules for AI coding agents |
+
+### Verification and records
+
+| Document | Contents |
+|---|---|
+| [codeceptjs/README.md](codeceptjs/README.md) | Setup and use of the browser tests (CodeceptJS; written for the 2022 screens, they do not pass on the current ones) |
 
 ## About this repository
 

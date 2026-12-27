@@ -18,24 +18,31 @@ demo@example.com
 StarlightDemo2026
 ```
 
-| トップ（バナーのカルーセル） | 書籍一覧（検索・並び順・件数） |
-|---|---|
-| <a href="docs/screenshots/01-top.jpg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/01-top-dark.jpg"><img alt="トップ: ロゴ・ナビゲーション・バナーのカルーセル" src="docs/screenshots/01-top.jpg"></picture></a> | <a href="docs/screenshots/02-books.jpg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/02-books-dark.jpg"><img alt="書籍一覧: 検索フォーム・並び順と件数のボタン・表紙の一覧" src="docs/screenshots/02-books.jpg"></picture></a> |
+| トップ。ロゴ・ナビゲーション・バナーのカルーセル |
+|---|
+| <a href="docs/screenshots/01-top.jpg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/01-top-dark.jpg"><img alt="トップ: ロゴ・ナビゲーション・バナーのカルーセル" src="docs/screenshots/01-top.jpg"></picture></a> |
 
-| 書籍詳細 | お知らせ |
+| 書籍一覧（検索・並び順・件数） | 書籍の詳細 |
 |---|---|
-| <a href="docs/screenshots/03-book-detail.jpg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/03-book-detail-dark.jpg"><img alt="書籍詳細: 表紙・著者・発売日・価格・サイズ・ページ数・在庫状況・ISBN" src="docs/screenshots/03-book-detail.jpg"></picture></a> | <a href="docs/screenshots/04-news.jpg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/04-news-dark.jpg"><img alt="お知らせの一覧（種別のラベルと日付）" src="docs/screenshots/04-news.jpg"></picture></a> |
+| <a href="docs/screenshots/02-books.jpg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/02-books-dark.jpg"><img alt="書籍一覧: 検索フォーム・並び順と件数のボタン・表紙の一覧" src="docs/screenshots/02-books.jpg"></picture></a> | <a href="docs/screenshots/03-book-detail.jpg"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/03-book-detail-dark.jpg"><img alt="書籍詳細: 表紙・著者・発売日・価格・サイズ・ページ数・在庫状況・ISBN" src="docs/screenshots/03-book-detail.jpg"></picture></a> |
 
 ## 特徴
 
 - **本:** 一覧・詳細・新刊の画面。著者・シリーズ・ページ数・在庫状況・消費税を扱います。トップには、おすすめ・新刊・刊行予定の本を出します。
-- **お知らせとブログ:** 公開済みの記事だけを表示します。未公開は 404 です。ブログは別の一覧です。
-- **会社情報:** 会社概要・プライバシーポリシー・採用情報・お問い合わせフォーム（確認 → 送信。入力を検証して保存します）。
+- **お知らせ・ブログ・会社情報:** お知らせとブログは、公開済みの記事だけを表示します（未公開は 404）。会社情報には、お問い合わせフォームがあります（入力を検証し、確認のあとに保存します）。
 - **会員:** 登録・ログイン・プロフィールの編集（Laravel Breeze）。画面とメッセージは日本語です。
 - **ダークモード:** OS の設定に従い、ヘッダーのボタンで切り替えられます。Laravel の画面と `/store/` で、選んだ色を共有します。
 - **表紙の画像:** [hondana/](hondana/)（プログラムが配布した PHP 7.3 の管理画面のサンプル。MySQL 専用なので、今は起動しません）の画像を配ります。MySQL 版は、タグ `mysql-version` です。
 - **`/store/` の React アプリ:** React 18・TypeScript・Chakra UI で、Shopify の Storefront API を使うストア画面です。Shopify の設定はこの repo に含めていないので、画面は開きますが、商品は出ません。
 - **ダミーデータ:** シーダー（Faker）が、本 300 冊・お知らせ 250 件・ブログ 12 件・会社情報 3 件を作ります。
+
+## 開発方針
+
+**2022 年の課題を、2026 年 12 月に AI を使って作り足しました。AI への規則で進め方を縛っています。**
+
+- **AI への規則:** [CLAUDE.md](CLAUDE.md) に、コマンドを流す場所、承認が要る操作（プッシュ・履歴の書き換え）、コミットしてはいけない物を書いています。
+- **設計の記録:** データベース・画面・配備の手順を、それぞれ文書に残しています（[docs/database.md](docs/database.md)・[docs/screens.md](docs/screens.md)・[docs/deployment.md](docs/deployment.md)）。
+- **検証:** 開発コンテナで、使い捨ての PostgreSQL に対して PHPUnit を流します。プッシュのたびに CI でも流れます。開発用のデータベースに対しては流しません（テストがデータベースを初期化します）。
 
 ## クイックスタート
 
@@ -46,11 +53,22 @@ docker compose exec laravel php artisan db:seed        # ダミーの本・お�
 docker compose run --rm node sh -c 'npm ci && npm run build'   # React アプリを laravel/public/store へ
 ```
 
-- サイト: <http://localhost>。
-- データベースは `docker/postgres/data/` にあります（Git の管理外）。空の状態からやり直すときは、コンテナを止めてこのフォルダーを削除します。
-- React のビルドは任意です。Laravel の画面はビルドなしで動きます。`/store/` で商品を出すには、Shopify の設定が要ります（手順は [react/README.md](react/README.md)）。
+<http://localhost> を開きます。データベースは `docker/postgres/data/` にあります（Git の管理外）。空の状態からやり直すときは、コンテナを止めてこのフォルダーを削除します。
 
-テスト: 開発コンテナ（`.devcontainer/`）で `cd laravel && composer install && php artisan test` を実行します（PHPUnit。使い捨ての PostgreSQL に対して流します）。**開発用のデータベースに対しては流さないでください**（たとえばホストでの `docker compose exec laravel php artisan test`）。テストがデータベースを初期化します。[codeceptjs/](codeceptjs/) のブラウザーのテストは、2022 年の旧版の画面向けで、今の画面では通りません。
+React のビルドは任意です。Laravel の画面はビルドなしで動きます。`/store/` で商品を出すには、Shopify の設定が要ります（[react/README.md](react/README.md)）。
+
+## 仕組み
+
+```mermaid
+flowchart LR
+    V["訪れた人"] --> R["Laravel<br/>ルートと<br/>コントローラー"]
+    R --> M["Eloquent の<br/>モデル"]
+    M --> DB[("PostgreSQL")]
+    R --> T["Blade の画面<br/>（日本語・<br/>ダークモード）"]
+    H["表紙の画像<br/>hondana/ から"] --> T
+```
+
+どの画面も Laravel が返します。コントローラーが、本・お知らせ・ブログを Eloquent で読み、Blade の画面にします。お知らせとブログは公開済みの記事だけを返し、お問い合わせフォームは、入力を検証して確認の画面を出してから保存します。詳しくは [docs/screens.md](docs/screens.md) と [docs/database.md](docs/database.md)。
 
 ## アーキテクチャ
 
@@ -85,14 +103,26 @@ flowchart LR
 
 文書は日本語です。
 
+### まず読む
+
+| 文書 | 内容 |
+|---|---|
+| [docs/screens.md](docs/screens.md) | 画面とルート（URL・検索の条件・会員の画面・ヘッダー） |
+
+### 設計
+
 | 文書 | 内容 |
 |---|---|
 | [docs/database.md](docs/database.md) | データベース設計（アプリが使うテーブル・つながり・決まり） |
-| [docs/screens.md](docs/screens.md) | 画面とルート（URL・検索の条件・会員の画面・ヘッダー） |
 | [docs/deployment.md](docs/deployment.md) | 配備の手順（ビルド・切り替え・戻し方・DB の更新・Worker） |
-| [CLAUDE.md](CLAUDE.md) | 開発の規約（AI エージェント向け） |
-| [codeceptjs/README.md](codeceptjs/README.md) | ブラウザーのテスト（CodeceptJS。旧版の画面向け）の準備と使い方 |
 | [react/README.md](react/README.md) | `/store/` の React アプリの準備（Shopify Buy SDK） |
+| [CLAUDE.md](CLAUDE.md) | AI コーディングエージェント向けの規則 |
+
+### 検証・記録
+
+| 文書 | 内容 |
+|---|---|
+| [codeceptjs/README.md](codeceptjs/README.md) | ブラウザーのテスト（CodeceptJS。旧版の画面向け）の準備と使い方 |
 
 ## このリポジトリについて
 
