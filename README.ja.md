@@ -88,7 +88,7 @@ Compose は `laravel`・`postgres` を動かします。`node` は React アプ�
 ```mermaid
 flowchart LR
     B[ブラウザー] --> W["Cloudflare Worker<br/>（workers.dev）"]
-    W --> C["Cloud Run: Laravel 9（Apache）<br/>（東京・0 台まで縮む）"]
+    W --> C["Cloud Run: Laravel 9（Apache）<br/>（東京・<br/>0 台まで縮む）"]
     C --> P[("Prisma Postgres")]
     J["Cloud Run Job<br/>migrate と seed"] --> P
     CB["Cloud Build"] --> AR["Artifact Registry<br/>（イメージ）"]
