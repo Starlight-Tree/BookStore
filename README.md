@@ -53,9 +53,11 @@ docker compose exec laravel php artisan db:seed        # dummy books, news, blog
 docker compose run --rm node sh -c 'npm ci && npm run build'   # React app into laravel/public/store
 ```
 
-Open <http://localhost>. The database lives in `docker/postgres/data/` (not in Git); to start from an empty database, stop the containers and delete that folder.
+Open <http://localhost:90>. The database lives in `docker/postgres/data/` (not in Git); to start from an empty database, stop the containers and delete that folder.
 
 The React build is optional: the Laravel pages work without it, and `/store/` shows products only with the Shopify settings ([react/README.md](react/README.md)).
+
+Development happens in the dev container (`.devcontainer/`, "Reopen in Container" in VS Code). Inside it, `scripts/dev.sh` adds the tables and the dummy data, and serves the same pages at <http://localhost>.
 
 ## How it works
 
@@ -76,12 +78,12 @@ Laravel serves every page: a controller reads books, news and blog posts through
 
 ```mermaid
 flowchart LR
-    B[Browser] --> L["Laravel 9 on Apache<br/>laravel (:80)"]
+    B[Browser] --> L["Laravel 9 on Apache<br/>laravel (:90)"]
     L --> DB[("PostgreSQL 18<br/>postgres (:5432)")]
     L -. "/store/ (React build)" .-> R["React app<br/>Shopify Storefront API"]
 ```
 
-Compose runs `laravel` and `postgres`; `node` is only for building and developing the React app. How the schema is created is described in [docs/database.md](docs/database.md). The containers are `linux/amd64`, so they run under emulation on Apple silicon.
+Compose runs `laravel` and `postgres`; `node` is only for building and developing the React app. In the dev container, Laravel runs on PHP's built-in server (:80) instead of the `laravel` container, with the same `postgres`. How the schema is created is described in [docs/database.md](docs/database.md). The `laravel` image is `linux/amd64`, so it runs under emulation on Apple silicon.
 
 ### Production (Cloud Run)
 

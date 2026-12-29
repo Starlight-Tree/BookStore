@@ -14,13 +14,15 @@ Rules for AI agents working on BookStore: the fictional online bookstore "Starli
 
 | Purpose | Command | Where |
 |---|---|---|
-| Start | `docker compose up -d --build laravel postgres` (UI: <http://localhost>) | Host |
-| Add tables (first run; creates `contacts`) | `docker compose exec laravel php artisan migrate` | Host |
-| Dummy data | `docker compose exec laravel php artisan db:seed` | Host |
+| Start | `scripts/dev.sh` (UI: <http://localhost>; Ctrl+C stops it). Runs the migrations, and seeds only when there are no books and no news | Dev container |
 | Build React | `docker compose run --rm node sh -c 'npm ci && npm run build'` (output: `laravel/public/store`, not in Git) | Host |
 | Tests | `cd laravel && composer install` once, then `php artisan test` (93 tests) | Dev container |
+| Run the production image locally | `docker compose up -d --build laravel postgres` (UI: <http://localhost:90>). On an empty database, also `docker compose exec laravel php artisan migrate`, then `db:seed` the same way | Host |
 
-**Never run `docker compose exec laravel php artisan test` on the host.** Tests reset the database, which wipes the dev `postgres` and its dummy data. In the dev container, `DB_HOST` points to the disposable `test-db`.
+**Never run the tests against the dev `postgres`.** They reset the database, which wipes its dummy data.
+
+- In the dev container, `DB_HOST` points to the disposable `test-db`. `scripts/dev.sh` passes `DB_HOST=postgres` only to the processes it starts. Do not export it, and do not run `php artisan config:cache`.
+- `laravel/tests/CreatesApplication.php` stops the tests unless the DB host is `test-db`, `127.0.0.1` (CI) or `localhost`. Do not loosen it.
 
 ## Rules
 
@@ -29,15 +31,16 @@ Rules for AI agents working on BookStore: the fictional online bookstore "Starli
 - Never display, log, or commit values from `.env` or `.env.docker`.
 - `hondana/` stays only to serve its images (`hondana/httpdocs/web/img/uploads`). Do not change its PHP code.
 - Keep the line endings of existing files (many are CRLF). Changing them turns every line into a diff.
-- Ports: 80 (UI) and 5432 (PostgreSQL, 127.0.0.1 only). Do not change them.
+- Ports: 80 (UI, dev container, 127.0.0.1 only), 90 (UI, `laravel` container) and 5432 (PostgreSQL, 127.0.0.1 only). Do not change them.
+- Paths that Apache handles in production (`/web/img`, `/store`, trailing slashes) are handled by `scripts/dev-router.php` in the dev container. When you change `docker/laravel/000-default.conf` or `laravel/public/.htaccess`, change the router too.
 - After a change, run the tests for what you touched before reporting. Never report something unverified as verified.
 
 ## Dev container
 
-- Change code, run tests, and commit in the dev container (`.devcontainer/`). On the host: create, rebuild, and start the container; `docker compose up` and `exec`; edit `.devcontainer/`.
-- The Compose project is `bookstore` (`name:` in the root `docker-compose.yml`) on both the host and the dev container, so ports do not collide.
-- Docker goes through a dedicated proxy (`bookstore-docker-proxy`). It allows only start / stop / restart of the two app containers (`laravel`, `postgres`), listing, and reading logs. Run `exec`, `build`, and container creation on the host.
-- The dev container cannot reach the dev `postgres`. The test DB is `test-db` (PostgreSQL 18, tmpfs, on a network with no outside access).
+- Change code, run the app and the tests, and commit in the dev container (`.devcontainer/`). On the host: create, rebuild, and start the container; every `docker compose` command; edit `.devcontainer/`.
+- Laravel runs inside the dev container, on PHP's built-in server. Only the databases are separate containers: `postgres` (dev) and `test-db` (PostgreSQL 18, tmpfs, on a network with no outside access).
+- The Compose project is `bookstore` (`name:` in the root `docker-compose.yml`) on both the host and the dev container, so both use the same `postgres`.
+- The dev container has no Docker CLI and no access to Docker.
 
 ## Git
 
