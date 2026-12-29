@@ -3,6 +3,9 @@ name: bookstore
 
 services:
   laravel:
+    # 表示用ラベル（VS Code のコンテナ一覧のグループ。ほかの repo と同じ local.ui.group）
+    labels:
+      local.ui.group: "App-BookStore"
     build:
       context: .
       dockerfile: ./docker/laravel/Dockerfile
@@ -32,6 +35,8 @@ services:
         condition: service_healthy
 
   postgres:
+    labels:
+      local.ui.group: "App-BookStore"
     image: postgres:18-alpine
     ports:
       - 127.0.0.1:5432:5432
@@ -52,6 +57,8 @@ services:
       retries: 20
 
   node:
+    labels:
+      local.ui.group: "App-BookStore"
     image: "node:16.15"
     working_dir: /app
     environment:
