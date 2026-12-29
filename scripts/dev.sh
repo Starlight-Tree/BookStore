@@ -13,9 +13,10 @@ dev_env=(env DB_HOST=postgres HONDANA_URL= XDEBUG_MODE=off)
 [ -f vendor/autoload.php ] || composer install
 "${dev_env[@]}" php artisan migrate
 
-# シーダーは、流すたびに本とお知らせを増やす。どちらも空のときだけ流す
+# シーダーは、流すたびに本とお知らせを増やすので、まだ流していないときだけ流す。目印は、シーダーが最初に入れる会社情報
+# （お知らせとシリーズは、表を作る SQL が 1 件ずつ入れるので、目印にならない）
 empty="$(PGPASSWORD="$DB_PASSWORD" psql -h postgres -p "$DB_PORT" -U "$DB_USERNAME" -d "$DB_DATABASE" -tAc \
-  "SELECT NOT EXISTS (SELECT 1 FROM book) AND NOT EXISTS (SELECT 1 FROM news)")"
+  "SELECT NOT EXISTS (SELECT 1 FROM company)")"
 if [ "$empty" = t ]; then
   "${dev_env[@]}" php artisan db:seed
 fi

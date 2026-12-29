@@ -14,7 +14,7 @@ Rules for AI agents working on BookStore: the fictional online bookstore "Starli
 
 | Purpose | Command | Where |
 |---|---|---|
-| Start | `scripts/dev.sh` (UI: <http://localhost>; Ctrl+C stops it). Runs the migrations, and seeds only when there are no books and no news | Dev container |
+| Start | `scripts/dev.sh` (UI: <http://localhost>; Ctrl+C stops it). Runs the migrations, and seeds only when the `company` table is empty (never seeded) | Dev container |
 | Build React | `docker compose run --rm node sh -c 'npm ci && npm run build'` (output: `laravel/public/store`, not in Git) | Host |
 | Tests | `cd laravel && composer install` once, then `php artisan test` (93 tests) | Dev container |
 | Run the production image locally | `docker compose up -d --build laravel postgres` (UI: <http://localhost:90>). On an empty database, also `docker compose exec laravel php artisan migrate`, then `db:seed` the same way | Host |
