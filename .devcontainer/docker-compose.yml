@@ -1,4 +1,4 @@
-# 開発コンテナ（dev）とテスト用の DB（test-db）の定義。devcontainer.json の dockerComposeFile が、../docker-compose.yml（laravel・postgres）に重ねて読む。
+# 開発コンテナ（dev）とテスト用の DB（test-db）の定義。devcontainer.json の dockerComposeFile が、../docker-compose.yml に重ねて読む。
 # ホストの `docker compose up`（ルートの docker-compose.yml だけ）には、dev も test-db も含まれない。
 # 相対パスは、最初のファイル（../docker-compose.yml）のあるリポジトリ直下が基準（このファイルの場所ではない）。
 services:
@@ -13,8 +13,13 @@ services:
     init: true
     command: sleep infinity
     depends_on:
+      postgres:
+        condition: service_healthy
       test-db:
         condition: service_healthy
+    # 画面（scripts/dev.sh）。80 番の待ち受けは root が要るので、中では 8080 で待ち受ける。
+    ports:
+      - "127.0.0.1:80:8080"
     # アプリと同じ開発用の値（APP_KEY など。ローカル専用）。DB の接続先だけ、下の environment で test-db に上書きする。
     env_file: .env.docker
     volumes:
@@ -43,6 +48,7 @@ services:
       TZ: Asia/Tokyo
       CLAUDE_CONFIG_DIR: /home/vscode/.claude
       # PHPUnit 用。開発用の DB（postgres）ではなく、使い捨ての test-db を指す（テストはデータベースを初期化する）。
+      # 開発用の DB を使うのは scripts/dev.sh だけ。起動するプロセスにだけ DB_HOST=postgres を渡す。
       # dev は postgres にも届く。テストが開発用の DB を消さないように、laravel/tests/CreatesApplication.php が、
       # テスト用のほかのホストを指しているときは止める。
       DB_CONNECTION: pgsql
