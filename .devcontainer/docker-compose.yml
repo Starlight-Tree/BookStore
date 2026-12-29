@@ -1,5 +1,6 @@
-# 開発コンテナ（dev）とテスト用の DB（test-db）の定義。devcontainer.json の dockerComposeFile が、../docker-compose.yml に重ねて読む。
-# ホストの `docker compose up`（ルートの docker-compose.yml だけ）には、dev も test-db も含まれない。
+# 開発コンテナ（dev）の定義。devcontainer.json の dockerComposeFile が、../docker-compose.yml に重ねて読む。
+# ホストの `docker compose up`（ルートの docker-compose.yml だけ）には、dev は含まれない。
+# テスト用の DB は、常に動くコンテナにしない。scripts/with-test-services.sh が、dev の中で、テストの間だけ動かす。
 # 相対パスは、最初のファイル（../docker-compose.yml）のあるリポジトリ直下が基準（このファイルの場所ではない）。
 services:
   dev:
@@ -15,12 +16,10 @@ services:
     depends_on:
       postgres:
         condition: service_healthy
-      test-db:
-        condition: service_healthy
     # 画面（scripts/dev.sh）。80 番の待ち受けは root が要るので、中では 8080 で待ち受ける。
     ports:
       - "127.0.0.1:80:8080"
-    # アプリと同じ開発用の値（APP_KEY など。ローカル専用）。DB の接続先だけ、下の environment で test-db に上書きする。
+    # アプリと同じ開発用の値（APP_KEY など。ローカル専用）。DB の接続先だけ、下の environment で上書きする。
     env_file: .env.docker
     volumes:
       - .:/workspaces/BookStore:cached
@@ -47,51 +46,17 @@ services:
     environment:
       TZ: Asia/Tokyo
       CLAUDE_CONFIG_DIR: /home/vscode/.claude
-      # PHPUnit 用。開発用の DB（postgres）ではなく、使い捨ての test-db を指す（テストはデータベースを初期化する）。
+      # DB_HOST の既定は、開発用の DB（postgres）にしない（テストはデータベースを初期化する）。127.0.0.1:5432 では、何も待ち受けていない。
+      # テストは scripts/with-test-services.sh を通して流す。一時の DB の接続先（DB_HOST・DB_PORT）を、流すコマンドにだけ渡す。
       # 開発用の DB を使うのは scripts/dev.sh だけ。起動するプロセスにだけ DB_HOST=postgres を渡す。
       # dev は postgres にも届く。テストが開発用の DB を消さないように、laravel/tests/CreatesApplication.php が、
       # テスト用のほかのホストを指しているときは止める。
       DB_CONNECTION: pgsql
-      DB_HOST: test-db
+      DB_HOST: 127.0.0.1
       DB_PORT: "5432"
       DB_DATABASE: sample_db
       DB_USERNAME: sample
       DB_PASSWORD: sample
-    # default（開発用の DB の postgres と同じ。外へも出られる）と、bookstore-test（test-db 用。外へ出られない）に繋ぐ。
-    networks:
-      - default
-      - test-net
-
-  # PHPUnit 用の、使い捨ての PostgreSQL 18。データは tmpfs（止めると消える）。表は、テストの migration（RefreshDatabase）が作る。
-  # ユーザーとパスワードは開発用と同じ値（test-net は internal で、外へ出ない）。
-  test-db:
-    image: postgres:18-alpine
-    container_name: bookstore-test-db
-    labels:
-      local.ui.group: "Devcontainers"
-    environment:
-      POSTGRES_DB: sample_db
-      POSTGRES_USER: sample
-      POSTGRES_PASSWORD: sample
-      TZ: Asia/Tokyo
-    tmpfs:
-      - /var/lib/postgresql:size=1g
-    networks:
-      - test-net
-    healthcheck:
-      # -h 127.0.0.1: 初回の初期化中の一時サーバー（ソケットだけ待ち受ける）を、起動済みと見なさないため
-      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U sample -d sample_db"]
-      interval: 5s
-      timeout: 3s
-      retries: 20
-      start_period: 10s
-    restart: unless-stopped
-
-networks:
-  # dev と test-db だけが繋がる。internal: 外へも、ホストへも出られない。
-  test-net:
-    name: bookstore-test
-    internal: true
 
 volumes:
   # このプロジェクト専用。devcontainer.json の initializeCommand が、無ければ作る（`docker volume create` は冪等）。

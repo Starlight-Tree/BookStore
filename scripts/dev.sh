@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # 手元で画面を動かす。開発コンテナの中で実行する: scripts/dev.sh → http://localhost（止めるときは Ctrl+C）
-# 開発用の DB（postgres）は、ここで起動するプロセスにだけ渡す。開発コンテナの DB_HOST は、テスト用の test-db のままにする
+# 開発用の DB（postgres）は、ここで起動するプロセスにだけ渡す。開発コンテナの DB_HOST は、何も待ち受けていない 127.0.0.1 のままにする
 # （テストは DB を消して作り直すため。同じ理由で、DB_HOST の export と php artisan config:cache はしない）。
 # 初回は、表とダミーデータを作る。2 回目からは、足りない表を足すだけ。
 # /store/ は、ビルド済みのファイル（laravel/public/store）を配る。

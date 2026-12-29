@@ -16,13 +16,13 @@ Rules for AI agents working on BookStore: the fictional online bookstore "Starli
 |---|---|---|
 | Start | `scripts/dev.sh` (UI: <http://localhost>; Ctrl+C stops it). Runs the migrations, and seeds only when the `company` table is empty (never seeded) | Dev container |
 | Build React | `docker compose run --rm node sh -c 'npm ci && npm run build'` (output: `laravel/public/store`, not in Git) | Host |
-| Tests | `cd laravel && composer install` once, then `php artisan test` (93 tests) | Dev container |
+| Tests | `cd laravel && composer install` once, then `../scripts/with-test-services.sh php artisan test` (143 tests) | Dev container |
 | Run the production image locally | `docker compose up -d --build laravel postgres` (UI: <http://localhost:90>). On an empty database, also `docker compose exec laravel php artisan migrate`, then `db:seed` the same way | Host |
 
 **Never run the tests against the dev `postgres`.** They reset the database, which wipes its dummy data.
 
-- In the dev container, `DB_HOST` points to the disposable `test-db`. `scripts/dev.sh` passes `DB_HOST=postgres` only to the processes it starts. Do not export it, and do not run `php artisan config:cache`.
-- `laravel/tests/CreatesApplication.php` stops the tests unless the DB host is `test-db`, `127.0.0.1` (CI) or `localhost`. Do not loosen it.
+- `scripts/with-test-services.sh` runs a disposable PostgreSQL 18 only while the command runs, and passes its `DB_HOST` and `DB_PORT` only to that command. In the dev container, the default `DB_HOST` is `127.0.0.1`, where nothing listens. `scripts/dev.sh` passes `DB_HOST=postgres` only to the processes it starts. Do not export it, and do not run `php artisan config:cache`.
+- `laravel/tests/CreatesApplication.php` stops the tests unless the DB host is `127.0.0.1`, `localhost` or the former `test-db`. Do not loosen it.
 
 ## Rules
 
@@ -38,7 +38,7 @@ Rules for AI agents working on BookStore: the fictional online bookstore "Starli
 ## Dev container
 
 - Change code, run the app and the tests, and commit in the dev container (`.devcontainer/`). On the host: create, rebuild, and start the container; every `docker compose` command; edit `.devcontainer/`.
-- Laravel runs inside the dev container, on PHP's built-in server. Only the databases are separate containers: `postgres` (dev) and `test-db` (PostgreSQL 18, tmpfs, on a network with no outside access).
+- Laravel runs inside the dev container, on PHP's built-in server. Only the dev database (`postgres`) is a separate container.
 - The Compose project is `bookstore` (`name:` in the root `docker-compose.yml`) on both the host and the dev container, so both use the same `postgres`.
 - The dev container has no Docker CLI and no access to Docker.
 
