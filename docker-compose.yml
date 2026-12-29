@@ -5,6 +5,7 @@ name: bookstore
 # laravel は、本番と同じイメージで動かすときに使う。同時に動かせるように、ホスト側のポートは 90 にする（http://localhost:90）。
 services:
   laravel:
+    container_name: bookstore-laravel
     # 表示用ラベル（VS Code のコンテナ一覧のグループ。ほかの repo と同じ local.ui.group）
     labels:
       local.ui.group: "App-BookStore"
@@ -21,7 +22,7 @@ services:
     environment:
       # DB は PostgreSQL。env_file の値より、ここが優先される
       DB_CONNECTION: pgsql
-      DB_HOST: postgres
+      DB_HOST: db
       DB_PORT: "5432"
       DB_DATABASE: sample_db
       DB_USERNAME: sample
@@ -33,10 +34,11 @@ services:
       - /var/www/html/vendor
       - ./hondana/httpdocs/web/img/uploads:/var/www/hondana-img/uploads:ro
     depends_on:
-      postgres:
+      db:
         condition: service_healthy
 
-  postgres:
+  db:
+    container_name: bookstore-db
     labels:
       local.ui.group: "App-BookStore"
     image: postgres:18-alpine

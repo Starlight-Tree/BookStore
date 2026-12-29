@@ -47,7 +47,7 @@ StarlightDemo2026
 ## Quick start
 
 ```bash
-docker compose up -d --build laravel postgres
+docker compose up -d --build laravel db
 docker compose exec laravel php artisan migrate        # the contacts table (the other tables are loaded on first start)
 docker compose exec laravel php artisan db:seed        # dummy books, news, blog posts and company data
 docker compose run --rm node sh -c 'npm ci && npm run build'   # React app into laravel/public/store
@@ -79,11 +79,11 @@ Laravel serves every page: a controller reads books, news and blog posts through
 ```mermaid
 flowchart LR
     B[Browser] --> L["Laravel 9 on Apache<br/>laravel (:90)"]
-    L --> DB[("PostgreSQL 18<br/>postgres (:5432)")]
+    L --> DB[("PostgreSQL 18<br/>db (:5432)")]
     L -. "/store/ (React build)" .-> R["React app<br/>Shopify Storefront API"]
 ```
 
-Compose runs `laravel` and `postgres`; `node` is only for building and developing the React app. In the dev container, Laravel runs on PHP's built-in server (:80) instead of the `laravel` container, with the same `postgres`. How the schema is created is described in [docs/database.md](docs/database.md). The `laravel` image is `linux/amd64`, so it runs under emulation on Apple silicon.
+Compose runs `laravel` and `db`; `node` is only for building and developing the React app. In the dev container, Laravel runs on PHP's built-in server (:80) instead of the `laravel` container, with the same `db`. How the schema is created is described in [docs/database.md](docs/database.md). The `laravel` image is `linux/amd64`, so it runs under emulation on Apple silicon.
 
 ### Production (Cloud Run)
 

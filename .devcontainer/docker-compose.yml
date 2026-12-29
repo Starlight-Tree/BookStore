@@ -14,7 +14,7 @@ services:
     init: true
     command: sleep infinity
     depends_on:
-      postgres:
+      db:
         condition: service_healthy
     # 画面（scripts/dev.sh）。80 番の待ち受けは root が要るので、中では 8080 で待ち受ける。
     ports:
@@ -46,10 +46,10 @@ services:
     environment:
       TZ: Asia/Tokyo
       CLAUDE_CONFIG_DIR: /home/vscode/.claude
-      # DB_HOST の既定は、開発用の DB（postgres）にしない（テストはデータベースを初期化する）。127.0.0.1:5432 では、何も待ち受けていない。
+      # DB_HOST の既定は、開発用の DB（db）にしない（テストはデータベースを初期化する）。127.0.0.1:5432 では、何も待ち受けていない。
       # テストは scripts/with-test-services.sh を通して流す。一時の DB の接続先（DB_HOST・DB_PORT）を、流すコマンドにだけ渡す。
-      # 開発用の DB を使うのは scripts/dev.sh だけ。起動するプロセスにだけ DB_HOST=postgres を渡す。
-      # dev は postgres にも届く。テストが開発用の DB を消さないように、laravel/tests/CreatesApplication.php が、
+      # 開発用の DB を使うのは scripts/dev.sh だけ。起動するプロセスにだけ DB_HOST=db を渡す。
+      # dev は db にも届く。テストが開発用の DB を消さないように、laravel/tests/CreatesApplication.php が、
       # テスト用のほかのホストを指しているときは止める。
       DB_CONNECTION: pgsql
       DB_HOST: 127.0.0.1

@@ -47,7 +47,7 @@ StarlightDemo2026
 ## クイックスタート
 
 ```bash
-docker compose up -d --build laravel postgres
+docker compose up -d --build laravel db
 docker compose exec laravel php artisan migrate        # contacts テーブル（ほかの表は、最初の起動で読み込まれる）
 docker compose exec laravel php artisan db:seed        # ダミーの本・お知らせ・ブログ・会社情報
 docker compose run --rm node sh -c 'npm ci && npm run build'   # React アプリを laravel/public/store へ
@@ -79,11 +79,11 @@ flowchart LR
 ```mermaid
 flowchart LR
     B[ブラウザー] --> L["Laravel 9（Apache）<br/>laravel (:90)"]
-    L --> DB[("PostgreSQL 18<br/>postgres (:5432)")]
+    L --> DB[("PostgreSQL 18<br/>db (:5432)")]
     L -. "/store/（React のビルド）" .-> R["React アプリ<br/>Shopify Storefront API"]
 ```
 
-Compose は `laravel`・`postgres` を動かします。`node` は React アプリのビルドと開発用です。開発コンテナでは、`laravel` コンテナの代わりに、PHP の内蔵サーバー（:80）が Laravel を動かします（`postgres` は同じものです）。スキーマの作り方は、[docs/database.md](docs/database.md) にあります。`laravel` のイメージは `linux/amd64` なので、Apple シリコンではエミュレーションで動きます。
+Compose は `laravel`・`db` を動かします。`node` は React アプリのビルドと開発用です。開発コンテナでは、`laravel` コンテナの代わりに、PHP の内蔵サーバー（:80）が Laravel を動かします（`db` は同じものです）。スキーマの作り方は、[docs/database.md](docs/database.md) にあります。`laravel` のイメージは `linux/amd64` なので、Apple シリコンではエミュレーションで動きます。
 
 ### 本番環境（Cloud Run）
 

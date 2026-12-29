@@ -1,12 +1,12 @@
 {
 	"name": "BookStore",
 	// Compose ベース。アプリ（Laravel）は、開発コンテナ（dev）の中で scripts/dev.sh が起動する。別のコンテナで動かすのは DB だけ。
-	// 定義は ../docker-compose.yml（ホストの `docker compose up` と共通。ここで使うのは postgres だけ）と ./docker-compose.yml（dev）。
+	// 定義は ../docker-compose.yml（ホストの `docker compose up` と共通。ここで使うのは db だけ）と ./docker-compose.yml（dev）。
 	// テスト用の DB は、scripts/with-test-services.sh が、dev の中で、テストの間だけ動かす。
 	// Compose のプロジェクトは、どちらも bookstore（ルートの docker-compose.yml の `name:`）。
 	"dockerComposeFile": ["../docker-compose.yml", "docker-compose.yml"],
 	"service": "dev",
-	"runServices": ["postgres"],
+	"runServices": ["db"],
 	"workspaceFolder": "/workspaces/BookStore",
 	"remoteUser": "vscode",
 	// ウィンドウを閉じると、まとめて止める（down ではない。コンテナも DB のデータも残る）。
