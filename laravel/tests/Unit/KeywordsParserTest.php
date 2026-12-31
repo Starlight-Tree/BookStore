@@ -21,4 +21,16 @@ class KeywordsParserTest extends TestCase
         $this->assertEquals('テスト', $keywords[1]);
         $this->assertEquals('テスト-開発', $keywords[2]);
     }
+
+    public function test_parseFromString_keeps_zero()
+    {
+        $this->assertSame(['0'], KeywordsParser::parseFromString('0'));
+        $this->assertSame(['0', '入門'], KeywordsParser::parseFromString('　0  入門'));
+    }
+
+    public function test_parseFromString_without_words()
+    {
+        $this->assertSame([], KeywordsParser::parseFromString(null));
+        $this->assertSame([], KeywordsParser::parseFromString(' 　'));
+    }
 }

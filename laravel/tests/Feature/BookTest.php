@@ -124,6 +124,18 @@ class BookTest extends TestCase
         $this->assertCount(100, array_unique($found));
     }
 
+    public function test_book_index_searches_by_keyword_zero()
+    {
+        Book::query()->delete();
+        Book::factory()->create(['name' => '0 から学ぶ本', 'release_date' => now()->subDay()]);
+        Book::factory()->create(['name' => 'はじめて学ぶ本', 'release_date' => now()->subDay()]);
+
+        foreach (['0', '0 学ぶ'] as $keyword) {
+            $books = $this->get('/book?' . http_build_query(['keyword' => $keyword]))->viewData('books');
+            $this->assertSame(['0 から学ぶ本'], $books->pluck('name')->all());
+        }
+    }
+
     /**
      * @dataProvider unexpectedQueries
      */
