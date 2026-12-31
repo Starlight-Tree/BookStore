@@ -62,7 +62,7 @@
                     </div>
                     <div class="list-result__property--number">
                         <p>表示件数</p>
-                        <input type="radio" name="limit" id="limit1" value="30" @if(request()->query('limit') ?? 30 ==
+                        <input type="radio" name="limit" id="limit1" value="30" @if((request()->query('limit') ?? 30) ==
                         30 ) checked="checked" @endif>
                         <label for="limit1">30件</label>
                         <input type="radio" name="limit" id="limit2" value="60" @if(request()->query('limit') == 60 )

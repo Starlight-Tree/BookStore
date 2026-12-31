@@ -137,6 +137,30 @@ class BookTest extends TestCase
     }
 
     /**
+     * @dataProvider limitQueries
+     */
+    public function test_book_index_checks_the_radio_button_of_the_current_limit($query, $checked)
+    {
+        $html = $this->get("/book?$query")->getContent();
+
+        preg_match_all('/<input type="radio" name="limit"[^>]* value="(\d+)"[^>]* checked/', $html, $radios);
+        $this->assertSame($checked, $radios[1]);
+    }
+
+    public function limitQueries()
+    {
+        return [
+            ['', ['30']],
+            ['limit=', ['30']], // 検索フォームは、件数を選んでいないとき、空の limit を送る
+            ['limit=30', ['30']],
+            ['limit=60', ['60']],
+            ['limit=120', ['120']],
+            ['limit=45', []],
+            ['limit=abc', []],
+        ];
+    }
+
+    /**
      * @dataProvider unexpectedQueries
      */
     public function test_book_index_ignores_unexpected_query_values($query)
