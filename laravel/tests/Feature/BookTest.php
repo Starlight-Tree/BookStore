@@ -110,6 +110,20 @@ class BookTest extends TestCase
         return array_map(fn ($key) => [$key], array_keys(BookConsts::ORDER_RULES));
     }
 
+    public function test_book_new_release_shows_each_book_once_when_release_dates_tie()
+    {
+        // 今月の同じ日に発売する本。並び順は、書籍番号で決まる
+        Book::query()->delete();
+        Book::factory()->count(100)->create(['release_date' => now()->startOfMonth()]);
+
+        $found = [];
+        for ($page = 1; $page <= 20; $page++) {
+            $books = $this->get("/book/new-release?page=$page")->viewData('books');
+            $found = array_merge($found, $books->pluck('book_no')->all());
+        }
+        $this->assertCount(100, array_unique($found));
+    }
+
     /**
      * @dataProvider unexpectedQueries
      */

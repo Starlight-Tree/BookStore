@@ -86,6 +86,7 @@ class BookRepository
             ->leftJoin('stock_status', 'book.stock_status_no', '=', 'stock_status.stock_status_no')
             ->whereRaw('to_char(release_date, \'YYYYMM\') = to_char(NOW(), \'YYYYMM\')')
             ->orderBy('release_date', 'asc')
+            ->orderBy('book.book_no')
             ->paginate($limit);
     }
 
