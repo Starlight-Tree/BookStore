@@ -124,7 +124,7 @@ flowchart LR
 
 | 文書 | 内容 |
 |---|---|
-| [codeceptjs/README.md](codeceptjs/README.md) | ブラウザーのテスト（CodeceptJS。旧版の画面向け）の準備と使い方 |
+| [codeceptjs/README.md](codeceptjs/README.md) | ブラウザーのテスト（CodeceptJS。2022 年の旧版の画面向けで、今の画面では通りません）の準備と使い方 |
 
 ## このリポジトリについて
 
