@@ -12,11 +12,6 @@ use Illuminate\Support\Facades\DB;
 class TaxRepositoryTest extends TestCase
 {
     use RefreshDatabase;
-    /**
-     * A basic unit test example.
-     *
-     * @return void
-     */
     private $tax_repository;
 
     public function setUp(): void

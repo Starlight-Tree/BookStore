@@ -8,8 +8,6 @@ use App\Library\KeywordsParser;
 class KeywordsParserTest extends TestCase
 {
     /**
-     * A basic unit test example.
-     *
      * @return void
      */
     public function test_parseFromString()

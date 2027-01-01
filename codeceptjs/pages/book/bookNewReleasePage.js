@@ -1,33 +1,24 @@
 const { I } = inject();
 
 module.exports = {
-  /**
-   * 新刊情報ページを開く
-   */
   open() {
     I.amOnPage('/book/new-release');
   },
 
-  /**
-   * 新刊情報ページが開かれているか確認する
-   */
   shouldBeOpened() {
     I.seeCurrentUrlEquals('/book/new-release');
   },
 
-  // テキスト確認
   async checkText(ckText) {
     await I.see(ckText);
     await I.wait(0.5);
   },
 
-  // 要素確認
   async checkElement(ckElement) {
     await I.seeElement(ckElement);
     await I.wait(0.5);
   },
 
-  // 日付のチェック
   async dateFormatCheck(iQ) {
     // 日付をチェックするための正規表現 条件：前後一致の"4桁.2桁.2桁"
     const format = /^\d{4}.\d{2}.\d{2}$/g;
@@ -46,7 +37,6 @@ module.exports = {
       }
     }
   },
-  // 価格のチェック
   async priceFormatCheck(iQ) {
     // 価格をチェックするための正規表現 条件：前後一致の"1桁,3桁円"
     const format = /^\d{1},\d{3}円$/;
@@ -83,11 +73,9 @@ module.exports = {
     let year = false;
     let month = false;
 
-    // 発売日の初期値
     const bookReleaseInit = await I.grabTextFrom(
       `//div[@class="newbook-box"][1]//span[2]`
     );
-    // 発売日を年月日で分ける
     const arr = {
       year: bookReleaseInit.slice(0, 2),
       month: bookReleaseInit.slice(3, 5),
@@ -118,9 +106,7 @@ module.exports = {
       month = false;
     }
   },
-  // 書籍情報確認
   async booksInfoCheck() {
-    // 書籍情報の数
     const booksInfomationItem = await I.grabNumberOfVisibleElements(
       `//table/tbody/tr`
     );
@@ -134,16 +120,13 @@ module.exports = {
   },
 
   async pageTransition() {
-    // 書籍の数
     const booksNumber = await I.grabNumberOfVisibleElements(
       `//div[@class="newbook-box"]`
     );
-    // 書籍数5以下の処理
     if (booksNumber < 5) {
       await I.dontSeeElement('.pager');
     }
 
-    // 1 2 3 最初 最後 それぞれ押下
     const pageArray = ['1', '2', '3', '最初', '最後'];
     for (let i = 0; i < pageArray.length; i++) {
       await I.click(pageArray[i]);

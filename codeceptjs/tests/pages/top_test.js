@@ -35,14 +35,12 @@ Scenario(
     I.see('お知らせ', 'h2');
     I.see('お知らせ一覧→');
 
-    // 最初のお知らせをクリック
     const firstNewsTitle = await I.grabTextFrom(news.first().find('p'));
     I.click(news.first());
     newsDetailPage.shouldBeOpened(firstNewsTitle);
 
     I.backToPreviousPage();
 
-    // 「お知らせ一覧→」ボタンをクリック
     I.click('お知らせ一覧→');
     newsPage.shouldBeOpened();
   }

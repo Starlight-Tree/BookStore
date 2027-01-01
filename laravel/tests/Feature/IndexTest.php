@@ -9,8 +9,6 @@ class IndexTest extends TestCase
 {
     use RefreshDatabase;
     /**
-     * A basic test example.
-     *
      * @return void
      */
     public function setUp(): void

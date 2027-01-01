@@ -19,7 +19,6 @@ class BookController extends Controller
 
         $keywords = KeywordsParser::parseFromString($request->keyword);
 
-        // 1 ページの件数（既定 30、最大 120）
         $limit = max(1, min((int) ($request->limit ?? 30), 120));
 
         $books = $this->book_repository->getBookSalesInfoList(

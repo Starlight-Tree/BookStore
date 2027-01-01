@@ -18,7 +18,6 @@ module.exports = {
     I.click(locate('button').withText('Register'));
   },
 
-  // ログイン
   login(account) {
     I.click(locate('.hd-search a').withText('ログイン'));
     I.fillField('input#email', account.userEmail);

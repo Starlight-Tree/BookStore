@@ -6,7 +6,7 @@ type Props = Omit<FlexProps, "flexDir" | "flexDirection" | "direction"> & {
   above?: "base" | "sm" | "md" | "lg" | "xl";
 };
 
-// 画面幅が指定値以下の時は1列、 以上のときはを２列で children を表示する
+// 画面幅が above 未満なら 1 列、above 以上なら 2 列
 // https://chakra-ui.com/docs/styled-system/theming/theme#breakpoints
 const TwoColumnLayout = (props: Props) => {
   const { children, above = "base", ...flexProps } = props;

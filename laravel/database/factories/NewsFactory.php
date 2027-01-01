@@ -32,7 +32,6 @@ class NewsFactory extends Factory
         ];
     }
 
-    /** ブログ記事にする（news_category_no = ブログ）。 */
     public function blog(): static
     {
         return $this->state(fn () => [

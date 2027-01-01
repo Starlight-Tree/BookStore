@@ -12,11 +12,6 @@ use Carbon\Carbon;
 class NewsRepositoryTest extends TestCase
 {
     use RefreshDatabase;
-    /**
-     * A basic unit test example.
-     *
-     * @return void
-     */
 
     private $created_news;
     private $news_repository;

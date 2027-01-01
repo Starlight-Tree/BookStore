@@ -3,10 +3,8 @@ Feature('ヘッダー');
 Scenario('各要素が正しく表示されること', ({ I, topPage, header }) => {
   topPage.open();
 
-  // ロゴ
   I.seeElement(header.locators.logo);
 
-  // リンク
   within(header.locators.root, () => {
     I.see('TOP');
     I.see('新刊情報');
@@ -18,7 +16,6 @@ Scenario('各要素が正しく表示されること', ({ I, topPage, header }) 
     I.seeNumberOfElements('nav ul li', 7);
   });
 
-  // 検索窓
   I.seeElement(header.locators.searchFormInput);
   I.seeElement(header.locators.searchFormSubmit);
 });

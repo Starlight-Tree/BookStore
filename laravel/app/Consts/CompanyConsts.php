@@ -2,7 +2,7 @@
 
 namespace App\Consts;
 
-// usersで使う定数
+// company テーブルの company_no
 class CompanyConsts
 {
   public const COMPANY_NO_RECRUIT = 1;

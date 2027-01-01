@@ -1,5 +1,4 @@
 module.exports = {
-    // テスト用会員情報
     account01: {
       userName: '山田太郎',
       userEmail: 'yamadatarou@test.com',

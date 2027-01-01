@@ -11,8 +11,6 @@ class BookTest extends TestCase
 {
     use RefreshDatabase;
     /**
-     * A basic unit test example.
-     *
      * @return void
      */
     public function test_ScopePublished_public_status_0()

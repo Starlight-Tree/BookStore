@@ -11,11 +11,6 @@ use Illuminate\Support\Facades\DB;
 class BannerRepositoryTest extends TestCase
 {
     use RefreshDatabase;
-    /**
-     * A basic unit test example.
-     *
-     * @return void
-     */
     private $banner_repository;
 
     public function setUp(): void

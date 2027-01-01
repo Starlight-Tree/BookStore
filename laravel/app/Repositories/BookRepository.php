@@ -13,7 +13,6 @@ class BookRepository
 {
     public function getBookDetail($book_no, $series_books_limit)
     {
-        //本の情報を取得
         $book = Book::select(
             'book.book_no',
             'book.name',
@@ -34,7 +33,6 @@ class BookRepository
             return null;
         }
 
-        //著者情報を取得し、本の情報に追加
         $authors = Opus::select(
             'author.name as name',
             'author_type.name as type',
@@ -45,14 +43,12 @@ class BookRepository
             ->get();
         $book->authors = $authors;
 
-        //本のシリーズ(複数)を取得するサブクエリ
         $book_series = function ($query) use ($book_no) {
             $query->select('book_series.series_no')
                 ->from('book_series')
                 ->where('book_series.book_no', $book_no);
         };
 
-        //同じシリーズの本のbook_no(複数)を取得するサブクエリ
         $series_books_no = function ($query) use ($book_no, $book_series) {
             $query->select('book_series.book_no')
                 ->from('book_series')
@@ -60,7 +56,6 @@ class BookRepository
                 ->where('book_series.book_no', '!=', $book_no);
         };
 
-        //同じシリーズの本を取得し、本の情報に追加
         $series_books = $this->selectBookSalesInfo()
             ->whereIn('book.book_no', $series_books_no)
             ->orderBy('release_date', 'desc')
@@ -106,7 +101,6 @@ class BookRepository
     ) {
         $query = $this->selectBookSalesInfo();
 
-        //絞り込みに使用するカラムをJOIN
         if ($author_name != null) {
             $query
                 ->leftJoin('opus', 'book.book_no', 'opus.book_no')
@@ -119,7 +113,6 @@ class BookRepository
             $query->leftJoin('book_genre', 'book.book_no', 'book_genre.book_no');
         }
 
-        //絞り込み
         if ($isbn != null) {
             $query->where('book.isbn', $isbn);
         }
@@ -162,7 +155,7 @@ class BookRepository
             }
         }
 
-        //並び替え。同順位の本は書籍番号で順番を決める(ページをまたいだ重複・抜けを防ぐ)
+        //同順位の本は書籍番号で順番を決める(ページをまたいだ重複・抜けを防ぐ)
         ['column' => $column, 'direction' => $direction] = BookConsts::orderRule($order_rule);
         $query->orderBy($column, $direction)->orderBy('book.book_no');
 

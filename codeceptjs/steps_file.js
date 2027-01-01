@@ -5,9 +5,6 @@ module.exports = function () {
     resizeWindowToTabletSize() {
       this.resizeWindow(960, 900);
     },
-    /**
-     * 一つ前のページに戻る
-     */
     backToPreviousPage() {
       this.executeScript('window.history.back();');
     },

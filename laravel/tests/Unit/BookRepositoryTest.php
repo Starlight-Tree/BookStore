@@ -17,11 +17,6 @@ use Illuminate\Support\Facades\DB;
 class BookRepositoryTest extends TestCase
 {
     use RefreshDatabase;
-    /**
-     * A basic unit test example.
-     *
-     * @return void
-     */
 
     private $book_repository;
     private $created_book;
